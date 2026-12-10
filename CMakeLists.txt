@@ -1,0 +1,19 @@
+cmake_minimum_required(VERSION 3.22.1)
+
+project(freac_android LANGUAGES C CXX)
+
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+
+list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/android/cmake")
+
+include(OptimizationFlags)
+freac_configure_android_abi_flags()
+
+# Phase 1: Headless smooth_core foundation + fd:// stream driver
+include(SmoothCore)
+
+# Phase 2+: BoCA runtime, freac_core engine, JNI bridge, and codec modules will be included below.

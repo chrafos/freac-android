@@ -1,0 +1,1604 @@
+diff --git a/Makefile b/Makefile
+index dfc68bfc..f54f7364 100644
+--- a/Makefile
++++ b/Makefile
+@@ -39,7 +39,7 @@ OBJECTS += classes/i18n/language.o classes/i18n/number.o classes/i18n/section.o
+ OBJECTS += classes/input/keyboard.o classes/input/pointer.o
+ OBJECTS += classes/input/backends/pointerbackend.o
+ OBJECTS += classes/io/driver.o classes/io/filter.o classes/io/instream.o classes/io/outstream.o classes/io/stream.o
+-OBJECTS += classes/io/drivers/driver_ansi.o classes/io/drivers/driver_https.o classes/io/drivers/driver_memory.o classes/io/drivers/driver_posix.o classes/io/drivers/driver_socket.o classes/io/drivers/driver_socks4.o classes/io/drivers/driver_socks5.o classes/io/drivers/driver_zero.o
++OBJECTS += classes/io/drivers/driver_ansi.o classes/io/drivers/driver_fd.o classes/io/drivers/driver_https.o classes/io/drivers/driver_memory.o classes/io/drivers/driver_posix.o classes/io/drivers/driver_socket.o classes/io/drivers/driver_socks4.o classes/io/drivers/driver_socks5.o classes/io/drivers/driver_zero.o
+ OBJECTS += classes/io/filters/filter_bzip2.o classes/io/filters/filter_xor.o
+ OBJECTS += classes/misc/args.o classes/misc/array.o classes/misc/binary.o classes/misc/config.o classes/misc/datetime.o classes/misc/math.o classes/misc/memory.o classes/misc/number.o classes/misc/string.o classes/misc/string_case.o
+ OBJECTS += classes/misc/encoding/base64.o classes/misc/encoding/urlencode.o
+diff --git a/classes/files/directory.cpp b/classes/files/directory.cpp
+index 202eee83..ccb59313 100644
+--- a/classes/files/directory.cpp
++++ b/classes/files/directory.cpp
+@@ -21,7 +21,11 @@
+ 
+ #	include <windows.h>
+ #else
+-#	include <glob.h>
++#	if !defined __ANDROID__ || __ANDROID_API__ >= 28
++#		include <glob.h>
++#	endif
++#	include <dirent.h>
++#	include <fnmatch.h>
+ #	include <unistd.h>
+ #	include <stdio.h>
+ #	include <limits.h>
+@@ -187,6 +191,33 @@ const S::Array<S::File> &S::Directory::GetFilesByPattern(const String &pattern)
+ 	}
+ 
+ 	FindClose(handle);
++#else
++#if defined __ANDROID__ && __ANDROID_API__ < 28
++	String			 baseDir = *this;
++	String::OutputFormat	 outputFormat("UTF-8");
++	DIR			*dir	 = opendir(baseDir);
++
++	if (dir != NIL)
++	{
++		String::InputFormat	 inputFormat("UTF-8");
++		struct dirent		*entry = NIL;
++
++		while ((entry = readdir(dir)) != NIL)
++		{
++			String	 name = entry->d_name;
++
++			if (name == kDot || name == kDots) continue;
++
++			if (fnmatch(pattern.ConvertTo("UTF-8"), entry->d_name, 0) != 0) continue;
++
++			String		 fullPath = String(baseDir).Append(kSlash).Append(name);
++			struct stat	 info;
++
++			if (stat(fullPath.ConvertTo("UTF-8"), &info) == 0 && !S_ISDIR(info.st_mode)) files.Add(File(name, *this));
++		}
++
++		closedir(dir);
++	}
+ #else
+ 	String	 path	  = String(*this).Replace("*", "\\*").Replace("?", "\\?").
+ 					  Replace("[", "\\[").Replace("]", "\\]");
+@@ -203,6 +234,7 @@ const S::Array<S::File> &S::Directory::GetFilesByPattern(const String &pattern)
+ 
+ 		globfree(&fileData);
+ 	}
++#endif
+ #endif
+ 
+ 	return files;
+@@ -226,6 +258,33 @@ const S::Array<S::Directory> &S::Directory::GetDirectoriesByPattern(const String
+ 	}
+ 
+ 	FindClose(handle);
++#else
++#if defined __ANDROID__ && __ANDROID_API__ < 28
++	String			 baseDir = *this;
++	String::OutputFormat	 outputFormat("UTF-8");
++	DIR			*dir	 = opendir(baseDir);
++
++	if (dir != NIL)
++	{
++		String::InputFormat	 inputFormat("UTF-8");
++		struct dirent		*entry = NIL;
++
++		while ((entry = readdir(dir)) != NIL)
++		{
++			String	 name = entry->d_name;
++
++			if (name == kDot || name == kDots) continue;
++
++			if (fnmatch(pattern.ConvertTo("UTF-8"), entry->d_name, 0) != 0) continue;
++
++			String		 fullPath = String(baseDir).Append(kSlash).Append(name);
++			struct stat	 info;
++
++			if (stat(fullPath.ConvertTo("UTF-8"), &info) == 0 && S_ISDIR(info.st_mode)) directories.Add(Directory(name, *this));
++		}
++
++		closedir(dir);
++	}
+ #else
+ 	String	 path	  = String(*this).Replace("*", "\\*").Replace("?", "\\?").
+ 					  Replace("[", "\\[").Replace("]", "\\]");
+@@ -242,6 +301,7 @@ const S::Array<S::Directory> &S::Directory::GetDirectoriesByPattern(const String
+ 
+ 		globfree(&fileData);
+ 	}
++#endif
+ #endif
+ 
+ 	return directories;
+diff --git a/classes/files/file.cpp b/classes/files/file.cpp
+index adb18209..886d6fa8 100644
+--- a/classes/files/file.cpp
++++ b/classes/files/file.cpp
+@@ -16,6 +16,7 @@
+ 
+ #include <smooth/files/file.h>
+ #include <smooth/files/directory.h>
++#include <smooth/io/drivers/driver_fd.h>
+ #include <smooth/misc/math.h>
+ 
+ #ifdef __WIN32__
+@@ -186,6 +187,14 @@ S::File::File()
+ 
+ S::File::File(const String &iFileName, const String &iFilePath)
+ {
++	if (DriverFD::IsFDURI(iFileName))
++	{
++		filePath = NIL;
++		fileName = iFileName;
++
++		return;
++	}
++
+ 	fileName = iFileName;
+ 	filePath = iFilePath;
+ 
+@@ -260,6 +269,8 @@ S::File::~File()
+ 
+ S::File::operator S::String() const
+ {
++	if (DriverFD::IsFDURI(fileName)) return fileName;
++
+ 	return String(filePath).Append(kDelimiter).Append(fileName);
+ }
+ 
+@@ -275,6 +286,23 @@ const S::String &S::File::GetFilePath() const
+ 
+ S::Int64 S::File::GetFileSize() const
+ {
++	if (DriverFD::IsFDURI(fileName))
++	{
++		Int	 fd = DriverFD::ParseFDFromURI(fileName);
++
++		if (fd < 0) return -1;
++
++#ifdef __WIN32__
++		return -1;
++#else
++		struct stat	 info;
++
++		if (fstat(fd, &info) != 0) return -1;
++
++		return info.st_size;
++#endif
++	}
++
+ 	if (!Exists()) return -1;
+ 
+ #ifdef __WIN32__
+@@ -340,6 +368,21 @@ S::Bool S::File::SetWriteTime(const DateTime &dateTime)
+ 
+ S::Bool S::File::Exists() const
+ {
++	if (DriverFD::IsFDURI(fileName))
++	{
++		Int	 fd = DriverFD::ParseFDFromURI(fileName);
++
++		if (fd < 0) return False;
++
++#ifdef __WIN32__
++		return False;
++#else
++		struct stat	 info;
++
++		return (fstat(fd, &info) == 0);
++#endif
++	}
++
+ #ifdef __WIN32__
+ 	WIN32_FIND_DATA	 findData;
+ 	HANDLE		 handle = FindFirstFile(Directory::MakeExtendedPath(*this), &findData);
+diff --git a/classes/graphics/backends/bitmapbackend.cpp b/classes/graphics/backends/bitmapbackend.cpp
+index 3a59d94d..ec244a74 100755
+--- a/classes/graphics/backends/bitmapbackend.cpp
++++ b/classes/graphics/backends/bitmapbackend.cpp
+@@ -14,6 +14,8 @@
+ 
+ #if defined __WIN32__ && defined SMOOTH_STATIC
+ 	#include <smooth/graphics/backends/gdi/bitmapgdi.h>
++#elif defined SMOOTH_HEADLESS && defined SMOOTH_STATIC
++	#include <smooth/graphics/backends/headless/bitmapheadless.h>
+ #endif
+ 
+ S::GUI::BitmapBackend *CreateBitmapBackend_pV(S::Void *iBitmap)
+@@ -103,6 +105,10 @@ S::GUI::BitmapBackend::BitmapBackend(Void *iBitmap)
+ 	volatile Bool	 null = 0;
+ 
+ 	if (null) BitmapGDI();
++#elif defined SMOOTH_HEADLESS && defined SMOOTH_STATIC
++	volatile Bool	 null = 0;
++
++	if (null) BitmapHeadless();
+ #endif
+ 
+ 	type	= BITMAP_NONE;
+diff --git a/classes/graphics/backends/headless/bitmapheadless.cpp b/classes/graphics/backends/headless/bitmapheadless.cpp
+new file mode 100644
+index 00000000..3005f69d
+--- /dev/null
++++ b/classes/graphics/backends/headless/bitmapheadless.cpp
+@@ -0,0 +1,173 @@
++ /* The smooth Class Library
++  * Copyright (C) 1998-2026 Robert Kausch <robert.kausch@gmx.net>
++  *
++  * This library is free software; you can redistribute it and/or
++  * modify it under the terms of "The Artistic License, Version 2.0".
++  *
++  * THIS PACKAGE IS PROVIDED "AS IS" AND WITHOUT ANY EXPRESS OR
++  * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
++  * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
++
++#include <smooth/graphics/backends/headless/bitmapheadless.h>
++#include <smooth/graphics/color.h>
++
++#include <string.h>
++
++S::GUI::BitmapBackend *CreateBitmapHeadless_pV(S::Void *iBitmap)
++{
++	return new S::GUI::BitmapHeadless(iBitmap);
++}
++
++S::GUI::BitmapBackend *CreateBitmapHeadless_crSI(const S::GUI::Size &iSize, S::Int iDepth)
++{
++	return new S::GUI::BitmapHeadless(iSize, iDepth);
++}
++
++S::GUI::BitmapBackend *CreateBitmapHeadless_cI(const int nil)
++{
++	return new S::GUI::BitmapHeadless(nil);
++}
++
++S::GUI::BitmapBackend *CreateBitmapHeadless_crB(const S::GUI::BitmapBackend &iBitmap)
++{
++	return new S::GUI::BitmapHeadless((const S::GUI::BitmapHeadless &) iBitmap);
++}
++
++S::Int	 bitmapHeadlessTmp_pV	= S::GUI::BitmapBackend::SetBackend(&CreateBitmapHeadless_pV);
++S::Int	 bitmapHeadlessTmp_crSI	= S::GUI::BitmapBackend::SetBackend(&CreateBitmapHeadless_crSI);
++S::Int	 bitmapHeadlessTmp_cI	= S::GUI::BitmapBackend::SetBackend(&CreateBitmapHeadless_cI);
++S::Int	 bitmapHeadlessTmp_crB	= S::GUI::BitmapBackend::SetBackend(&CreateBitmapHeadless_crB);
++
++S::GUI::BitmapHeadless::BitmapHeadless(Void *iBitmap)
++{
++	type  = BITMAP_HEADLESS;
++	bytes = NIL;
++}
++
++S::GUI::BitmapHeadless::BitmapHeadless(const Size &iSize, Int iDepth)
++{
++	type  = BITMAP_HEADLESS;
++	bytes = NIL;
++
++	CreateBitmap(iSize, iDepth);
++}
++
++S::GUI::BitmapHeadless::BitmapHeadless(const int nil)
++{
++	type  = BITMAP_HEADLESS;
++	bytes = NIL;
++}
++
++S::GUI::BitmapHeadless::BitmapHeadless(const BitmapHeadless &iBitmap)
++{
++	type  = BITMAP_HEADLESS;
++	bytes = NIL;
++
++	*this = iBitmap;
++}
++
++S::GUI::BitmapHeadless::~BitmapHeadless()
++{
++	DeleteBitmap();
++}
++
++S::Bool S::GUI::BitmapHeadless::CreateBitmap(const Size &nSize, Int nDepth)
++{
++	DeleteBitmap();
++
++	if (nSize.cx <= 0 || nSize.cy <= 0) return False;
++
++	if (nDepth == -1)		  nDepth = 24;
++	if (nDepth != 24 && nDepth != 32) nDepth = 24;
++
++	Int	 stride = nSize.cx * (nDepth / 8);
++	Int	 total	= stride * nSize.cy;
++
++	bytes = new UnsignedByte [total];
++	memset(bytes, 0, total);
++
++	size  = nSize;
++	depth = nDepth;
++	bpp   = depth;
++	align = 1;
++
++	return True;
++}
++
++S::Bool S::GUI::BitmapHeadless::DeleteBitmap()
++{
++	if (bytes != NIL)
++	{
++		delete [] (UnsignedByte *) bytes;
++
++		bytes = NIL;
++	}
++
++	size  = Size(0, 0);
++	depth = 0;
++	bpp   = 0;
++	align = 0;
++
++	return True;
++}
++
++S::Bool S::GUI::BitmapHeadless::SetPixel(const Point &point, const Color &iColor)
++{
++	if (bytes == NIL || point.x < 0 || point.y < 0 || point.x >= size.cx || point.y >= size.cy) return False;
++
++	Color		 color	= iColor.ConvertTo(Color::RGBA);
++	UnsignedByte	*data	= (UnsignedByte *) bytes;
++	Int		 stride = size.cx * (depth / 8);
++	Int		 offset = point.y * stride + point.x * (depth / 8);
++
++	data[offset + 0] =  color	 & 255;
++	data[offset + 1] = (color >>  8) & 255;
++	data[offset + 2] = (color >> 16) & 255;
++
++	if (depth == 32) data[offset + 3] = (color >> 24) & 255;
++
++	return True;
++}
++
++S::GUI::Color S::GUI::BitmapHeadless::GetPixel(const Point &point) const
++{
++	if (bytes == NIL || point.x < 0 || point.y < 0 || point.x >= size.cx || point.y >= size.cy) return 0;
++
++	const UnsignedByte	*data	= (const UnsignedByte *) bytes;
++	Int			 stride = size.cx * (depth / 8);
++	Int			 offset = point.y * stride + point.x * (depth / 8);
++
++	if (depth == 32) return Color(data[offset + 3] << 24 | data[offset + 2] << 16 | data[offset + 1] << 8 | data[offset + 0], Color::RGBA);
++	else		 return Color(			       data[offset + 2] << 16 | data[offset + 1] << 8 | data[offset + 0], Color::RGB);
++}
++
++S::GUI::BitmapBackend &S::GUI::BitmapHeadless::operator =(const BitmapBackend &newBitmap)
++{
++	if (&newBitmap == this) return *this;
++
++	DeleteBitmap();
++
++	const Size	&newSize = newBitmap.GetSize();
++
++	if (newBitmap.GetBytes() != NIL && newSize.cx > 0 && newSize.cy > 0)
++	{
++		if (CreateBitmap(newSize, newBitmap.GetDepth()))
++		{
++			Int	 total = newSize.cx * newSize.cy * (depth / 8);
++
++			memcpy(bytes, newBitmap.GetBytes(), total);
++		}
++	}
++
++	return *this;
++}
++
++S::Bool S::GUI::BitmapHeadless::operator ==(const int nil) const
++{
++	return (bytes == NIL);
++}
++
++S::Bool S::GUI::BitmapHeadless::operator !=(const int nil) const
++{
++	return (bytes != NIL);
++}
+diff --git a/classes/gui/headless_stubs.cpp b/classes/gui/headless_stubs.cpp
+new file mode 100644
+index 00000000..6dead67c
+--- /dev/null
++++ b/classes/gui/headless_stubs.cpp
+@@ -0,0 +1,276 @@
++ /* The smooth Class Library
++  * Copyright (C) 1998-2026 Robert Kausch <robert.kausch@gmx.net>
++  *
++  * This library is free software; you can redistribute it and/or
++  * modify it under the terms of "The Artistic License, Version 2.0".
++  *
++  * THIS PACKAGE IS PROVIDED "AS IS" AND WITHOUT ANY EXPRESS OR
++  * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
++  * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
++
++/* Minimal headless GUI/Application + stub layer for Android / SMOOTH_HEADLESS builds.
++ * Provides all smooth::GUI symbols referenced by smooth core, BoCA, and fre:ac engine
++ * without linking X11, Wayland, GTK3, Cairo, or widget toolkits.
++ */
++
++#include <smooth/gui/application/application.h>
++#include <smooth/gui/dialogs/messagebox.h>
++#include <smooth/graphics/forms/rect.h>
++#include <smooth/system/event.h>
++#include <smooth/system/screen.h>
++#include <smooth/threads/thread.h>
++#include <smooth/threads/mutex.h>
++#include <smooth/templates/threadlocal.h>
++#include <smooth/files/directory.h>
++#include <smooth/files/file.h>
++#include <smooth/foreach.h>
++#include <smooth/init.h>
++
++#include <stdio.h>
++#include <stdlib.h>
++#include <unistd.h>
++#include <limits.h>
++
++#ifndef PATH_MAX
++#	define PATH_MAX 4096
++#endif
++
++/* Minimal Widget base symbols needed by Application (and any BoCA/core subclasses)
++ */
++const S::Short	 S::GUI::Widget::classID = S::Object::RequestClassID();
++
++S::GUI::Widget::Widget(const Point &iPos, const Size &iSize)
++{
++	type		 = classID;
++	registered	 = False;
++	container	 = NIL;
++	visible		 = True;
++	active		 = True;
++	focussed	 = False;
++	subtype		 = 0;
++	pos		 = iPos;
++	size		 = iSize;
++	realPosValid	 = False;
++	realSizeValid	 = False;
++	orientation	 = OR_UPPERLEFT;
++	text		 = NIL;
++	unscaledTextSize = Size();
++	scaledTextSize	 = Size();
++	mouseOver	 = False;
++	leftButtonDown	 = False;
++	rightButtonDown	 = False;
++	alwaysActive	 = False;
++	dropShadow	 = False;
++	backgroundColorSet = False;
++	tooltip		 = NIL;
++	tipTimer	 = NIL;
++	font		 = Font();
++}
++
++S::GUI::Widget::~Widget() { }
++S::Int S::GUI::Widget::EnableLocking(Bool enable) { return Object::EnableLocking(enable); }
++S::Int S::GUI::Widget::Paint(Int) { return Success(); }
++S::Int S::GUI::Widget::Process(Int, Int, Int) { return MessageUnknown; }
++S::Int S::GUI::Widget::Show() { visible = True; return Success(); }
++S::Int S::GUI::Widget::Hide() { visible = False; return Success(); }
++S::Int S::GUI::Widget::Activate() { active = True; return Success(); }
++S::Int S::GUI::Widget::Deactivate() { active = False; return Success(); }
++S::Int S::GUI::Widget::SetMetrics(const Point &nPos, const Size &nSize) { pos = nPos; size = nSize; return Success(); }
++S::Int S::GUI::Widget::SetText(const String &nText) { text = nText; return Success(); }
++S::Int S::GUI::Widget::SetTooltipText(const String &nText) { tooltipText = nText; return Success(); }
++S::Int S::GUI::Widget::SetTooltipLayer(Layer *nLayer) { tooltipLayer = nLayer; return Success(); }
++S::Int S::GUI::Widget::SetFont(const Font &nFont) { font = nFont; return Success(); }
++S::Int S::GUI::Widget::SetOrientation(Int nOrientation) { orientation = nOrientation; return Success(); }
++S::Int S::GUI::Widget::SetBackgroundColor(const Color &nColor) { backgroundColor = nColor; backgroundColorSet = True; return Success(); }
++const S::GUI::Color &S::GUI::Widget::GetBackgroundColor() const { return backgroundColor; }
++S::Bool S::GUI::Widget::IsBackgroundColorSet() const { return backgroundColorSet; }
++S::Bool S::GUI::Widget::IsDropTarget() const { return dropTarget; }
++S::Bool S::GUI::Widget::IsAffected(const Rect &) const { return False; }
++S::Bool S::GUI::Widget::IsRightToLeft() const { return False; }
++S::Int S::GUI::Widget::SetFocus() { focussed = True; return Success(); }
++S::GUI::Point S::GUI::Widget::GetRealPosition() const { return pos; }
++S::GUI::Size S::GUI::Widget::GetRealSize() const { return size; }
++S::GUI::Rect S::GUI::Widget::GetVisibleArea() const { return Rect(pos, size); }
++S::GUI::Window *S::GUI::Widget::GetContainerWindow() const { return NIL; }
++S::GUI::Surface *S::GUI::Widget::GetDrawSurface() const { return NIL; }
++S::GUI::Widget *S::GUI::Widget::GetPreviousTabstopWidget(Int) const { return NIL; }
++S::GUI::Widget *S::GUI::Widget::GetNextTabstopWidget(Int) const { return NIL; }
++S::Int S::GUI::Widget::Add(Widget *) { return Success(); }
++S::Int S::GUI::Widget::Remove(Widget *) { return Success(); }
++S::Void S::GUI::Widget::ComputeTextSize() { }
++S::Void S::GUI::Widget::InvalidateMetrics() { }
++S::Void S::GUI::Widget::SetFocusByKeyboard() { }
++S::Void S::GUI::Widget::ActivateTooltip() { }
++S::Void S::GUI::Widget::DeactivateTooltip() { }
++S::Void S::GUI::Widget::EnqueueForDeletion() { Object::EnqueueForDeletion(); }
++S::Bool S::GUI::Widget::DefaultHitTest(const Point &) { return False; }
++S::Void S::GUI::Widget::OpenContextMenu() { }
++S::Void S::GUI::Widget::CloseContextMenu() { }
++
++/* Application symbols
++ */
++const S::Short		 S::GUI::Application::classID = S::Object::RequestClassID();
++
++S::String		 S::GUI::Application::command;
++S::Array<S::String>	 S::GUI::Application::args;
++
++S::String		 S::GUI::Application::startupDirectory;
++S::String		 S::GUI::Application::applicationDirectory;
++
++S::Float		 S::GUI::Application::scaleFactor = 1.0;
++
++S::GUI::Application::Application(const String &name) : Widget(Point(0, 0), Size(0, 0))
++{
++	type = classID;
++	text = (name == NIL ? String("fre:ac") : name);
++}
++
++S::GUI::Application::~Application()
++{
++}
++
++S::Int S::GUI::Application::Loop()
++{
++	return Success();
++}
++
++S::Void S::GUI::Application::SetArguments(const Array<String> &nArgs)
++{
++	args.RemoveAll();
++
++	foreach (const String &arg, nArgs)
++	{
++		if (arg.StartsWith("--scale:")) { scaleFactor = arg.Tail(arg.Length() - 8).ToFloat(); continue; }
++
++		args.Add(arg);
++	}
++}
++
++S::String S::GUI::Application::GetStartupDirectory()
++{
++	if (startupDirectory != NIL)
++	{
++		if (!startupDirectory.EndsWith("/")) startupDirectory.Append("/");
++
++		return startupDirectory;
++	}
++
++	Buffer<char>	 buffer(PATH_MAX + 1);
++
++	if (getcwd(buffer, buffer.Size()) != NIL) startupDirectory = buffer;
++
++	if (startupDirectory == NIL) startupDirectory = "/";
++	if (!startupDirectory.EndsWith("/")) startupDirectory.Append("/");
++
++	return startupDirectory;
++}
++
++S::String S::GUI::Application::GetApplicationDirectory()
++{
++	if (applicationDirectory != NIL)
++	{
++		if (!applicationDirectory.EndsWith("/")) applicationDirectory.Append("/");
++
++		return applicationDirectory;
++	}
++
++	Buffer<char>	 buffer(PATH_MAX + 1);
++
++	buffer.Zero();
++
++	if (readlink(String("/proc/").Append(String::FromInt(getpid())).Append("/exe"), buffer, buffer.Size() - 1) > 0)
++	{
++		applicationDirectory = buffer;
++		applicationDirectory[applicationDirectory.FindLast(Directory::GetDirectoryDelimiter()) + 1] = 0;
++	}
++
++	if (applicationDirectory == NIL) applicationDirectory = GetStartupDirectory();
++
++	return applicationDirectory;
++}
++
++namespace smooth
++{
++	static Threads::Mutex		*appLockMutex = NIL;
++
++	static UnsignedInt32		 appLockOwner = UnsignedInt32(-1);
++	static multithread (intptr_t)	 appLockCount = 0;
++};
++
++S::Int	 addApplicationInitTmp = S::AddInitFunction(&S::GUI::Application::Lock::Initialize);
++S::Int	 addApplicationFreeTmp = S::AddFreeFunction(&S::GUI::Application::Lock::Free);
++
++S::Int S::GUI::Application::Lock::Initialize()
++{
++	appLockMutex = new Threads::Mutex();
++
++	return Success();
++}
++
++S::Int S::GUI::Application::Lock::Free()
++{
++	delete appLockMutex;
++
++	appLockMutex = NIL;
++
++	return Success();
++}
++
++S::Bool S::GUI::Application::Lock::Acquire()
++{
++	if (appLockMutex == NIL || !appLockMutex->Lock()) return False;
++
++	if (!appLockCount++) appLockOwner = Threads::Thread::GetCurrentThreadID();
++
++	return True;
++}
++
++S::Bool S::GUI::Application::Lock::Release()
++{
++	if (appLockMutex == NIL || !appLockCount) return False;
++
++	if (!--appLockCount) appLockOwner = UnsignedInt32(-1);
++
++	return appLockMutex->Release();
++}
++
++S::Int S::GUI::Application::Lock::SuspendLock()
++{
++	if (GetOwnerThreadID() != Threads::Thread::GetCurrentThreadID()) return 0;
++
++	Int	 suspendCount = appLockCount;
++
++	for (Int i = 0; i < suspendCount; i++) Release();
++
++	return suspendCount;
++}
++
++S::Bool S::GUI::Application::Lock::ResumeLock(Int resumeCount)
++{
++	if (resumeCount == 0) return False;
++
++	for (Int i = 0; i < resumeCount; i++) Acquire();
++
++	return True;
++}
++
++S::UnsignedInt32 S::GUI::Application::Lock::GetOwnerThreadID()
++{
++	return appLockOwner;
++}
++
++/* Headless QuickMessage stubs (routed to stderr / Android logcat by JNI layer if needed)
++ */
++S::Int S::GUI::Dialogs::QuickMessage(const String &text, const String &title, Int buttons, const Bitmap &)
++{
++	fprintf(stderr, "[smooth][%s] %s\n", (const char *) title.ConvertTo("UTF-8"), (const char *) text.ConvertTo("UTF-8"));
++
++	return Message::Button::Ok;
++}
++
++S::Int S::GUI::Dialogs::QuickMessage(const String &text, const String &title, Int buttons, Int)
++{
++	fprintf(stderr, "[smooth][%s] %s\n", (const char *) title.ConvertTo("UTF-8"), (const char *) text.ConvertTo("UTF-8"));
++
++	return Message::Button::Ok;
++}
+diff --git a/classes/io/drivers/Makefile b/classes/io/drivers/Makefile
+index 92f08067..0d6b917a 100644
+--- a/classes/io/drivers/Makefile
++++ b/classes/io/drivers/Makefile
+@@ -6,7 +6,7 @@ SMOOTH_PATH = ../../..
+ include $(dir $(firstword $(MAKEFILE_LIST)))/$(SMOOTH_PATH)/Makefile-options
+ 
+ # Enter object files here:
+-OBJECTS	  = driver_ansi.o driver_https.o driver_memory.o driver_posix.o driver_socket.o driver_socks4.o driver_socks5.o driver_zero.o
++OBJECTS	  = driver_ansi.o driver_fd.o driver_https.o driver_memory.o driver_posix.o driver_socket.o driver_socks4.o driver_socks5.o driver_zero.o
+ 
+ ifeq ($(BUILD_WIN32),True)
+ 	OBJECTS += driver_win32.o
+diff --git a/classes/io/drivers/driver_fd.cpp b/classes/io/drivers/driver_fd.cpp
+new file mode 100644
+index 00000000..8cd4e095
+--- /dev/null
++++ b/classes/io/drivers/driver_fd.cpp
+@@ -0,0 +1,234 @@
++ /* The smooth Class Library
++  * Copyright (C) 1998-2026 Robert Kausch <robert.kausch@gmx.net>
++  *
++  * This library is free software; you can redistribute it and/or
++  * modify it under the terms of "The Artistic License, Version 2.0".
++  *
++  * THIS PACKAGE IS PROVIDED "AS IS" AND WITHOUT ANY EXPRESS OR
++  * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
++  * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
++
++#include <smooth/io/drivers/driver_fd.h>
++
++#include <smooth/io/instream.h>
++#include <smooth/io/outstream.h>
++
++#include <errno.h>
++#include <fcntl.h>
++#include <sys/stat.h>
++
++#if defined __WIN32__
++#	include <io.h>
++#	define dup _dup
++#	define close _close
++#	define read _read
++#	define write _write
++#	define lseek64 _lseeki64
++#	define ftruncate _chsize
++#	define fsync _commit
++#else
++#	include <unistd.h>
++#	if !defined __linux__ && !defined __sun && !defined __GNU__
++#		define lseek64 lseek
++#	endif
++#endif
++
++S::Bool S::IO::DriverFD::IsFDURI(const String &uri)
++{
++	return uri.StartsWith("fd://");
++}
++
++S::Int S::IO::DriverFD::ParseFDFromURI(const String &uri)
++{
++	if (!IsFDURI(uri)) return -1;
++
++	String	 tail = uri.Tail(uri.Length() - 5);
++	Int	 sep  = tail.Find("/");
++
++	if (sep >= 0) tail = tail.Head(sep);
++
++	if (tail == NIL) return -1;
++
++	for (Int i = 0; i < tail.Length(); i++)
++	{
++		if (tail[i] < '0' || tail[i] > '9') return -1;
++	}
++
++	return tail.ToInt();
++}
++
++S::IO::DriverFD::DriverFD(const String &uri, Int mode) : Driver()
++{
++	stream	    = -1;
++	closeStream = False;
++
++	Int	 fd = ParseFDFromURI(uri);
++
++	if (fd < 0)
++	{
++		lastError = IO_ERROR_BADPARAM;
++
++		return;
++	}
++
++#if defined F_DUPFD_CLOEXEC
++	Int	 dupFd = fcntl(fd, F_DUPFD_CLOEXEC, 0);
++#else
++	Int	 dupFd = dup(fd);
++#endif
++
++	if (dupFd < 0)
++	{
++		if (errno == EACCES || errno == EBADF) lastError = IO_ERROR_NOACCESS;
++		else				       lastError = IO_ERROR_UNEXPECTED;
++
++		return;
++	}
++
++	stream	    = dupFd;
++	streamID    = uri;
++	closeStream = True;
++
++	if (mode == OS_REPLACE)
++	{
++		ftruncate(stream, 0);
++		lseek64(stream, 0, SEEK_SET);
++	}
++	else if (mode == OS_APPEND)
++	{
++		Int64	 curSize = GetSize();
++
++		if (curSize >= 0) Seek(curSize);
++	}
++	else if (mode == IS_READ || mode == (IS_READ | IS_WRITE))
++	{
++		lseek64(stream, 0, SEEK_SET);
++	}
++	else
++	{
++		Close();
++
++		lastError = IO_ERROR_BADPARAM;
++	}
++}
++
++S::IO::DriverFD::DriverFD(Int iStream, Bool takeOwnership) : Driver()
++{
++	stream	    = iStream;
++	closeStream = takeOwnership;
++
++	if (stream < 0) lastError = IO_ERROR_BADPARAM;
++}
++
++S::IO::DriverFD::~DriverFD()
++{
++	Close();
++}
++
++S::Int S::IO::DriverFD::ReadData(UnsignedByte *data, Int dataSize)
++{
++	if (stream == -1 || dataSize <= 0) return 0;
++
++	Int	 total = 0;
++
++	while (total < dataSize)
++	{
++		ssize_t	 bytes = read(stream, data + total, dataSize - total);
++
++		if (bytes > 0)
++		{
++			total += bytes;
++		}
++		else if (bytes == 0)
++		{
++			break;
++		}
++		else if (errno != EINTR)
++		{
++			return total > 0 ? total : -1;
++		}
++	}
++
++	return total;
++}
++
++S::Int S::IO::DriverFD::WriteData(const UnsignedByte *data, Int dataSize)
++{
++	if (stream == -1 || dataSize <= 0) return 0;
++
++	Int	 total = 0;
++
++	while (total < dataSize)
++	{
++		ssize_t	 bytes = write(stream, data + total, dataSize - total);
++
++		if (bytes > 0)
++		{
++			total += bytes;
++		}
++		else if (errno != EINTR)
++		{
++			return total > 0 ? total : -1;
++		}
++	}
++
++	return total;
++}
++
++S::Int64 S::IO::DriverFD::Seek(Int64 newPos)
++{
++	if (stream == -1) return -1;
++
++	return lseek64(stream, newPos, SEEK_SET);
++}
++
++S::Bool S::IO::DriverFD::Truncate(Int64 newSize)
++{
++	if (stream == -1 || ftruncate(stream, newSize) != 0) return False;
++
++	return True;
++}
++
++S::Bool S::IO::DriverFD::Flush()
++{
++	if (stream == -1 || fsync(stream) != 0) return False;
++
++	return True;
++}
++
++S::Bool S::IO::DriverFD::Close()
++{
++	if (stream == -1) return False;
++
++	Bool	 result = True;
++
++	if (closeStream && close(stream) != 0) result = False;
++
++	stream	    = -1;
++	closeStream = False;
++
++	return result;
++}
++
++S::Int64 S::IO::DriverFD::GetSize() const
++{
++	if (stream == -1) return -1;
++
++	struct stat	 info;
++
++	if (fstat(stream, &info) == 0 && S_ISREG(info.st_mode)) return info.st_size;
++
++	Int64	 oldPos = GetPos();
++	Int64	 curSize = lseek64(stream, 0, SEEK_END);
++
++	if (oldPos >= 0) lseek64(stream, oldPos, SEEK_SET);
++
++	return curSize;
++}
++
++S::Int64 S::IO::DriverFD::GetPos() const
++{
++	if (stream == -1) return -1;
++
++	return lseek64(stream, 0, SEEK_CUR);
++}
+diff --git a/classes/io/instream.cpp b/classes/io/instream.cpp
+index 0f72b2c7..03c47b05 100755
+--- a/classes/io/instream.cpp
++++ b/classes/io/instream.cpp
+@@ -13,6 +13,7 @@
+ #include <smooth/io/filter.h>
+ 
+ #include <smooth/io/drivers/driver_ansi.h>
++#include <smooth/io/drivers/driver_fd.h>
+ #include <smooth/io/drivers/driver_memory.h>
+ 
+ #include <smooth/files/directory.h>
+@@ -50,9 +51,17 @@ S::IO::InStream::InStream(Int type, const String &fileName, Int mode)
+ 	outStream	 = NIL;
+ 
+ 	if (type != STREAM_FILE)		   { lastError = IO_ERROR_BADPARAM;			return; }
+-	if (Directory(fileName).Exists())	   { lastError = IO_ERROR_BADPARAM;			return; }
+ 
+-	driver		 = new DriverANSI(File(fileName), mode);
++	if (DriverFD::IsFDURI(fileName))
++	{
++		driver = new DriverFD(fileName, mode);
++	}
++	else
++	{
++		if (Directory(fileName).Exists())  { lastError = IO_ERROR_BADPARAM;			return; }
++
++		driver = new DriverANSI(File(fileName), mode);
++	}
+ 
+ 	if (driver->GetLastError() != IO_ERROR_OK) { lastError = driver->GetLastError(); delete driver; return; }
+ 
+diff --git a/classes/io/outstream.cpp b/classes/io/outstream.cpp
+index 1635b504..7bee43d3 100755
+--- a/classes/io/outstream.cpp
++++ b/classes/io/outstream.cpp
+@@ -13,6 +13,7 @@
+ #include <smooth/io/filter.h>
+ 
+ #include <smooth/io/drivers/driver_ansi.h>
++#include <smooth/io/drivers/driver_fd.h>
+ #include <smooth/io/drivers/driver_memory.h>
+ 
+ #include <smooth/files/directory.h>
+@@ -51,9 +52,17 @@ S::IO::OutStream::OutStream(Int type, const String &fileName, Int mode)
+ 	inStream	= NIL;
+ 
+ 	if (type != STREAM_FILE)		   { lastError = IO_ERROR_BADPARAM;			return; }
+-	if (Directory(fileName).Exists())	   { lastError = IO_ERROR_BADPARAM;			return; }
+ 
+-	driver		= new DriverANSI(File(fileName), mode);
++	if (DriverFD::IsFDURI(fileName))
++	{
++		driver = new DriverFD(fileName, mode);
++	}
++	else
++	{
++		if (Directory(fileName).Exists())  { lastError = IO_ERROR_BADPARAM;			return; }
++
++		driver = new DriverANSI(File(fileName), mode);
++	}
+ 
+ 	if (driver->GetLastError() != IO_ERROR_OK) { lastError = driver->GetLastError(); delete driver; return; }
+ 
+diff --git a/classes/misc/string.cpp b/classes/misc/string.cpp
+index 1687824d..c86a68fb 100644
+--- a/classes/misc/string.cpp
++++ b/classes/misc/string.cpp
+@@ -924,7 +924,7 @@ S::Int S::ConvertString(const char *inBuffer, Int inBytes, const char *inEncodin
+ 
+ 		if (cd != (iconv_t) -1)
+ 		{
+-#if _LIBICONV_VERSION >= 0x0108
++#if _LIBICONV_VERSION >= 0x0108 && defined(ICONV_SET_TRANSLITERATE)
+ 			int	 on = 1;
+ 
+ 			iconvctl(cd, ICONV_SET_TRANSLITERATE, &on);
+diff --git a/classes/net/protocols/http.cpp b/classes/net/protocols/http.cpp
+index d8936a39..807d063b 100755
+--- a/classes/net/protocols/http.cpp
++++ b/classes/net/protocols/http.cpp
+@@ -22,7 +22,9 @@
+ #include <smooth/foreach.h>
+ #include <smooth/version.h>
+ 
+-#include <curl/curl.h>
++#if !defined __ANDROID__ || defined SMOOTH_USE_CURL
++#	include <curl/curl.h>
++#endif
+ 
+ namespace smooth
+ {
+@@ -163,6 +165,9 @@ S::String S::Net::Protocols::HTTP::GetResponseHeaderField(const String &key) con
+ 
+ S::Int S::Net::Protocols::HTTP::DownloadToFile(const String &fileName)
+ {
++#if defined __ANDROID__ && !defined SMOOTH_USE_CURL
++	return Error();
++#else
+ 	/* Create a cURL context.
+ 	 */
+ 	Bool	 error = False;
+@@ -345,6 +350,7 @@ S::Int S::Net::Protocols::HTTP::DownloadToFile(const String &fileName)
+ 
+ 	if (!error) return Success();
+ 	else	    return Error();
++#endif
+ }
+ 
+ S::String S::Net::Protocols::HTTP::GetParametersURLEncoded() const
+diff --git a/classes/system/backends/timerbackend.cpp b/classes/system/backends/timerbackend.cpp
+index 21ce7532..453c0318 100755
+--- a/classes/system/backends/timerbackend.cpp
++++ b/classes/system/backends/timerbackend.cpp
+@@ -12,6 +12,8 @@
+ 
+ #if defined __WIN32__ && defined SMOOTH_STATIC
+ 	#include <smooth/system/backends/win32/timerwin32.h>
++#elif defined SMOOTH_STATIC && defined __ANDROID__
++	#include <smooth/system/backends/threads/timerthreads.h>
+ #endif
+ 
+ S::System::TimerBackend *CreateTimerBackend(S::System::Timer *timer)
+@@ -41,6 +43,10 @@ S::System::TimerBackend::TimerBackend(Timer *iTimer)
+ 	volatile Bool	 null = 0;
+ 
+ 	if (null) TimerWin32();
++#elif defined SMOOTH_STATIC && defined __ANDROID__
++	volatile Bool	 null = 0;
++
++	if (null) TimerThreads(NIL);
+ #endif
+ 
+ 	type = TIMER_NONE;
+diff --git a/classes/system/cpu.cpp b/classes/system/cpu.cpp
+index 18ee343b..f7f37afe 100755
+--- a/classes/system/cpu.cpp
++++ b/classes/system/cpu.cpp
+@@ -10,7 +10,11 @@
+ 
+ #include <smooth/system/cpu.h>
+ 
+-#include <libcpuid/libcpuid.h>
++#ifdef __ANDROID__
++#	include <unistd.h>
++#else
++#	include <libcpuid/libcpuid.h>
++#endif
+ 
+ S::String	 S::System::CPU::vendorString;
+ S::String	 S::System::CPU::brandString;
+@@ -56,6 +60,19 @@ S::Errors::Error S::System::CPU::GetCPUID() const
+ 	if (initialized) return Success();
+ 	if (failed)	 return Error();
+ 
++#ifdef __ANDROID__
++	/* Avoid bundled libcpuid sysfs/MSR probes on Android where SELinux restricts /dev/cpu
++	 * and /sys/devices/system/cpu/cpu*/regs. Use sysconf(_SC_NPROCESSORS_ONLN) directly.
++	 */
++	initialized    = True;
++	numCores       = (Int) sysconf(_SC_NPROCESSORS_ONLN);
++
++	if (numCores < 1) numCores = 1;
++
++	numLogicalCPUs = numCores;
++
++	return Success();
++#else
+ 	/* Find total number of CPUs if CPUID is not available.
+ 	 */
+ 	if (!cpuid_present())
+@@ -153,6 +170,7 @@ S::Errors::Error S::System::CPU::GetCPUID() const
+ 	cpuid_free_raw_data_array(&raw);
+ 
+ 	return Success();
++#endif
+ }
+ 
+ S::System::Endianness S::System::CPU::GetEndianness() const
+@@ -173,7 +191,11 @@ S::System::Endianness S::System::CPU::GetEndianness() const
+ 
+ S::Int S::System::CPU::MeasureClock(Int ms) const
+ {
++#ifdef __ANDROID__
++	return 0;
++#else
+ 	/* Measure CPU clock.
+ 	 */
+ 	return cpu_clock_measure(ms, 1);
++#endif
+ }
+diff --git a/classes/system/dynamicloader.cpp b/classes/system/dynamicloader.cpp
+index 3c3b7c9a..2b4ce64b 100755
+--- a/classes/system/dynamicloader.cpp
++++ b/classes/system/dynamicloader.cpp
+@@ -9,7 +9,9 @@
+   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
+ 
+ #ifdef __linux__
+-#	include <gtk/gtk.h>
++#	ifndef __ANDROID__
++#		include <gtk/gtk.h>
++#	endif
+ #endif
+ 
+ #include <smooth/system/dynamicloader.h>
+@@ -160,6 +162,17 @@ const S::Array<S::String> &S::System::DynamicLoader::GetLibraryDirectories()
+ 		 */
+ 		if (Directory("/opt/local/lib").Exists())   directories.Add("/opt/local/lib");
+ 		if (Directory("/sw/lib").Exists())	    directories.Add("/sw/lib");
++#elif defined __ANDROID__
++		/* Query smooth library path on Android to locate bundled/downloaded .so modules.
++		 */
++		Dl_info	 info = { 0 };
++
++		if (dladdr((void *) &S::System::DynamicLoader::GetLibraryDirectories, &info) != 0 && info.dli_fname != NIL)
++		{
++			const String	 libraryPath = File(info.dli_fname).GetFilePath();
++
++			if (libraryPath != NIL) directories.Add(libraryPath);
++		}
+ #elif defined __linux__
+ 		/* Query GTK library path to handle architecture-specific library paths on Linux.
+ 		 *
+@@ -192,9 +205,11 @@ const S::Array<S::String> &S::System::DynamicLoader::GetLibraryDirectories()
+ 		if (Directory("/usr/pkg/lib").Exists())	    directories.Add("/usr/pkg/lib");
+ #endif
+ 
++#ifndef __ANDROID__
+ 		/* Parse /etc/ld.so.conf if it exists.
+ 		 */
+ 		if (File("/etc/ld.so.conf").Exists())	    ParseDirectoryList("/etc/ld.so.conf", directories);
++#endif
+ 
+ 		/* Parse LD_LIBRARY_PATH environment variable.
+ 		 */
+diff --git a/classes/system/system.cpp b/classes/system/system.cpp
+index 9596fe86..7aac490c 100644
+--- a/classes/system/system.cpp
++++ b/classes/system/system.cpp
+@@ -37,6 +37,11 @@
+ 
+ S::Int S::System::System::nextGUID	= 0;
+ 
++S::String S::System::System::appDataDirectory;
++S::String S::System::System::appCacheDirectory;
++S::String S::System::System::resourcesDirectory;
++S::String S::System::System::tempDirectory;
++
+ S::System::System::System()
+ {
+ }
+@@ -315,6 +320,8 @@ S::String S::System::System::GetProgramFilesDirectory()
+ 
+ S::String S::System::System::GetApplicationDataDirectory()
+ {
++	if (appDataDirectory != NIL) return appDataDirectory;
++
+ 	static String	 configDir;
+ 
+ 	if (configDir != NIL) return configDir;
+@@ -371,6 +378,8 @@ S::String S::System::System::GetApplicationDataDirectory()
+ 
+ S::String S::System::System::GetApplicationCacheDirectory()
+ {
++	if (appCacheDirectory != NIL) return appCacheDirectory;
++
+ 	static String	 cacheDir;
+ 
+ 	if (cacheDir != NIL) return cacheDir;
+@@ -557,6 +566,8 @@ S::String S::System::System::GetPersonalFilesDirectory(PersonalFilesType type)
+ 
+ S::String S::System::System::GetResourcesDirectory()
+ {
++	if (resourcesDirectory != NIL) return resourcesDirectory;
++
+ 	static String	 resourcesDir;
+ 
+ 	if (resourcesDir != NIL) return resourcesDir;
+@@ -584,6 +595,8 @@ S::String S::System::System::GetResourcesDirectory()
+ 
+ S::String S::System::System::GetTempDirectory()
+ {
++	if (tempDirectory != NIL) return tempDirectory;
++
+ 	static String	 tempDir;
+ 
+ 	if (tempDir != NIL) return tempDir;
+@@ -618,3 +631,31 @@ S::String S::System::System::GetTempDirectory()
+ 
+ 	return tempDir;
+ }
++
++S::Void S::System::System::SetApplicationDataDirectory(const String &dir)
++{
++	appDataDirectory = dir;
++
++	if (appDataDirectory != NIL && !appDataDirectory.EndsWith(Directory::GetDirectoryDelimiter())) appDataDirectory.Append(Directory::GetDirectoryDelimiter());
++}
++
++S::Void S::System::System::SetApplicationCacheDirectory(const String &dir)
++{
++	appCacheDirectory = dir;
++
++	if (appCacheDirectory != NIL && !appCacheDirectory.EndsWith(Directory::GetDirectoryDelimiter())) appCacheDirectory.Append(Directory::GetDirectoryDelimiter());
++}
++
++S::Void S::System::System::SetResourcesDirectory(const String &dir)
++{
++	resourcesDirectory = dir;
++
++	if (resourcesDirectory != NIL && !resourcesDirectory.EndsWith(Directory::GetDirectoryDelimiter())) resourcesDirectory.Append(Directory::GetDirectoryDelimiter());
++}
++
++S::Void S::System::System::SetTempDirectory(const String &dir)
++{
++	tempDirectory = dir;
++
++	if (tempDirectory != NIL && !tempDirectory.EndsWith(Directory::GetDirectoryDelimiter())) tempDirectory.Append(Directory::GetDirectoryDelimiter());
++}
+diff --git a/classes/threads/backends/mutexbackend.cpp b/classes/threads/backends/mutexbackend.cpp
+index ca7dbac4..69087d61 100755
+--- a/classes/threads/backends/mutexbackend.cpp
++++ b/classes/threads/backends/mutexbackend.cpp
+@@ -12,6 +12,8 @@
+ 
+ #if defined __WIN32__ && defined SMOOTH_STATIC
+ 	#include <smooth/threads/backends/win32/mutexwin32.h>
++#elif defined SMOOTH_STATIC && defined __ANDROID__
++	#include <smooth/threads/backends/posix/mutexposix.h>
+ #endif
+ 
+ S::Threads::MutexBackend *CreateMutexBackend(S::Void *iMutex)
+@@ -41,6 +43,10 @@ S::Threads::MutexBackend::MutexBackend(Void *iMutex)
+ 	volatile Bool	 null = 0;
+ 
+ 	if (null) MutexWin32();
++#elif defined SMOOTH_STATIC && defined __ANDROID__
++	volatile Bool	 null = 0;
++
++	if (null) MutexPOSIX();
+ #endif
+ 
+ 	type = MUTEX_NONE;
+diff --git a/classes/threads/backends/posix/threadposix.cpp b/classes/threads/backends/posix/threadposix.cpp
+index 2da25582..b2b572a7 100755
+--- a/classes/threads/backends/posix/threadposix.cpp
++++ b/classes/threads/backends/posix/threadposix.cpp
+@@ -25,6 +25,7 @@ S::Threads::ThreadPOSIX::ThreadPOSIX(Void *iThread)
+ 
+ 	thread		 = NIL;
+ 	myThread	 = False;
++	cancelled	 = False;
+ 
+ 	info.threadProc	 = NIL;
+ 	info.threadParam = NIL;
+@@ -46,8 +47,9 @@ S::Int S::Threads::ThreadPOSIX::Start(Void (*threadProc)(Void *), Void *threadPa
+ 	info.threadProc	 = threadProc;
+ 	info.threadParam = threadParam;
+ 
+-	thread	 = new pthread_t;
+-	myThread = True;
++	thread	  = new pthread_t;
++	myThread  = True;
++	cancelled = False;
+ 
+ 	pthread_create(thread, NULL, Caller, &info);
+ 
+@@ -68,11 +70,14 @@ S::Int S::Threads::ThreadPOSIX::Stop()
+ 	pthread_t	*thread	  = this->thread;
+ 	Bool		 myThread = this->myThread;
+ 
+-	this->thread = NIL;
++	this->thread	= NIL;
++	this->cancelled = True;
+ 
+ 	pthread_mutex_unlock(&mutex);
+ 
++#ifndef __ANDROID__
+ 	pthread_cancel(*thread);
++#endif
+ 	pthread_detach(*thread);
+ 
+ 	if (myThread) delete thread;
+diff --git a/classes/threads/backends/semaphorebackend.cpp b/classes/threads/backends/semaphorebackend.cpp
+index 06293c37..c680a5bf 100755
+--- a/classes/threads/backends/semaphorebackend.cpp
++++ b/classes/threads/backends/semaphorebackend.cpp
+@@ -12,6 +12,8 @@
+ 
+ #if defined __WIN32__ && defined SMOOTH_STATIC
+ 	#include <smooth/threads/backends/win32/semaphorewin32.h>
++#elif defined SMOOTH_STATIC && defined __ANDROID__
++	#include <smooth/threads/backends/posix/semaphoreposix.h>
+ #endif
+ 
+ S::Threads::SemaphoreBackend *CreateSemaphoreBackend(S::Int iValue, S::Void *iSemaphore)
+@@ -41,6 +43,10 @@ S::Threads::SemaphoreBackend::SemaphoreBackend(Int iValue, Void *iSemaphore)
+ 	volatile Bool	 null = 0;
+ 
+ 	if (null) SemaphoreWin32(iValue, iSemaphore);
++#elif defined SMOOTH_STATIC && defined __ANDROID__
++	volatile Bool	 null = 0;
++
++	if (null) SemaphorePOSIX(iValue, iSemaphore);
+ #endif
+ 
+ 	type = SEMAPHORE_NONE;
+diff --git a/classes/threads/backends/threadbackend.cpp b/classes/threads/backends/threadbackend.cpp
+index 05347b45..b1028c79 100755
+--- a/classes/threads/backends/threadbackend.cpp
++++ b/classes/threads/backends/threadbackend.cpp
+@@ -12,6 +12,8 @@
+ 
+ #if defined __WIN32__ && defined SMOOTH_STATIC
+ 	#include <smooth/threads/backends/win32/threadwin32.h>
++#elif defined SMOOTH_STATIC && defined __ANDROID__
++	#include <smooth/threads/backends/posix/threadposix.h>
+ #endif
+ 
+ S::Threads::ThreadBackend *CreateThreadBackend(S::Void *iThread)
+@@ -41,6 +43,10 @@ S::Threads::ThreadBackend::ThreadBackend(Void *iThread)
+ 	volatile Bool	 null = 0;
+ 
+ 	if (null) ThreadWin32();
++#elif defined SMOOTH_STATIC && defined __ANDROID__
++	volatile Bool	 null = 0;
++
++	if (null) ThreadPOSIX();
+ #endif
+ 
+ 	type = THREAD_NONE;
+diff --git a/include/smooth/definitions.unix.h b/include/smooth/definitions.unix.h
+index bb8525bf..277bef3c 100644
+--- a/include/smooth/definitions.unix.h
++++ b/include/smooth/definitions.unix.h
+@@ -13,11 +13,17 @@
+ 
+ #include <sys/types.h>
+ 
+-#define SMOOTHAPI __attribute__ ((visibility ("default")))
+-#define SMOOTHVAR extern __attribute__ ((visibility ("default")))
+-
+-#define SMOOTH_PLUGIN_API __attribute__ ((visibility ("default")))
+-#define SMOOTH_PLUGIN_VAR extern __attribute__ ((visibility ("default")))
++#ifdef SMOOTH_STATIC
++#	define SMOOTHAPI
++#	define SMOOTHVAR extern
++#	define SMOOTH_PLUGIN_API __attribute__ ((visibility ("default")))
++#	define SMOOTH_PLUGIN_VAR extern __attribute__ ((visibility ("default")))
++#else
++#	define SMOOTHAPI __attribute__ ((visibility ("default")))
++#	define SMOOTHVAR extern __attribute__ ((visibility ("default")))
++#	define SMOOTH_PLUGIN_API __attribute__ ((visibility ("default")))
++#	define SMOOTH_PLUGIN_VAR extern __attribute__ ((visibility ("default")))
++#endif
+ 
+ #ifndef __declspec
+ #	define __declspec(x)
+diff --git a/include/smooth/graphics/backends/headless/bitmapheadless.h b/include/smooth/graphics/backends/headless/bitmapheadless.h
+new file mode 100644
+index 00000000..f61eb7f2
+--- /dev/null
++++ b/include/smooth/graphics/backends/headless/bitmapheadless.h
+@@ -0,0 +1,58 @@
++ /* The smooth Class Library
++  * Copyright (C) 1998-2026 Robert Kausch <robert.kausch@gmx.net>
++  *
++  * This library is free software; you can redistribute it and/or
++  * modify it under the terms of "The Artistic License, Version 2.0".
++  *
++  * THIS PACKAGE IS PROVIDED "AS IS" AND WITHOUT ANY EXPRESS OR
++  * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
++  * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
++
++#ifndef H_OBJSMOOTH_BITMAPHEADLESS
++#define H_OBJSMOOTH_BITMAPHEADLESS
++
++namespace smooth
++{
++	namespace GUI
++	{
++		class BitmapHeadless;
++	};
++};
++
++#include "../bitmapbackend.h"
++
++namespace smooth
++{
++	namespace GUI
++	{
++		const Short	 BITMAP_HEADLESS = 10;
++
++		/* Headless RGBA/RGB in-memory BitmapBackend for Android/non-X11 builds.
++		 * Preserves album art dimensions, depth, and pixel bytes for BoCA/fre:ac
++		 * without Cairo, X11, or Win32 GDI dependencies.
++		 */
++		class BitmapHeadless : public BitmapBackend
++		{
++			public:
++						 BitmapHeadless(Void * = NIL);
++						 BitmapHeadless(const Size &, Int);
++						 BitmapHeadless(const int);
++						 BitmapHeadless(const BitmapHeadless &);
++
++						~BitmapHeadless();
++
++				Bool		 CreateBitmap(const Size &, Int);
++				Bool		 DeleteBitmap();
++
++				Bool		 SetPixel(const Point &, const Color &);
++				Color		 GetPixel(const Point &) const;
++
++				BitmapBackend &operator =(const BitmapBackend &);
++
++				Bool operator	 ==(const int) const;
++				Bool operator	 !=(const int) const;
++		};
++	};
++};
++
++#endif
+diff --git a/include/smooth/gui/application/application.h b/include/smooth/gui/application/application.h
+index 89bd58fb..dbda6cfe 100755
+--- a/include/smooth/gui/application/application.h
++++ b/include/smooth/gui/application/application.h
+@@ -48,6 +48,9 @@ namespace smooth
+ 				static Void			 SetCommand(const String &nCommand)	{ command = nCommand; }
+ 				static Void			 SetArguments(const Array<String> &);
+ 
++				static Void			 SetStartupDirectory(const String &dir)		{ startupDirectory = dir; }
++				static Void			 SetApplicationDirectory(const String &dir)	{ applicationDirectory = dir; }
++
+ 				static const String		&GetCommand()				{ return command; }
+ 				static const Array<String>	&GetArguments()				{ return args; }
+ 
+diff --git a/include/smooth/io/drivers/driver_fd.h b/include/smooth/io/drivers/driver_fd.h
+new file mode 100644
+index 00000000..275448fe
+--- /dev/null
++++ b/include/smooth/io/drivers/driver_fd.h
+@@ -0,0 +1,62 @@
++ /* The smooth Class Library
++  * Copyright (C) 1998-2026 Robert Kausch <robert.kausch@gmx.net>
++  *
++  * This library is free software; you can redistribute it and/or
++  * modify it under the terms of "The Artistic License, Version 2.0".
++  *
++  * THIS PACKAGE IS PROVIDED "AS IS" AND WITHOUT ANY EXPRESS OR
++  * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
++  * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
++
++#ifndef H_OBJSMOOTH_DRIVER_FD
++#define H_OBJSMOOTH_DRIVER_FD
++
++namespace smooth
++{
++	namespace IO
++	{
++		class DriverFD;
++	};
++};
++
++#include "../../definitions.h"
++#include "../driver.h"
++
++namespace smooth
++{
++	namespace IO
++	{
++		/* Stream driver wrapping an Android/POSIX file descriptor or "fd://<num>" URI.
++		 * Note: ParcelFileDescriptor ownership remains in Java/Kotlin unless closeOnExit is true;
++		 * DriverFD duplicates the descriptor via dup(fd) with FD_CLOEXEC so native streams close safely.
++		 */
++		class SMOOTHAPI DriverFD : public Driver
++		{
++			private:
++				Int	 stream;
++				Bool	 closeStream;
++			public:
++				static Bool	 IsFDURI(const String &);
++				static Int	 ParseFDFromURI(const String &);
++
++						 DriverFD(const String &, Int);
++						 DriverFD(Int, Bool = False);
++						~DriverFD();
++
++				Int		 ReadData(UnsignedByte *, Int);
++				Int		 WriteData(const UnsignedByte *, Int);
++
++				Int64		 Seek(Int64);
++
++				Bool		 Truncate(Int64);
++				Bool		 Flush();
++
++				Bool		 Close();
++
++				Int64		 GetSize() const;
++				Int64		 GetPos() const;
++		};
++	};
++};
++
++#endif
+diff --git a/include/smooth/system/system.h b/include/smooth/system/system.h
+index ffa79567..fcb76887 100644
+--- a/include/smooth/system/system.h
++++ b/include/smooth/system/system.h
+@@ -44,6 +44,11 @@ namespace smooth
+ 			private:
+ 				static Int		 nextGUID;
+ 
++				static String		 appDataDirectory;
++				static String		 appCacheDirectory;
++				static String		 resourcesDirectory;
++				static String		 tempDirectory;
++
+ 							 System();
+ 							 System(const System &);
+ 			public:
+@@ -67,6 +72,11 @@ namespace smooth
+ 				static String		 GetApplicationCacheDirectory();
+ 				static String		 GetResourcesDirectory();
+ 				static String		 GetTempDirectory();
++
++				static Void		 SetApplicationDataDirectory(const String &);
++				static Void		 SetApplicationCacheDirectory(const String &);
++				static Void		 SetResourcesDirectory(const String &);
++				static Void		 SetTempDirectory(const String &);
+ 		};
+ 	};
+ };
+diff --git a/include/smooth/threads/backends/posix/threadposix.h b/include/smooth/threads/backends/posix/threadposix.h
+index c72443cf..edbcb194 100755
+--- a/include/smooth/threads/backends/posix/threadposix.h
++++ b/include/smooth/threads/backends/posix/threadposix.h
+@@ -46,6 +46,7 @@ namespace smooth
+ 
+ 				pthread_t	*thread;
+ 				Bool		 myThread;
++				volatile Bool	 cancelled;
+ 			public:
+ 						 ThreadPOSIX(Void * = NIL);
+ 						~ThreadPOSIX();
+@@ -53,6 +54,8 @@ namespace smooth
+ 				Int		 Start(Void (*)(Void *), Void *);
+ 				Int		 Stop();
+ 
++				Bool		 IsCancelled() const { return cancelled; }
++
+ 				Int		 Wait();
+ 
+ 				Void		 Exit();
+diff --git a/misc/init.cpp b/misc/init.cpp
+index a0b90c48..d0976d3f 100755
+--- a/misc/init.cpp
++++ b/misc/init.cpp
+@@ -139,7 +139,11 @@ S::Void S::Free()
+ 	if (--initCount) return;
+ 
+ #ifdef DEBUG
++#	ifdef SMOOTH_HEADLESS
++	if (Object::GetNOfObjects() != 0) fprintf(stderr, "Incomplete smooth library shutdown: %d objects still alive.\n", (int) Object::GetNOfObjects());
++#	else
+ 	if (Object::GetNOfObjects() != 0) GUI::Dialogs::QuickMessage(String("Incomplete smooth library shutdown!\n\n").Append(String::FromInt(Object::GetNOfObjects())).Append(" objects are still alive.\n\nPlease make sure to delete any smooth objects\nyou create before exiting the program."), "Error", GUI::Dialogs::Message::Buttons::Ok, GUI::Dialogs::Message::Icon::Error);
++#	endif
+ #endif
+ 
+ 	/* Stop running threads.
