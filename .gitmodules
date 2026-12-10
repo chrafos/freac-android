@@ -1,8 +1,8 @@
 [submodule "smooth"]
 	path = smooth
-	url = https://github.com/enzo1982/smooth.git
-	branch = master
+	url = https://github.com/chrafos/freac-android
+	branch = archive/smooth-port
 [submodule "boca"]
 	path = boca
-	url = https://github.com/enzo1982/BoCA.git
-	branch = master
+	url = https://github.com/chrafos/freac-android
+	branch = archive/boca-port
