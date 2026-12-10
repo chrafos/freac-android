@@ -79,21 +79,25 @@ fun JoblistScreen(
     var editingIndex by remember { mutableStateOf<Int?>(null) }
 
     Column(modifier = Modifier.fillMaxSize().padding(12.dp)) {
-        // Top action bar: Add, Select helpers, Encoder quick-pick, Start Convert
+        // Top action bar: horizontally scrollable so buttons never squeeze labels
+        // into vertical text on narrow phones.
         Row(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier
+                .fillMaxWidth()
+                .horizontalScroll(rememberScrollState())
+                .padding(vertical = 2.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Button(onClick = onPickFiles) {
                 Icon(Icons.Default.Add, contentDescription = null)
                 Spacer(Modifier.width(4.dp))
-                Text("Add Audio")
+                Text("Add Audio", maxLines = 1, softWrap = false)
             }
             OutlinedButton(onClick = onPickFolder) {
                 Icon(Icons.Default.FolderOpen, contentDescription = null)
                 Spacer(Modifier.width(4.dp))
-                Text("Add Folder")
+                Text("Add Folder", maxLines = 1, softWrap = false)
             }
 
             if (!conversion.isConverting) {
@@ -107,7 +111,7 @@ fun JoblistScreen(
                 ) {
                     Icon(Icons.Default.PlayArrow, contentDescription = null)
                     Spacer(Modifier.width(4.dp))
-                    Text("Convert (${tracks.count { it.marked }})")
+                    Text("Convert (${tracks.count { it.marked }})", maxLines = 1, softWrap = false)
                 }
             } else {
                 FilledTonalButton(onClick = {
@@ -115,7 +119,7 @@ fun JoblistScreen(
                     else NativeBridge.nativePauseConversion()
                 }) {
                     Icon(if (conversion.isPaused) Icons.Default.PlayArrow else Icons.Default.Pause, contentDescription = null)
-                    Text(if (conversion.isPaused) "Resume" else "Pause")
+                    Text(if (conversion.isPaused) "Resume" else "Pause", maxLines = 1, softWrap = false)
                 }
                 IconButton(onClick = { NativeBridge.nativeSkipTrackConversion() }) {
                     Icon(Icons.Default.SkipNext, contentDescription = "Skip Track")
