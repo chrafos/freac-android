@@ -13,9 +13,11 @@
 #include <engine/converter.h>
 #include <engine/locking.h>
 
-#include <startgui.h>
-#include <joblist.h>
-#include <player.h>
+#ifndef __ANDROID__
+#	include <startgui.h>
+#	include <joblist.h>
+#	include <player.h>
+#endif
 #include <config.h>
 #include <utilities.h>
 
@@ -62,6 +64,9 @@ Void freac::Converter::OnFinishJob()
 
 Bool freac::Converter::IsAnyTrackLocked(const Array<Track> &tracks) const
 {
+#ifdef __ANDROID__
+	return False;
+#else
 	BoCA::Config	*config = BoCA::Config::Get();
  
 	if (config->GetIntValue(Config::CategorySettingsID, Config::SettingsEnableConsoleID, Config::SettingsEnableConsoleDefault)) return False;
@@ -90,4 +95,5 @@ Bool freac::Converter::IsAnyTrackLocked(const Array<Track> &tracks) const
 	}
 
 	return False;
+#endif
 }

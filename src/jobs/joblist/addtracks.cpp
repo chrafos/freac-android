@@ -13,7 +13,11 @@
 #include <jobs/joblist/addtracks.h>
 #include <jobs/joblist/removeall.h>
 
-#include <dialogs/cddb/query.h>
+#ifndef __ANDROID__
+#	include <dialogs/cddb/query.h>
+#else
+#	include "../../../android/core/cddb_service.h"
+#endif
 
 #include <config.h>
 #include <utilities.h>
@@ -151,7 +155,11 @@ Error freac::JobAddTracks::Perform()
 		{
 			if (!cddbQueried)
 			{
+#ifndef __ANDROID__
 				cdInfo	    = cddbQueryDlg::QueryCDDB(track, True);
+#else
+				cdInfo	    = CDDBService::QueryCDDB(track, True);
+#endif
 				cddbQueried = True;
 			}
 

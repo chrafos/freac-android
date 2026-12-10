@@ -16,4 +16,8 @@ freac_configure_android_abi_flags()
 # Phase 1: Headless smooth_core foundation + fd:// stream driver
 include(SmoothCore)
 
-# Phase 2+: BoCA runtime, freac_core engine, JNI bridge, and codec modules will be included below.
+# Phase 2: BoCA runtime + GUI-decoupled freac_core engine
+include(BocaCore)
+include(FreacCore)
+
+# Phase 3+: Codec modules, AAudio output, JNI bridge, and Compose app will be included below.

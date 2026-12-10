@@ -13,7 +13,11 @@
 #include <jobs/joblist/addfiles.h>
 #include <jobs/joblist/removeall.h>
 
-#include <dialogs/cddb/query.h>
+#ifndef __ANDROID__
+#	include <dialogs/cddb/query.h>
+#else
+#	include "../../../android/core/cddb_service.h"
+#endif
 
 #include <config.h>
 #include <utilities.h>
@@ -78,7 +82,7 @@ Bool freac::JobAddFiles::ReadyToRun()
 
 	if (joblist->IsLocked()) return False;
 
-	JobList::Get()->Lock();
+	joblist->Lock();
 
 	return True;
 }
@@ -157,7 +161,11 @@ Error freac::JobAddFiles::Perform()
 				{
 					if (!cddbsQueried.Get(track.discid))
 					{
+#ifndef __ANDROID__
 						cdInfos.Add(cddbQueryDlg::QueryCDDB(track, True), track.discid);
+#else
+						cdInfos.Add(CDDBService::QueryCDDB(track, True), track.discid);
+#endif
 						cddbsQueried.Add(True, track.discid);
 					}
 

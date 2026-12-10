@@ -1,0 +1,108 @@
+diff --git a/runtime/application/registry.cpp b/runtime/application/registry.cpp
+index 4f91b893..12aea070 100755
+--- a/runtime/application/registry.cpp
++++ b/runtime/application/registry.cpp
+@@ -144,6 +144,11 @@ Void BoCA::AS::Registry::LoadComponents(const Directory &dir, const String &pref
+ 	const Array<File>	&dllFiles = dir.GetFilesByPattern(String(filePrefix).Append("*.dll"));
+ #elif defined __APPLE__
+ 	const Array<File>	&dllFiles = dir.GetFilesByPattern(String(filePrefix).Append("*.dylib"));
++#elif defined __ANDROID__
++	Array<File>		 dllFiles = dir.GetFilesByPattern(String(filePrefix).Append("*.so"));
++	const Array<File>	&libFiles = dir.GetFilesByPattern(String("lib").Append(filePrefix).Append("*.so"));
++
++	foreach (const File &libFile, libFiles) dllFiles.Add(libFile);
+ #else
+ 	const Array<File>	&dllFiles = dir.GetFilesByPattern(String(filePrefix).Append("*.so"));
+ #endif
+diff --git a/runtime/common/config.cpp b/runtime/common/config.cpp
+index 36765bf7..75c8fe94 100755
+--- a/runtime/common/config.cpp
++++ b/runtime/common/config.cpp
+@@ -310,7 +310,7 @@ BoCA::ApplicationConfig::ApplicationConfig()
+ 
+ 		if (configDir != NIL)
+ 		{
+-#if !defined(__WIN32__) && !defined(__APPLE__) && !defined(__HAIKU__)
++#if !defined(__WIN32__) && !defined(__APPLE__) && !defined(__HAIKU__) && !defined(__ANDROID__)
+ 			if (!configDir.EndsWith("/.config/")) configDir.Append(".");
+ #endif
+ 			configDir.Append(applicationPrefix).Append(Directory::GetDirectoryDelimiter());
+@@ -318,7 +318,7 @@ BoCA::ApplicationConfig::ApplicationConfig()
+ 
+ 		if (cacheDir != NIL)
+ 		{
+-#if !defined(__WIN32__) && !defined(__APPLE__) && !defined(__HAIKU__)
++#if !defined(__WIN32__) && !defined(__APPLE__) && !defined(__HAIKU__) && !defined(__ANDROID__)
+ 			if (!cacheDir.EndsWith("/.cache/")) cacheDir.Append(".");
+ #endif
+ 			cacheDir.Append(applicationPrefix).Append(Directory::GetDirectoryDelimiter());
+diff --git a/runtime/common/utilities.cpp b/runtime/common/utilities.cpp
+index 590414f8..c0177fcf 100755
+--- a/runtime/common/utilities.cpp
++++ b/runtime/common/utilities.cpp
+@@ -14,6 +14,10 @@
+ #include <boca/common/config.h>
+ #include <boca/common/i18n.h>
+ 
++#ifdef __ANDROID__
++#	include <android/log.h>
++#endif
++
+ #if !defined __WIN32__
+ #	include <dlfcn.h>
+ #endif
+@@ -39,7 +43,11 @@ Void BoCA::Utilities::InfoMessage(const String &message, const String &replace1,
+ 	i18n->SetContext("Messages");
+ 
+ 	if (!config->GetIntValue("Settings", "EnableConsole", False)) QuickMessage(i18n->TranslateString(message).Replace("%1", replace1).Replace("%2", replace2), i18n->TranslateString("Info"), Message::Buttons::Ok, Message::Icon::Information);
++#ifdef __ANDROID__
++	else							      __android_log_print(ANDROID_LOG_INFO, "freac-boca", "%s: %s", (const char *) i18n->TranslateString("Info").ConvertTo("UTF-8"), (const char *) i18n->TranslateString(message).Replace("%1", replace1).Replace("%2", replace2).ConvertTo("UTF-8"));
++#else
+ 	else							      Console::OutputString(String("\n").Append(i18n->TranslateString("Info")).Append(": ").Append(i18n->TranslateString(message).Replace("%1", replace1).Replace("%2", replace2)).Append("\n"));
++#endif
+ }
+ 
+ /* Print a warning message.
+@@ -52,7 +60,11 @@ Void BoCA::Utilities::WarningMessage(const String &message, const String &replac
+ 	i18n->SetContext("Messages");
+ 
+ 	if (!config->GetIntValue("Settings", "EnableConsole", False)) QuickMessage(i18n->TranslateString(message).Replace("%1", replace1).Replace("%2", replace2), i18n->TranslateString("Warning"), Message::Buttons::Ok, Message::Icon::Warning);
++#ifdef __ANDROID__
++	else							      __android_log_print(ANDROID_LOG_WARN, "freac-boca", "%s: %s", (const char *) i18n->TranslateString("Warning").ConvertTo("UTF-8"), (const char *) i18n->TranslateString(message).Replace("%1", replace1).Replace("%2", replace2).ConvertTo("UTF-8"));
++#else
+ 	else							      Console::OutputString(String("\n").Append(i18n->TranslateString("Warning")).Append(": ").Append(i18n->TranslateString(message).Replace("%1", replace1).Replace("%2", replace2)).Append("\n"));
++#endif
+ }
+ 
+ /* Print an error message.
+@@ -65,7 +77,11 @@ Void BoCA::Utilities::ErrorMessage(const String &message, const String &replace1
+ 	i18n->SetContext("Errors");
+ 
+ 	if (!config->GetIntValue("Settings", "EnableConsole", False)) QuickMessage(i18n->TranslateString(message).Replace("%1", replace1).Replace("%2", replace2), i18n->TranslateString("Error"), Message::Buttons::Ok, Message::Icon::Error);
++#ifdef __ANDROID__
++	else							      __android_log_print(ANDROID_LOG_ERROR, "freac-boca", "%s: %s", (const char *) i18n->TranslateString("Error").ConvertTo("UTF-8"), (const char *) i18n->TranslateString(message).Replace("%1", replace1).Replace("%2", replace2).ConvertTo("UTF-8"));
++#else
+ 	else							      Console::OutputString(String("\n").Append(i18n->TranslateString("Error")).Append(": ").Append(i18n->TranslateString(message).Replace("%1", replace1).Replace("%2", replace2)).Append("\n"));
++#endif
+ }
+ 
+ /* Returns a string representing the duration given in ticks in the format hh:mm:ss.fff.
+@@ -89,6 +105,18 @@ String BoCA::Utilities::GetBoCADirectory()
+ {
+ 	Directory	 bocaDirectory(GUI::Application::GetApplicationDirectory().Append("boca"));
+ 
++#ifdef __ANDROID__
++	if (!bocaDirectory.Exists())
++	{
++		/* On Android, native component .so files live flat in nativeLibraryDir
++		 * (e.g. libboca_decoder_flac.so) or in appData/boca for downloaded modules.
++		 */
++		Directory	 appDir(GUI::Application::GetApplicationDirectory());
++
++		if (appDir.Exists()) return String(appDir).Append(kDelimiter);
++	}
++#endif
++
+ #if !defined __WIN32__
+ 	if (!bocaDirectory.Exists())
+ 	{

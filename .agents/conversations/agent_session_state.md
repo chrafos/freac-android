@@ -1,8 +1,8 @@
 # Agent Session State — `freac-android`
 
 Last updated: 2026-12-11 (Asia/Bangkok, +07:00)  
-Branch: `master` (`69c7c723`)  
-Status: **Phase 1 code complete (awaiting build/verification gate); ready for Phase 2 (`freac_core` decoupling)**  
+Branch: `master`  
+Status: **Phase 2 code complete (awaiting build/verification gate); ready for Phase 3 (BoCA hybrid static/plugin Registry, base codecs + AAudio, companion plugin packs)**  
 Agent memory IDs (`jcode-extras`):
 - `mem_1796927021272_991437071` (initial full architecture plan)
 - `mem_1796927235692_625510751` (updated plan with locked user decisions)
@@ -35,7 +35,17 @@ Agent memory IDs (`jcode-extras`):
   - `android/cmake/android-arm64.toolchain.cmake` (`arm64-v8a`, `android-26`, `c++_static`, `ANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON`).
   - `android/cmake/OptimizationFlags.cmake` (split `-Oz` ThinLTO/ICF/hidden vs `-O3 -march=armv8-a+simd`, `-Wl,-z,max-page-size=16384`).
   - `android/cmake/SmoothCore.cmake` (`smooth_core` + bundled `zlib`, `libbz2`, `libiconv`, `libxml2`, `libjpeg`, `libpng`, `libwebp`).
-  - Root `CMakeLists.txt`.
+  - `android/patches/smooth-android-headless.patch`: updated to also include `Layer`, `Entry`, and `ListEntry` headless stubs in `smooth/classes/gui/headless_stubs.cpp`.
+- `android/patches/boca-android-core.patch`: Android updates for `boca/runtime/common/utilities.cpp` (logcat + `nativeLibraryDir` discovery), `boca/runtime/application/registry.cpp` (`libboca_<type>_*.so` matching), and `boca/runtime/common/config.cpp` (clean `appData`/`appCache` subdirs).
+
+## Phase 2 Artifacts Implemented (No Build Run Yet)
+- `android/core/host_callbacks.h` + `host_callbacks.cpp`: thread-safe `HostCallbacks` bridge for lossy-to-lossless confirmation, single/batch overwrite prompts, single-file format picker, single-output-file picker, messages, job errors/warnings, job status updates, CDDB errors, and CDDB multi-match selection.
+- `android/core/android_joblist.h` + `android_joblist.cpp`: GUI-free `AndroidJobList` wired to `BoCA::JobList` signals (`onComponentAddTrack`, `onComponentRemoveTrack`, `onComponentModifyTrack`, `onComponentSelectTrack`, `onComponentMarkTrack`/`UnmarkTrack`, `doAddFiles`, `doRemoveAllTracks`, `getTrackList`), plus mark/select/pattern/playlist operations.
+- `android/core/splitter_engine.h` + `splitter_engine.cpp`: GUI-free `SplitterEngine` extracted from `DialogSplitter` supporting Time, Parts, and Metadata split modes, track-boundary vs sample-accurate splitting, repeat-end overlap, preview generation, and `JobConvert` scheduling.
+- `android/core/cddb_service.h` + `cddb_service.cpp`: headless `CDDBService` replacing `cddbQueryDlg::QueryCDDB` (cache -> local CDDB -> remote CDDB, auto-select or `HostCallbacks::onCDDBMultiMatch`, submit).
+- `android/core/freac_android_context.h` + `freac_android_context.cpp`: `AndroidEngineContext` lifecycle owner configuring smooth/BoCA sandbox paths, initializing `BoCA::Init("fre:ac")`, `AndroidJobList`, and `JobManager`.
+- Guarded GUI coupling under `__ANDROID__` in `src/jobs/job.cpp`, `src/jobs/jobmanager.cpp`, `src/jobs/engine/convert.cpp`, `src/jobs/joblist/addfiles.cpp`, `src/jobs/joblist/addtracks.cpp`, `src/engine/converter.cpp`, `src/progress.cpp`, `src/utilities.cpp`, `src/config.cpp`.
+- `android/cmake/BocaCore.cmake` (`libboca-1.0.so` shared runtime) and `android/cmake/FreacCore.cmake` (`freac_core` static engine with `-O3 -march=armv8-a+simd` on `engine/*` hot paths and `-Oz` ThinLTO/ICF on glue), wired into root `CMakeLists.txt`.
 
 ## Locked User Requirements & Decisions
 1. **Target**: Android `arm64-v8a` only (`minSdk 26`, `targetSdk 34`, 16 KB ELF page alignment `-Wl,-z,max-page-size=16384`).

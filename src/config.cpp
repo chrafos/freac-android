@@ -499,7 +499,7 @@ freac::Config::Config()
 
 	/* Set default output folder.
 	 */
-	Config::SettingsEncoderOutputDirectoryDefault = S::System::System::GetPersonalFilesDirectory(S::System::PersonalFilesMusic);
+	if (Config::SettingsEncoderOutputDirectoryDefault == NIL) Config::SettingsEncoderOutputDirectoryDefault = S::System::System::GetPersonalFilesDirectory(S::System::PersonalFilesMusic);
 
 	/* Append directory delimiter to output paths.
 	 */

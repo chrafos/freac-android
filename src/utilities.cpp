@@ -15,6 +15,10 @@
 
 #include <cddb/cddb.h>
 
+#ifdef __ANDROID__
+#	include "../android/core/host_callbacks.h"
+#endif
+
 #ifdef __WIN32__
 #	include <windows.h>
 #endif
@@ -52,6 +56,7 @@ static const String	 kInitialKeyPattern  = "<initialkey>";
 
 Void freac::Utilities::FillGenreList(List *list)
 {
+#ifndef __ANDROID__
 	BoCA::Config	*config = BoCA::Config::Get();
 
 	list->AddEntry(NIL);
@@ -265,10 +270,12 @@ Void freac::Utilities::FillGenreList(List *list)
 	list->AddEntry("Trop Rock");
 	list->AddEntry("Vocal");
 	list->AddEntry("World Music");
+#endif
 }
 
 Void freac::Utilities::UpdateGenreList(List *list, const String &genre)
 {
+#ifndef __ANDROID__
 	if (genre == NIL) return;
 
 	BoCA::Config	*config = BoCA::Config::Get();
@@ -295,6 +302,7 @@ Void freac::Utilities::UpdateGenreList(List *list, const String &genre)
 	list->RemoveAllEntries();
 
 	FillGenreList(list);
+#endif
 }
 
 String freac::Utilities::GetOutputFileName(const BoCA::Config *config, const Track &track)
@@ -553,6 +561,12 @@ String freac::Utilities::GetSingleOutputFileName(const BoCA::Config *config, con
 
 	if (singleOutputFileName != NIL || enableConsole) return singleOutputFileName;
 
+#ifdef __ANDROID__
+	String	 outputDirectory = BoCA::Utilities::GetAbsolutePathName(config->GetStringValue(Config::CategorySettingsID, Config::SettingsEncoderOutputDirectoryID, Config::SettingsEncoderOutputDirectoryDefault));
+	String	 defaultFullPath = outputDirectory.Append(GetSingleOutputFileNameDefault(config, tracks));
+
+	return AndroidHost::RequestSingleOutputFile(tracks, defaultFullPath);
+#else
 	/* Instantiate selected encoder.
 	 */
 	Registry		&boca	 = Registry::Get();
@@ -610,6 +624,7 @@ String freac::Utilities::GetSingleOutputFileName(const BoCA::Config *config, con
 	}
 
 	return singleOutputFileName;
+#endif
 }
 
 String freac::Utilities::GetSingleOutputFileNameDefault(const BoCA::Config *config, const Array<Track> &tracks)

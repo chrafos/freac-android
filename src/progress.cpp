@@ -39,14 +39,20 @@ freac::Progress::Progress(const BoCA::Config *iConfiguration)
 
 	/* Get main window handle for taskbar/dock progress.
 	 */
+#ifndef __ANDROID__
 	window = Window::GetNthWindow(0);
+#else
+	window = NIL;
+#endif
 }
 
 freac::Progress::~Progress()
 {
 	/* Remove progress indicator from taskbar/dock.
 	 */
+#ifndef __ANDROID__
 	if (window != NIL && progressIndicators.GetLast() == this) window->SetProgressIndicator(Window::ProgressIndicatorNone);
+#endif
 
 	/* Remove ourselves from progress indicator array.
 	 */
@@ -147,7 +153,9 @@ Void freac::Progress::Start()
 
 	/* Show progress in taskbar.
 	 */
+#ifndef __ANDROID__
 	if (window != NIL && progressIndicators.GetLast() == this) window->SetProgressIndicator(Window::ProgressIndicatorNormal, 0.0);
+#endif
 }
 
 Void freac::Progress::Pause()
@@ -158,7 +166,9 @@ Void freac::Progress::Pause()
 
 	/* Set taskbar progress state to paused.
 	 */
+#ifndef __ANDROID__
 	if (window != NIL && progressIndicators.GetLast() == this) window->SetProgressIndicator(Window::ProgressIndicatorPaused);
+#endif
 }
 
 Void freac::Progress::Resume()
@@ -172,7 +182,9 @@ Void freac::Progress::Resume()
 
 	/* Set taskbar/dock progress state to normal.
 	 */
+#ifndef __ANDROID__
 	if (window != NIL && progressIndicators.GetLast() == this) window->SetProgressIndicator(Window::ProgressIndicatorNormal);
+#endif
 }
 
 Void freac::Progress::StartTrack(const Track &track)
@@ -266,7 +278,9 @@ Void freac::Progress::UpdateTrack(const Track &track, Int64 position)
 
 	/* Show progress in taskbar/dock.
 	 */
+#ifndef __ANDROID__
 	if (window != NIL && progressIndicators.GetLast() == this) window->SetProgressIndicator(Window::ProgressIndicatorNormal, Math::Min(100.0, totalProgress * 100.0));
+#endif
 }
 
 Void freac::Progress::FinishTrack(const Track &track, Bool stepsLeft)

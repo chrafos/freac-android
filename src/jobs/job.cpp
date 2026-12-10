@@ -11,7 +11,11 @@
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
 #include <jobs/job.h>
-#include <dialogs/error.h>
+#ifndef __ANDROID__
+#	include <dialogs/error.h>
+#else
+#	include "../../android/core/host_callbacks.h"
+#endif
 
 #include <time.h>
 
@@ -37,6 +41,7 @@ freac::Job::Job() : ListEntry("Job")
 
 	configuration	= BoCA::Config::Copy();
 
+#ifndef __ANDROID__
 	progressLabel	= new Text(i18n->TranslateString("%1:", "Characters").Replace("%1", i18n->TranslateString("Progress")), Point(7, 23));
 
 	progress	= new Progressbar(Point(progressLabel->GetX() + progressLabel->GetUnscaledTextWidth() + 7, progressLabel->GetY() - 3), Size(200, 0), OR_HORZ, PB_NOTEXT, 0, 1000, 0);
@@ -72,6 +77,14 @@ freac::Job::Job() : ListEntry("Job")
 
 	onChangeSize.Connect(&Job::OnChangeSize, this);
 	onLeftButtonDoubleClick.Connect(&Job::OnDoubleClick, this);
+#else
+	progressLabel	= NIL;
+	progress	= NIL;
+	progressValue	= NIL;
+	timeLabel	= NIL;
+	timeValue	= NIL;
+	closeHotspot	= NIL;
+#endif
 
 	all.Add(this, GetHandle());
 
@@ -112,6 +125,7 @@ freac::Job::~Job()
 
 	/* Delete sub-objects.
 	 */
+#ifndef __ANDROID__
 	DeleteObject(progressLabel);
 	DeleteObject(progress);
 	DeleteObject(progressValue);
@@ -120,6 +134,7 @@ freac::Job::~Job()
 	DeleteObject(timeValue);
 
 	DeleteObject(closeHotspot);
+#endif
 }
 
 Int freac::Job::Schedule()
@@ -183,7 +198,9 @@ Int freac::Job::Run()
 
 	running.Remove(GetHandle());
 
+#ifndef __ANDROID__
 	closeHotspot->Activate();
+#endif
 
 	/* Notify about finished job.
 	 */
@@ -220,6 +237,7 @@ Bool freac::Job::ReadyToRun()
 
 Void freac::Job::OnChangeSize(const Size &nSize)
 {
+#ifndef __ANDROID__
 	Rect	 clientRect = Rect(GetPosition(), GetSize());
 	Size	 clientSize = Size(clientRect.right - clientRect.left, clientRect.bottom - clientRect.top);
 
@@ -246,15 +264,18 @@ Void freac::Job::OnChangeSize(const Size &nSize)
 	timeValue->Show();
 
 	if (surface) surface->EndPaint();
+#endif
 }
 
 Void freac::Job::OnDoubleClick()
 {
+#ifndef __ANDROID__
 	if (closeHotspot->IsActive() && closeHotspot->IsMouseOver()) return;
 
 	ErrorDialog	 dialog(GetErrors());
 
 	dialog.ShowDialog();
+#endif
 }
 
 Void freac::Job::OnClickToClose()
@@ -278,6 +299,7 @@ Void freac::Job::OnClickToClose()
 
 Int freac::Job::Paint(Int message)
 {
+#ifndef __ANDROID__
 	if (!IsRegistered()) return Error();
 	if (!IsVisible())    return Success();
 
@@ -320,12 +342,16 @@ Int freac::Job::Paint(Int message)
 	}
 
 	return Widget::Paint(message);
+#else
+	return Success();
+#endif
 }
 
 Int freac::Job::SetText(const String &newText)
 {
 	if (text == newText) return Success();
 
+#ifndef __ANDROID__
 	Surface	*surface = (IsVisible() ? GetDrawSurface() : NIL);
 
 	if (surface) surface->StartPaint(GetVisibleArea());
@@ -333,12 +359,18 @@ Int freac::Job::SetText(const String &newText)
 	Widget::SetText(newText);
 
 	if (surface) surface->EndPaint();
+#else
+	Widget::SetText(newText);
+
+	AndroidHost::NotifyJobStatus(GetHandle(), text, previousSecondsLeft, 0);
+#endif
 
 	return Success();
 }
 
 Int freac::Job::SetProgress(Int nValue)
 {
+#ifndef __ANDROID__
 	Surface	*surface = (IsVisible() ? GetDrawSurface() : NIL);
 
 	if (surface) surface->StartPaint(GetVisibleArea());
@@ -366,13 +398,25 @@ Int freac::Job::SetProgress(Int nValue)
 	}
 
 	if (surface) surface->EndPaint();
+#else
+	Int64	 totalTicks  = S::System::System::Clock() - startTicks;
+	Int	 secondsLeft = nValue > 0 ? (Int) (totalTicks * ((1000.0 - nValue) / nValue)) / 1000 + (nValue < 1000 ? 1 : 0) : 0;
+
+	if (secondsLeft < previousSecondsLeft || secondsLeft >= previousSecondsLeft + 2 || nValue >= 1000) previousSecondsLeft = secondsLeft;
+
+	AndroidHost::NotifyJobStatus(GetHandle(), text, nValue, previousSecondsLeft);
+#endif
 
 	return Success();
 }
 
 Int freac::Job::GetProgress() const
 {
+#ifndef __ANDROID__
 	return progress->GetValue();
+#else
+	return 0;
+#endif
 }
 
 String freac::Job::SecondsToString(UnsignedInt seconds)

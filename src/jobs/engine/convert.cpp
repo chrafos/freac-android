@@ -31,7 +31,11 @@
 #include <support/notification.h>
 
 #include <dialogs/overwrite.h>
-#include <dialogs/format.h>
+#ifndef __ANDROID__
+#	include <dialogs/format.h>
+#else
+#	include "../../android/core/host_callbacks.h"
+#endif
 
 #include <cddb/cddbcache.h>
 
@@ -210,6 +214,7 @@ Error freac::JobConvert::Precheck()
 		if (haveLossyTracks)
 		{
 			BoCA::Config	*config = BoCA::Config::Get();
+#ifndef __ANDROID__
 			MessageDlg	 messageBox(i18n->TranslateString("You seem to be converting from a lossy to a lossless format.\n\nPlease be aware that quality loss cannot be undone, so this process\nwill not improve quality in any way, and most likely increase file size.\n\nWould you like to continue anyway?", "Messages"), i18n->TranslateString("Warning"), Message::Buttons::YesNo, Message::Icon::Warning, i18n->TranslateString("Do not display this warning again"), &doNotWarnAgain);
 
 			messageBox.ShowDialog();
@@ -217,6 +222,13 @@ Error freac::JobConvert::Precheck()
 			config->SetIntValue(Config::CategorySettingsID, Config::SettingsWarnLossyToLosslessID, !doNotWarnAgain);
 
 			if (messageBox.GetButtonCode() == Message::Button::No) return Error();
+#else
+			Bool	 proceed = AndroidHost::ConfirmLossyToLossless(i18n->TranslateString("You seem to be converting from a lossy to a lossless format.\n\nPlease be aware that quality loss cannot be undone, so this process\nwill not improve quality in any way, and most likely increase file size.\n\nWould you like to continue anyway?", "Messages"), &doNotWarnAgain);
+
+			config->SetIntValue(Config::CategorySettingsID, Config::SettingsWarnLossyToLosslessID, !doNotWarnAgain);
+
+			if (!proceed) return Error();
+#endif
 		}
 	}
 
@@ -279,6 +291,7 @@ Error freac::JobConvert::Precheck()
 		 */
 		if (existingTracks.Length() > 0 && !overwriteAllFiles)
 		{
+#ifndef __ANDROID__
 			/* Display dialog to confirm overwrite.
 			 */
 			DialogConfirmOverwrite	 dialog(existingTracks);
@@ -303,6 +316,27 @@ Error freac::JobConvert::Precheck()
 				 */
 				return Error();
 			}
+#else
+			Array<Int>	 userActions;
+			Int		 userAction = ConfirmOverwrite::Action::None;
+
+			if (!AndroidHost::ConfirmOverwriteBatch(existingTracks, userActions, userAction)) return Error();
+
+			if (userAction == ConfirmOverwrite::Action::Confirm || userAction == ConfirmOverwrite::Action::SkipAll)
+			{
+				for (Int i = 0; i < existingTracks.Length(); i++)
+				{
+					Int	 action = (i < userActions.Length()) ? userActions.GetNth(i) : ConfirmOverwrite::Action::Overwrite;
+
+					if (action == ConfirmOverwrite::Action::Skip) tracks.Remove(existingTracks.GetNth(i).GetTrackID());
+					else					      trackActions.Add(action, existingTracks.GetNth(i).GetTrackID());
+				}
+			}
+			else
+			{
+				return Error();
+			}
+#endif
 		}
 	}
 
@@ -530,6 +564,7 @@ Error freac::JobConvert::Perform()
 
 	/* Set up per worker progress displays.
 	 */
+#ifndef __ANDROID__
 	Array<Text *, Void *>		 workerText;
 	Array<Progressbar *, Void *>	 workerProgress;
 
@@ -559,6 +594,7 @@ Error freac::JobConvert::Perform()
 
 		workerProgress.Add(progress);
 	}
+#endif
 
 	/* Start progress display (note that this needs to be done after
 	 * GetSingleOutputFileName in single file mode as otherwise the
@@ -618,7 +654,9 @@ Error freac::JobConvert::Perform()
 
 			workerQueue.Remove(worker->GetThreadID());
 
+#ifndef __ANDROID__
 			SetHeight(51 + workerQueue.Length() * 20);
+#endif
 
 			/* Unlock track device and output file if necessary.
 			 */
@@ -750,10 +788,12 @@ Error freac::JobConvert::Perform()
 			{
 				if (worker->IsWaiting()) continue;
 
+#ifndef __ANDROID__
 				Window	*window	 = GetContainerWindow();
 				Surface	*surface = (window ? window->GetDrawSurface() : NIL);
 
 				if (surface) surface->StartPaint(window->GetVisibleArea());
+#endif
 
 				const Track	&workerTrack = worker->GetTrackToConvert();
 
@@ -765,7 +805,9 @@ Error freac::JobConvert::Perform()
 
 				progress->UpdateTrack(workerTrack, worker->GetTrackPosition());
 
+#ifndef __ANDROID__
 				if (surface) surface->EndPaint();
+#endif
 
 				break;
 			}
@@ -825,6 +867,7 @@ Error freac::JobConvert::Perform()
 
 		/* Update per track progress values.
 		 */
+#ifndef __ANDROID__
 		if ( GetHeight() < 51 + workerQueue.Length() * 20 ||
 		    (GetHeight() > 51 + workerQueue.Length() * 20 && allTracksAssigned))
 		{
@@ -878,6 +921,7 @@ Error freac::JobConvert::Perform()
 		}
 
 		if (surface) surface->EndPaint();
+#endif
 
 		/* Sleep for 25ms and continue if no worker found.
 		 */
@@ -939,11 +983,19 @@ Error freac::JobConvert::Perform()
 
 					i18n->SetContext("Messages");
 
+#ifndef __ANDROID__
 					MessageDlg	 confirmation(i18n->TranslateString("The output file %1\nalready exists! Do you want to overwrite it?").Replace("%1", track.outputFile), i18n->TranslateString("File already exists"), Message::Buttons::YesNoCancel, Message::Icon::Question, i18n->TranslateString("Overwrite all further files"), &overwriteAllFiles);
 
 					confirmation.ShowDialog();
 
 					if (confirmation.GetButtonCode() == Message::Button::Cancel)
+#else
+					Int	 decision = AndroidHost::ConfirmOverwriteSingle(track.outputFile, &overwriteAllFiles);
+
+					if (decision == AndroidHost::OverwriteYesAll) overwriteAllFiles = True;
+
+					if (decision == AndroidHost::OverwriteCancel)
+#endif
 					{
 						abort = True;
 
@@ -955,7 +1007,11 @@ Error freac::JobConvert::Perform()
 						break;
 					}
 
+#ifndef __ANDROID__
 					if (confirmation.GetButtonCode() == Message::Button::No)
+#else
+					if (decision == AndroidHost::OverwriteSkip)
+#endif
 					{
 						overwriteAllFiles = False;
 
@@ -1031,6 +1087,7 @@ Error freac::JobConvert::Perform()
 
 	/* Delete per worker progress displays.
 	 */
+#ifndef __ANDROID__
 	foreach (Text *text, workerText) DeleteObject(text);
 	foreach (Progressbar *progress, workerProgress) DeleteObject(progress);
 
@@ -1038,6 +1095,7 @@ Error freac::JobConvert::Perform()
 	workerProgress.RemoveAll();
 
 	SetHeight(51);
+#endif
 
 	/* Verify single file encodes.
 	 */
@@ -1650,9 +1708,15 @@ Format freac::JobConvert::GetSingleTrackSampleFormat() const
 
 	/* Display dialog to select output format.
 	 */
+#ifndef __ANDROID__
 	DialogSelectFormat	 dialog(targetFormats);
 
 	if (dialog.ShowDialog() == Success()) return sourceFormats.GetNth(dialog.GetSelectedEntryNumber());
+#else
+	Int	 selectedIndex = AndroidHost::SelectSingleFileFormat(targetFormats);
+
+	if (selectedIndex >= 0 && selectedIndex < sourceFormats.Length()) return sourceFormats.GetNth(selectedIndex);
+#endif
 
 	return Format();
 }

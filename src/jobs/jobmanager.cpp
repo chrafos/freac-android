@@ -17,7 +17,11 @@
 
 #include <support/autorelease.h>
 
-#include <dialogs/error.h>
+#ifndef __ANDROID__
+#	include <dialogs/error.h>
+#else
+#	include "../../android/core/host_callbacks.h"
+#endif
 
 freac::JobManager	*freac::JobManager::instance = NIL;
 
@@ -158,23 +162,33 @@ Void freac::JobManager::ManagerThread()
 				{
 					if (displayErrors)
 					{
+#ifndef __ANDROID__
 						ErrorDialog	 dialog(job->GetErrors());
 
 						dialog.ShowDialog();
+#else
+						AndroidHost::NotifyJobErrors(job->GetErrors(), job->GetWarnings());
+#endif
 					}
 
+#ifndef __ANDROID__
 					finished.LockForWrite();
 
 					continue;
+#endif
 				}
 
 				/* Check for warnings and keep job object alive if any.
 				 */
 				if (job->GetWarnings().Length() > 0 && !enableConsole)
 				{
+#ifndef __ANDROID__
 					finished.LockForWrite();
 
 					continue;
+#else
+					if (job->GetErrors().Length() == 0) AndroidHost::NotifyJobErrors(job->GetErrors(), job->GetWarnings());
+#endif
 				}
 
 				Object::DeleteObject(job);
