@@ -3,6 +3,7 @@ package org.freac.android.core
 import android.content.Context
 import android.net.Uri
 import android.os.ParcelFileDescriptor
+import android.provider.DocumentsContract
 import android.provider.OpenableColumns
 import java.io.File
 import java.io.FileInputStream
@@ -41,6 +42,52 @@ object SafAndModuleHelper {
             }
         }
         return uri.lastPathSegment
+    }
+
+    /**
+     * Recursively enumerates audio files under a SAF tree URI (OpenDocumentTree)
+     * and returns fd:// inputs for NativeBridge.nativeAddFiles.
+     */
+    fun resolveTreeToNativeInputs(context: Context, treeUri: Uri): List<String> {
+        val resolver = context.contentResolver
+        val rootDocId = DocumentsContract.getTreeDocumentId(treeUri)
+        val rootDoc = DocumentsContract.buildDocumentUriUsingTree(treeUri, rootDocId)
+        val uris = ArrayList<Uri>()
+
+        fun walk(docUri: Uri) {
+            val childrenUri = DocumentsContract.buildChildDocumentsUriUsingTree(
+                docUri,
+                DocumentsContract.getDocumentId(docUri)
+            )
+            runCatching {
+                resolver.query(
+                    childrenUri,
+                    arrayOf(
+                        DocumentsContract.Document.COLUMN_DOCUMENT_ID,
+                        DocumentsContract.Document.COLUMN_MIME_TYPE,
+                        DocumentsContract.Document.COLUMN_DISPLAY_NAME
+                    ),
+                    null, null, null
+                )?.use { cursor ->
+                    while (cursor.moveToNext()) {
+                        val docId = cursor.getString(0)
+                        val mime = cursor.getString(1)
+                        val childUri = DocumentsContract.buildDocumentUriUsingTree(treeUri, docId)
+                        if (mime == DocumentsContract.Document.MIME_TYPE_DIR) {
+                            walk(childUri)
+                        } else if (mime.startsWith("audio/") || mime == "application/ogg" ||
+                            mime == "application/octet-stream" || mime == "video/ogg"
+                        ) {
+                            uris.add(childUri)
+                        }
+                    }
+                }
+            }
+        }
+
+        walk(rootDoc)
+
+        return resolveUrisToNativeInputs(context, uris)
     }
 
     fun releaseOpenDescriptors() {

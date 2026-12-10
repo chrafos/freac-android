@@ -147,6 +147,21 @@ fun FreacMainApp(widthSizeClass: WindowWidthSizeClass) {
         }
     }
 
+    val folderPicker = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenDocumentTree()
+    ) { uri: Uri? ->
+        if (uri != null) {
+            scope.launch(Dispatchers.IO) {
+                val nativeInputs = SafAndModuleHelper.resolveTreeToNativeInputs(context, uri)
+                if (nativeInputs.isNotEmpty()) {
+                    NativeBridge.nativeAddFiles(nativeInputs.toTypedArray())
+                } else {
+                    snackbarHostState.showSnackbar("No audio files found in folder")
+                }
+            }
+        }
+    }
+
     val packPicker = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument()
     ) { uri: Uri? ->
@@ -227,6 +242,7 @@ fun FreacMainApp(widthSizeClass: WindowWidthSizeClass) {
                                 encoders = encoders,
                                 isCompact = false,
                                 onPickFiles = { audioPicker.launch(arrayOf("audio/*", "*/*")) },
+                                onPickFolder = { folderPicker.launch(null) },
                                 onSelectEncoder = { id ->
                                     selectedEncoderId = id
                                     NativeBridge.nativeSetConfigString("Settings", "Encoder", id)
@@ -257,6 +273,7 @@ fun FreacMainApp(widthSizeClass: WindowWidthSizeClass) {
                                 encoders = encoders,
                                 isCompact = !useSideRail,
                                 onPickFiles = { audioPicker.launch(arrayOf("audio/*", "*/*")) },
+                                onPickFolder = { folderPicker.launch(null) },
                                 onSelectEncoder = { id ->
                                     selectedEncoderId = id
                                     NativeBridge.nativeSetConfigString("Settings", "Encoder", id)

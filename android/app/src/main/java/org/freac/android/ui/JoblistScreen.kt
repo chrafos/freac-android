@@ -23,6 +23,7 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Album
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.SkipNext
@@ -71,6 +72,7 @@ fun JoblistScreen(
     encoders: List<ComponentInfo>,
     isCompact: Boolean = true,
     onPickFiles: () -> Unit,
+    onPickFolder: () -> Unit = {},
     onSelectEncoder: (String) -> Unit
 ) {
     val context = LocalContext.current
@@ -87,6 +89,11 @@ fun JoblistScreen(
                 Icon(Icons.Default.Add, contentDescription = null)
                 Spacer(Modifier.width(4.dp))
                 Text("Add Audio")
+            }
+            OutlinedButton(onClick = onPickFolder) {
+                Icon(Icons.Default.FolderOpen, contentDescription = null)
+                Spacer(Modifier.width(4.dp))
+                Text("Add Folder")
             }
 
             if (!conversion.isConverting) {
