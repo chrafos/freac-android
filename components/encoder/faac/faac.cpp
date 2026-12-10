@@ -14,7 +14,11 @@
 #include <smooth/dll.h>
 
 #include "faac.h"
-#include "config.h"
+#if defined BOCA_HEADLESS_CONFIG
+#	include "component_config_ids.h"
+#else
+#	include "config.h"
+#endif
 
 using namespace smooth::IO;
 
@@ -556,9 +560,13 @@ Bool BoCA::EncoderFAAC::ConvertArguments(Config *config)
 	return True;
 }
 
-ConfigLayer *BoCA::EncoderFAAC::GetConfigurationLayer()
+BoCA::ConfigLayer *BoCA::EncoderFAAC::GetConfigurationLayer()
 {
+#if defined BOCA_HEADLESS_CONFIG
+	return NIL;
+#else
 	if (configLayer == NIL) configLayer = new ConfigureFAAC();
 
 	return configLayer;
+#endif
 }

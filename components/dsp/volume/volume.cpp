@@ -13,7 +13,11 @@
 #include <smooth.h>
 
 #include "volume.h"
-#include "config.h"
+#if defined BOCA_HEADLESS_CONFIG
+#	include "component_config_ids.h"
+#else
+#	include "config.h"
+#endif
 
 const String &BoCA::DSPVolume::GetComponentSpecs()
 {
@@ -78,7 +82,11 @@ Int BoCA::DSPVolume::TransformData(Buffer<UnsignedByte> &data)
 
 ConfigLayer *BoCA::DSPVolume::GetConfigurationLayer()
 {
+#if defined BOCA_HEADLESS_CONFIG
+	return NIL;
+#else
 	if (configLayer == NIL) configLayer = new ConfigureVolume();
 
 	return configLayer;
+#endif
 }

@@ -14,7 +14,11 @@
 #include <smooth/dll.h>
 
 #include "fdkaac.h"
-#include "config.h"
+#if defined BOCA_HEADLESS_CONFIG
+#	include "component_config_ids.h"
+#else
+#	include "config.h"
+#endif
 
 using namespace smooth::IO;
 
@@ -670,7 +674,11 @@ Bool BoCA::EncoderFDKAAC::ConvertArguments(Config *config)
 
 ConfigLayer *BoCA::EncoderFDKAAC::GetConfigurationLayer()
 {
+#if defined BOCA_HEADLESS_CONFIG
+	return NIL;
+#else
 	if (configLayer == NIL) configLayer = new ConfigureFDKAAC();
 
 	return configLayer;
+#endif
 }

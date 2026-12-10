@@ -12,6 +12,7 @@
 
 #include <smooth.h>
 #include <smooth/dll.h>
+#include <smooth/io/drivers/driver_fd.h>
 
 #include "sndfile.h"
 
@@ -152,11 +153,7 @@ Bool BoCA::DecoderSndFile::CanOpenStream(const String &streamURI)
 	 */
 	FILE	*file = 0;
 
-#ifdef __WIN32__
-	file = _wfopen(Directory::MakeExtendedPath(File(streamURI)), L"rbN");
-#else
-	file = fopen(streamURI.ConvertTo("UTF-8"), "rbe");
-#endif
+	file = DriverFD::OpenFILE(streamURI, "rb");
 
 	if (file != NIL)
 	{
@@ -180,11 +177,7 @@ Error BoCA::DecoderSndFile::GetStreamInfo(const String &streamURI, Track &track)
 {
 	FILE	*file = 0;
 
-#ifdef __WIN32__
-	file = _wfopen(Directory::MakeExtendedPath(File(streamURI)), L"rbN");
-#else
-	file = fopen(streamURI.ConvertTo("UTF-8"), "rbe");
-#endif
+	file = DriverFD::OpenFILE(streamURI, "rb");
 
 	if (file == NIL) { errorState = True; errorString = "File not found"; }
 
@@ -382,11 +375,7 @@ Bool BoCA::DecoderSndFile::Activate()
 {
 	/* Open input file.
 	 */
-#ifdef __WIN32__
-	file = _wfopen(Directory::MakeExtendedPath(File(track.fileName)), L"rbN");
-#else
-	file = fopen(track.fileName.ConvertTo("UTF-8"), "rb");
-#endif
+	file = DriverFD::OpenFILE(track.fileName, "rb");
 
 	if (file == NIL) return False;
 

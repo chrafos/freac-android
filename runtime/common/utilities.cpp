@@ -14,6 +14,10 @@
 #include <boca/common/config.h>
 #include <boca/common/i18n.h>
 
+#ifdef __ANDROID__
+#	include <android/log.h>
+#endif
+
 #if !defined __WIN32__
 #	include <dlfcn.h>
 #endif
@@ -39,7 +43,11 @@ Void BoCA::Utilities::InfoMessage(const String &message, const String &replace1,
 	i18n->SetContext("Messages");
 
 	if (!config->GetIntValue("Settings", "EnableConsole", False)) QuickMessage(i18n->TranslateString(message).Replace("%1", replace1).Replace("%2", replace2), i18n->TranslateString("Info"), Message::Buttons::Ok, Message::Icon::Information);
+#ifdef __ANDROID__
+	else							      __android_log_print(ANDROID_LOG_INFO, "freac-boca", "%s: %s", (const char *) i18n->TranslateString("Info").ConvertTo("UTF-8"), (const char *) i18n->TranslateString(message).Replace("%1", replace1).Replace("%2", replace2).ConvertTo("UTF-8"));
+#else
 	else							      Console::OutputString(String("\n").Append(i18n->TranslateString("Info")).Append(": ").Append(i18n->TranslateString(message).Replace("%1", replace1).Replace("%2", replace2)).Append("\n"));
+#endif
 }
 
 /* Print a warning message.
@@ -52,7 +60,11 @@ Void BoCA::Utilities::WarningMessage(const String &message, const String &replac
 	i18n->SetContext("Messages");
 
 	if (!config->GetIntValue("Settings", "EnableConsole", False)) QuickMessage(i18n->TranslateString(message).Replace("%1", replace1).Replace("%2", replace2), i18n->TranslateString("Warning"), Message::Buttons::Ok, Message::Icon::Warning);
+#ifdef __ANDROID__
+	else							      __android_log_print(ANDROID_LOG_WARN, "freac-boca", "%s: %s", (const char *) i18n->TranslateString("Warning").ConvertTo("UTF-8"), (const char *) i18n->TranslateString(message).Replace("%1", replace1).Replace("%2", replace2).ConvertTo("UTF-8"));
+#else
 	else							      Console::OutputString(String("\n").Append(i18n->TranslateString("Warning")).Append(": ").Append(i18n->TranslateString(message).Replace("%1", replace1).Replace("%2", replace2)).Append("\n"));
+#endif
 }
 
 /* Print an error message.
@@ -65,7 +77,11 @@ Void BoCA::Utilities::ErrorMessage(const String &message, const String &replace1
 	i18n->SetContext("Errors");
 
 	if (!config->GetIntValue("Settings", "EnableConsole", False)) QuickMessage(i18n->TranslateString(message).Replace("%1", replace1).Replace("%2", replace2), i18n->TranslateString("Error"), Message::Buttons::Ok, Message::Icon::Error);
+#ifdef __ANDROID__
+	else							      __android_log_print(ANDROID_LOG_ERROR, "freac-boca", "%s: %s", (const char *) i18n->TranslateString("Error").ConvertTo("UTF-8"), (const char *) i18n->TranslateString(message).Replace("%1", replace1).Replace("%2", replace2).ConvertTo("UTF-8"));
+#else
 	else							      Console::OutputString(String("\n").Append(i18n->TranslateString("Error")).Append(": ").Append(i18n->TranslateString(message).Replace("%1", replace1).Replace("%2", replace2)).Append("\n"));
+#endif
 }
 
 /* Returns a string representing the duration given in ticks in the format hh:mm:ss.fff.
@@ -88,6 +104,18 @@ String BoCA::Utilities::ConvertTicksToTimestamp(UnsignedInt64 ticks, Bool always
 String BoCA::Utilities::GetBoCADirectory()
 {
 	Directory	 bocaDirectory(GUI::Application::GetApplicationDirectory().Append("boca"));
+
+#ifdef __ANDROID__
+	if (!bocaDirectory.Exists())
+	{
+		/* On Android, native component .so files live flat in nativeLibraryDir
+		 * (e.g. libboca_decoder_flac.so) or in appData/boca for downloaded modules.
+		 */
+		Directory	 appDir(GUI::Application::GetApplicationDirectory());
+
+		if (appDir.Exists()) return String(appDir).Append(kDelimiter);
+	}
+#endif
 
 #if !defined __WIN32__
 	if (!bocaDirectory.Exists())
@@ -113,6 +141,23 @@ DynamicLoader *BoCA::Utilities::LoadCodecDLL(const String &module)
 {
 	DynamicLoader	*loader = NIL;
 
+#ifdef __ANDROID__
+	/* On Android, check downloaded module codec libs in appData/boca/codecs
+	 * and appData/boca before falling back to dlopen / nativeLibraryDir.
+	 */
+	String	 configCodec = String(Config::Get()->configDir).Append("boca/codecs/lib").Append(module).Append(".so");
+
+	if (File(configCodec).Exists())
+	{
+		loader = new DynamicLoader(configCodec);
+
+		if (loader != NIL && loader->GetSystemModuleHandle() != NIL) return loader;
+
+		Object::DeleteObject(loader);
+		loader = NIL;
+	}
+#endif
+
 	/* Try loading a custom version of the codec.
 	 */
 #ifdef __WIN32__
@@ -132,6 +177,19 @@ DynamicLoader *BoCA::Utilities::LoadCodecDLL(const String &module)
 	 */
 	if (loader == NIL)
 	{
+#ifdef __ANDROID__
+		String	 configLib = String(Config::Get()->configDir).Append("boca/lib").Append(module).Append(".so");
+
+		if (File(configLib).Exists())
+		{
+			loader = new DynamicLoader(configLib);
+
+			if (loader != NIL && loader->GetSystemModuleHandle() != NIL) return loader;
+
+			Object::DeleteObject(loader);
+			loader = NIL;
+		}
+#endif
 #ifdef __WIN32__
 		if (File(GUI::Application::GetApplicationDirectory().Append(module).Append(".dll")).Exists())
 #endif
@@ -307,6 +365,11 @@ String BoCA::Utilities::NormalizeFileName(const String &fileName)
 	Int	 maxFolderLength = 255;
 	Int	 maxFileLength	 = 246;
 	String	 path		 = fileName;
+
+	/* Never normalize URI-style inputs: fd:// and device:// carry a scheme whose
+	 * double slash would be collapsed by path component processing.
+	 */
+	if (path.StartsWith("fd://") || path.StartsWith("device://") || path.StartsWith("file://")) return path;
 
 	/* Normalize directory delimiters.
 	 */

@@ -18,7 +18,13 @@
 #include <stdint.h>
 
 #include "opus.h"
-#include "config.h"
+#if defined BOCA_HEADLESS_CONFIG
+#	include "component_config_ids.h"
+#	define ConfigureOpus ConfigureOpusDecoderHeadless
+namespace BoCA { struct ConfigureOpusDecoderHeadless { static const String ConfigID; }; const String ConfigureOpusDecoderHeadless::ConfigID = "OpusDecoder"; }
+#else
+#	include "config.h"
+#endif
 
 using namespace smooth::IO;
 
@@ -503,7 +509,11 @@ Void BoCA::DecoderOpus::CloseMuxer(AS::MuxerComponent *muxer) const
 
 ConfigLayer *BoCA::DecoderOpus::GetConfigurationLayer()
 {
+#if defined BOCA_HEADLESS_CONFIG
+	return NIL;
+#else
 	if (configLayer == NIL) configLayer = new ConfigureOpus(osceSupported, bweSupported);
 
 	return configLayer;
+#endif
 }

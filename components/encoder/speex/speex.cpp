@@ -14,7 +14,11 @@
 #include <smooth/dll.h>
 
 #include "speex.h"
-#include "config.h"
+#if defined BOCA_HEADLESS_CONFIG
+#	include "component_config_ids.h"
+#else
+#	include "config.h"
+#endif
 
 const String &BoCA::EncoderSpeex::GetComponentSpecs()
 {
@@ -446,7 +450,11 @@ Bool BoCA::EncoderSpeex::ConvertArguments(Config *config)
 
 ConfigLayer *BoCA::EncoderSpeex::GetConfigurationLayer()
 {
+#if defined BOCA_HEADLESS_CONFIG
+	return NIL;
+#else
 	if (configLayer == NIL) configLayer = new ConfigureSpeex();
 
 	return configLayer;
+#endif
 }

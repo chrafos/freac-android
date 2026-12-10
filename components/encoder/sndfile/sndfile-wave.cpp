@@ -14,7 +14,13 @@
 #include <smooth/dll.h>
 
 #include "sndfile.h"
-#include "config.h"
+#if defined BOCA_HEADLESS_CONFIG
+#	include "component_config_ids.h"
+#	define ConfigureSndFile ConfigureSndFileWaveHeadless
+namespace BoCA { struct ConfigureSndFileWaveHeadless { static const String ConfigID; }; const String ConfigureSndFileWaveHeadless::ConfigID = "SndFileWave"; }
+#else
+#	include "config.h"
+#endif
 
 const String &BoCA::EncoderSndFile::GetComponentSpecs()
 {
@@ -149,9 +155,13 @@ String BoCA::EncoderSndFile::GetOutputFileExtension() const
 	return EncoderComponent::GetOutputFileExtension();
 }
 
-ConfigLayer *BoCA::EncoderSndFile::GetConfigurationLayer()
+BoCA::ConfigLayer *BoCA::EncoderSndFile::GetConfigurationLayer()
 {
+#if defined BOCA_HEADLESS_CONFIG
+	return NIL;
+#else
 	if (configLayer == NIL) configLayer = new ConfigureSndFile();
 
 	return configLayer;
+#endif
 }

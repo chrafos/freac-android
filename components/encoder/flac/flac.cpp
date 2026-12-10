@@ -14,7 +14,11 @@
 #include <smooth/dll.h>
 
 #include "flac.h"
-#include "config.h"
+#if defined BOCA_HEADLESS_CONFIG
+#	include "component_config_ids.h"
+#else
+#	include "config.h"
+#endif
 
 using namespace smooth::IO;
 
@@ -522,9 +526,13 @@ Bool BoCA::EncoderFLAC::ConvertArguments(Config *config)
 
 ConfigLayer *BoCA::EncoderFLAC::GetConfigurationLayer()
 {
+#if defined BOCA_HEADLESS_CONFIG
+	return NIL;
+#else
 	if (configLayer == NIL) configLayer = new ConfigureFLAC();
 
 	return configLayer;
+#endif
 }
 
 FLAC__StreamEncoderReadStatus BoCA::FLACStreamEncoderReadCallback(const FLAC__StreamEncoder *encoder, FLAC__byte buffer[], size_t *bytes, void *client_data)

@@ -384,6 +384,13 @@ Bool BoCA::AS::ComponentSpecs::LoadFromXML(const String &file)
 	return ParseXMLSpec(in.InputString(in.Size()).Trim());
 }
 
+Bool BoCA::AS::ComponentSpecs::ParseSpecs(const String &xml)
+{
+	String::InputFormat	 inputFormat("UTF-8");
+
+	return ParseXMLSpec(String(xml).Trim());
+}
+
 String BoCA::AS::ComponentSpecs::GetExternalArgumentsString(const Config *config)
 {
 	/* Get number of threads to use.

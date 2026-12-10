@@ -14,7 +14,11 @@
 #include <smooth/dll.h>
 
 #include "resample.h"
-#include "config.h"
+#if defined BOCA_HEADLESS_CONFIG
+#	include "component_config_ids.h"
+#else
+#	include "config.h"
+#endif
 
 const String &BoCA::DSPResample::GetComponentSpecs()
 {
@@ -206,7 +210,11 @@ Int BoCA::DSPResample::Flush(Buffer<UnsignedByte> &data)
 
 ConfigLayer *BoCA::DSPResample::GetConfigurationLayer()
 {
+#if defined BOCA_HEADLESS_CONFIG
+	return NIL;
+#else
 	if (configLayer == NIL) configLayer = new ConfigureResample();
 
 	return configLayer;
+#endif
 }

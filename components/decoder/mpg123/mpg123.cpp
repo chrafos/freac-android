@@ -14,7 +14,11 @@
 #include <smooth/dll.h>
 
 #include "mpg123.h"
-#include "config.h"
+#if defined BOCA_HEADLESS_CONFIG
+#	include "component_config_ids.h"
+#else
+#	include "config.h"
+#endif
 
 #include "../../shared/mp3frame.h"
 #include "../../shared/vbrtag.h"
@@ -391,7 +395,11 @@ Bool BoCA::DecoderMPG123::ParseVBRHeaders(InStream &in)
 
 ConfigLayer *BoCA::DecoderMPG123::GetConfigurationLayer()
 {
+#if defined BOCA_HEADLESS_CONFIG
+	return NIL;
+#else
 	if (configLayer == NIL) configLayer = new ConfigureMPG123();
 
 	return configLayer;
+#endif
 }

@@ -14,7 +14,11 @@
 #include <smooth/dll.h>
 
 #include "lame.h"
-#include "config.h"
+#if defined BOCA_HEADLESS_CONFIG
+#	include "component_config_ids.h"
+#else
+#	include "config.h"
+#endif
 
 const String &BoCA::EncoderLAME::GetComponentSpecs()
 {
@@ -551,7 +555,11 @@ Bool BoCA::EncoderLAME::ConvertArguments(Config *config)
 
 ConfigLayer *BoCA::EncoderLAME::GetConfigurationLayer()
 {
+#if defined BOCA_HEADLESS_CONFIG
+	return NIL;
+#else
 	if (configLayer == NIL) configLayer = new ConfigureLAME();
 
 	return configLayer;
+#endif
 }

@@ -346,6 +346,7 @@ namespace BoCA
 
 				Bool			 LoadFromDLL(const String &);
 				Bool			 LoadFromXML(const String &);
+				Bool			 ParseSpecs(const String &);
 
 				String			 GetExternalArgumentsString(const Config *);
 

@@ -24,7 +24,11 @@
 #endif
 
 #include "cdio.h"
-#include "config.h"
+#if defined BOCA_HEADLESS_CONFIG
+#	include "component_config_ids.h"
+#else
+#	include "config.h"
+#endif
 
 #ifndef PARANOIA_CB_CACHEERR
 #	define PARANOIA_CB_CACHEERR 13
@@ -363,6 +367,12 @@ Bool BoCA::DecoderCDIO::Deactivate()
 
 		if (!noCacheWarning)
 		{
+#ifdef __ANDROID__
+			BoCA::Utilities::WarningMessage("The CD-ROM drive appears to be seeking impossibly quickly.\n"
+							"This could be due to timer bugs, a drive that really is improbably fast,\n"
+							"or, most likely, a bug in cdparanoia's cache modelling.\n\n"
+							"Please consider using another drive for ripping audio CDs.");
+#else
 			MessageDlg	*msgBox = new MessageDlg("The CD-ROM drive appears to be seeking impossibly quickly.\n"
 								 "This could be due to timer bugs, a drive that really is improbably fast,\n"
 								 "or, most likely, a bug in cdparanoia's cache modelling.\n\n"
@@ -375,6 +385,7 @@ Bool BoCA::DecoderCDIO::Deactivate()
 			config->SaveSettings();
 
 			Object::DeleteObject(msgBox);
+#endif
 		}
 	}
 
@@ -574,9 +585,13 @@ Bool BoCA::DecoderCDIO::GetTrackSectors(Int &startSector, Int &endSector, Bool &
 
 ConfigLayer *BoCA::DecoderCDIO::GetConfigurationLayer()
 {
+#if defined BOCA_HEADLESS_CONFIG
+	return NIL;
+#else
 	if (configLayer == NIL) configLayer = new ConfigureCDIO();
 
 	return configLayer;
+#endif
 }
 
 String BoCA::DecoderCDIO::GetDriveID() const

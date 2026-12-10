@@ -14,7 +14,11 @@
 #include <smooth/dll.h>
 
 #include "mac.h"
-#include "config.h"
+#if defined BOCA_HEADLESS_CONFIG
+#	include "component_config_ids.h"
+#else
+#	include "config.h"
+#endif
 
 #ifndef WAVE_FORMAT_PCM
 #	define WAVE_FORMAT_PCM	      0x0001
@@ -240,7 +244,11 @@ Bool BoCA::EncoderMAC::ConvertArguments(Config *config)
 
 ConfigLayer *BoCA::EncoderMAC::GetConfigurationLayer()
 {
+#if defined BOCA_HEADLESS_CONFIG
+	return NIL;
+#else
 	if (configLayer == NIL) configLayer = new ConfigureMAC();
 
 	return configLayer;
+#endif
 }

@@ -14,7 +14,11 @@
 #include <smooth/dll.h>
 
 #include "vorbis.h"
-#include "config.h"
+#if defined BOCA_HEADLESS_CONFIG
+#	include "component_config_ids.h"
+#else
+#	include "config.h"
+#endif
 
 using namespace smooth::IO;
 
@@ -370,7 +374,11 @@ Bool BoCA::EncoderVorbis::ConvertArguments(Config *config)
 
 ConfigLayer *BoCA::EncoderVorbis::GetConfigurationLayer()
 {
+#if defined BOCA_HEADLESS_CONFIG
+	return NIL;
+#else
 	if (configLayer == NIL) configLayer = new ConfigureVorbis();
 
 	return configLayer;
+#endif
 }

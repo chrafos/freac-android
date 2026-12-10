@@ -11,7 +11,11 @@
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
 #include "cuesheet.h"
-#include "config.h"
+#if defined BOCA_HEADLESS_CONFIG
+#	include "component_config_ids.h"
+#else
+#	include "config.h"
+#endif
 
 using namespace smooth::IO;
 
@@ -675,7 +679,11 @@ Int BoCA::DecoderCueSheet::ReadData(Buffer<UnsignedByte> &data)
 
 ConfigLayer *BoCA::DecoderCueSheet::GetConfigurationLayer()
 {
+#if defined BOCA_HEADLESS_CONFIG
+	return NIL;
+#else
 	if (configLayer == NIL) configLayer = new ConfigureCueSheet();
 
 	return configLayer;
+#endif
 }

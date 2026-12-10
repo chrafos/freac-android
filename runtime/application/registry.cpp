@@ -11,6 +11,8 @@
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
 #include <boca/application/registry.h>
+#include <boca/application/staticregistry.h>
+#include <smooth/io/drivers/driver_fd.h>
 #include <boca/application/decodercomponent.h>
 #include <boca/application/encodercomponent.h>
 #include <boca/application/deviceinfocomponent.h>
@@ -65,6 +67,10 @@ BoCA::AS::Registry::Registry()
 	 * querying it while their specs are loaded.
 	 */
 	registry = this;
+
+	/* Register statically linked BoCA components (Android/core build).
+	 */
+	LoadStaticComponents();
 
 	/* Load available components by type.
 	 *
@@ -130,6 +136,15 @@ BoCA::AS::Registry::~Registry()
 	/* Unregister all components.
 	 */
 	foreach (ComponentSpecs *cs, componentSpecs) delete cs;
+
+	/* Run cleanup hooks for statically linked components.
+	 */
+	const Array<StaticComponentEntry>	&entries = GetStaticComponentEntries();
+
+	for (Int i = entries.Length() - 1; i >= 0; i--)
+	{
+		if (entries.GetNth(i).cleanup != NIL) entries.GetNth(i).cleanup();
+	}
 }
 
 Void BoCA::AS::Registry::LoadComponents(const Directory &dir, const String &prefix, const String &type)
@@ -144,6 +159,11 @@ Void BoCA::AS::Registry::LoadComponents(const Directory &dir, const String &pref
 	const Array<File>	&dllFiles = dir.GetFilesByPattern(String(filePrefix).Append("*.dll"));
 #elif defined __APPLE__
 	const Array<File>	&dllFiles = dir.GetFilesByPattern(String(filePrefix).Append("*.dylib"));
+#elif defined __ANDROID__
+	Array<File>		 dllFiles = dir.GetFilesByPattern(String(filePrefix).Append("*.so"));
+	const Array<File>	&libFiles = dir.GetFilesByPattern(String("lib").Append(filePrefix).Append("*.so"));
+
+	foreach (const File &libFile, libFiles) dllFiles.Add(libFile);
 #else
 	const Array<File>	&dllFiles = dir.GetFilesByPattern(String(filePrefix).Append("*.so"));
 #endif
@@ -157,7 +177,8 @@ Void BoCA::AS::Registry::LoadComponents(const Directory &dir, const String &pref
 
 		if (specs->LoadFromDLL(file))
 		{
-			InsertComponent(specs);
+			if (!ComponentExists(specs->id)) InsertComponent(specs);
+			else				 delete specs;
 		}
 		else
 		{
@@ -182,7 +203,8 @@ Void BoCA::AS::Registry::LoadComponents(const Directory &dir, const String &pref
 		{
 			ExternalUtilities::CheckParameterRequirements(specs);
 
-			InsertComponent(specs);
+			if (!ComponentExists(specs->id)) InsertComponent(specs);
+			else				 delete specs;
 		}
 		else
 		{
@@ -191,6 +213,99 @@ Void BoCA::AS::Registry::LoadComponents(const Directory &dir, const String &pref
 			delete specs;
 		}
 	}
+}
+
+namespace BoCA
+{
+	namespace AS
+	{
+		static Array<StaticComponentEntry> &StaticEntriesStorage()
+		{
+			static Array<StaticComponentEntry> entries;
+			return entries;
+		}
+	};
+};
+
+Void BoCA::AS::RegisterStaticComponent(const StaticComponentEntry &entry)
+{
+	StaticEntriesStorage().Add(entry);
+}
+
+const Array<BoCA::AS::StaticComponentEntry> &BoCA::AS::GetStaticComponentEntries()
+{
+	return StaticEntriesStorage();
+}
+
+Void BoCA::AS::Registry::LoadStaticComponents()
+{
+	Protocol				*debug	 = Protocol::Get("Debug output");
+	const Array<StaticComponentEntry>	&entries = GetStaticComponentEntries();
+
+	if (entries.Length() == 0) return;
+
+	static const char *componentTypes[] = { "muxer", "decoder", "deviceinfo", "dsp", "encoder", "extension", "output", "playlist", "tagger", "verifier", NIL };
+
+	for (Int t = 0; componentTypes[t] != NIL; t++)
+	{
+		for (Int i = 0; i < entries.Length(); i++)
+		{
+			const StaticComponentEntry	&entry = entries.GetNth(i);
+
+			if (strcmp(entry.componentType, componentTypes[t]) != 0) continue;
+
+			if (entry.init != NIL) entry.init();
+
+			ComponentSpecs	*specs = new ComponentSpecs();
+
+			debug->Write(String("  Registering static ").Append(entry.componentType).Append(" component ").Append(entry.componentName).Append("..."));
+
+			entry.populate(specs);
+
+			if (specs->func_GetComponentSpecs != NIL && specs->ParseSpecs(specs->func_GetComponentSpecs()))
+			{
+				if (!ComponentExists(specs->id)) InsertComponent(specs);
+				else				 delete specs;
+			}
+			else
+			{
+				debug->Write(String("    Failed to register static component ").Append(entry.componentName).Append("."));
+
+				delete specs;
+			}
+		}
+	}
+}
+
+Void BoCA::AS::Registry::ReloadExternalComponents()
+{
+	static const char	*componentTypes[] = { "muxer", "decoder", "deviceinfo", "dsp", "encoder", "extension", "output", "playlist", "tagger", "verifier", NIL };
+
+	Config	*configuration	   = Config::Get();
+	String	 bocaPrefix	   = "boca";
+	String	 applicationPrefix = BoCA::GetApplicationPrefix();
+	String	 bocaDirectory	   = Utilities::GetBoCADirectory();
+	String	 configDirectory   = String(configuration->configDir).Append(bocaPrefix).Append(Directory::GetDirectoryDelimiter());
+
+	for (Int i = 0; componentTypes[i] != NIL; i++)
+	{
+		const String	 type = componentTypes[i];
+
+		if (configDirectory != bocaDirectory) LoadComponents(configDirectory, bocaPrefix, type);
+
+		LoadComponents(bocaDirectory, bocaPrefix, type);
+
+		if (applicationPrefix != NIL && applicationPrefix != bocaPrefix)
+		{
+			if (configDirectory != bocaDirectory) LoadComponents(configDirectory, applicationPrefix, type);
+
+			LoadComponents(bocaDirectory, applicationPrefix, type);
+			LoadComponents(String(bocaDirectory).Append("..").Append(Directory::GetDirectoryDelimiter()).Append(applicationPrefix), applicationPrefix, type);
+		}
+	}
+
+	CheckComponents();
+	OrderComponents();
 }
 
 Void BoCA::AS::Registry::InsertComponent(ComponentSpecs *specs)
@@ -441,6 +556,18 @@ Bool BoCA::AS::Registry::DeleteComponent(Component *component)
 
 BoCA::AS::DecoderComponent *BoCA::AS::Registry::CreateDecoderForStream(const String &streamURI, const Config *config)
 {
+	/* fd://<num>/<displayName> carries the original file name after the descriptor
+	 * number. Extension matching must look at that name, not the descriptor prefix.
+	 */
+	String	 extensionURI = streamURI;
+
+	if (IO::DriverFD::IsFDURI(streamURI))
+	{
+		Int	 slash = streamURI.Tail(streamURI.Length() - 5).Find("/");
+
+		if (slash >= 0) extensionURI = streamURI.Tail(streamURI.Length() - 5 - slash - 1);
+	}
+
 	/* Check those decoders that claim to
 	 * support the file extension first.
 	 */
@@ -456,7 +583,7 @@ BoCA::AS::DecoderComponent *BoCA::AS::Registry::CreateDecoderForStream(const Str
 
 			foreach (const String &extension, extensions)
 			{
-				if (!streamURI.ToLower().EndsWith(String(".").Append(extension.ToLower()))) continue;
+				if (!extensionURI.ToLower().EndsWith(String(".").Append(extension.ToLower()))) continue;
 
 				DecoderComponent	*component = (DecoderComponent *) CreateComponentByID(GetComponentID(i));
 

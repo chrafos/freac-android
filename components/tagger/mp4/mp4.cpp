@@ -14,7 +14,11 @@
 #include <smooth/dll.h>
 
 #include "mp4.h"
-#include "config.h"
+#if defined BOCA_HEADLESS_CONFIG
+#	include "component_config_ids.h"
+#else
+#	include "config.h"
+#endif
 
 const String &BoCA::TaggerMP4::GetComponentSpecs()
 {
@@ -1055,7 +1059,11 @@ const String &BoCA::TaggerMP4::GetID3CategoryName(UnsignedInt id)
 
 ConfigLayer *BoCA::TaggerMP4::GetConfigurationLayer()
 {
+#if defined BOCA_HEADLESS_CONFIG
+	return NIL;
+#else
 	if (configLayer == NIL) configLayer = new ConfigureMP4();
 
 	return configLayer;
+#endif
 }

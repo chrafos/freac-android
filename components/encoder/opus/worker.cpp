@@ -15,7 +15,13 @@
 #include <stdint.h>
 
 #include "worker.h"
-#include "config.h"
+#if defined BOCA_HEADLESS_CONFIG
+#	include "component_config_ids.h"
+#	define ConfigureOpus ConfigureOpusEncoderWorkerHeadless
+namespace BoCA { struct ConfigureOpusEncoderWorkerHeadless { static const String ConfigID; }; const String ConfigureOpusEncoderWorkerHeadless::ConfigID = "Opus"; }
+#else
+#	include "config.h"
+#endif
 
 BoCA::SuperWorker::SuperWorker(const Config *config, const Format &iFormat) : processSignal(1), readySignal(1)
 {

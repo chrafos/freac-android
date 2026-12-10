@@ -310,7 +310,7 @@ BoCA::ApplicationConfig::ApplicationConfig()
 
 		if (configDir != NIL)
 		{
-#if !defined(__WIN32__) && !defined(__APPLE__) && !defined(__HAIKU__)
+#if !defined(__WIN32__) && !defined(__APPLE__) && !defined(__HAIKU__) && !defined(__ANDROID__)
 			if (!configDir.EndsWith("/.config/")) configDir.Append(".");
 #endif
 			configDir.Append(applicationPrefix).Append(Directory::GetDirectoryDelimiter());
@@ -318,7 +318,7 @@ BoCA::ApplicationConfig::ApplicationConfig()
 
 		if (cacheDir != NIL)
 		{
-#if !defined(__WIN32__) && !defined(__APPLE__) && !defined(__HAIKU__)
+#if !defined(__WIN32__) && !defined(__APPLE__) && !defined(__HAIKU__) && !defined(__ANDROID__)
 			if (!cacheDir.EndsWith("/.cache/")) cacheDir.Append(".");
 #endif
 			cacheDir.Append(applicationPrefix).Append(Directory::GetDirectoryDelimiter());

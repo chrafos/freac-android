@@ -14,7 +14,11 @@
 #include <smooth/dll.h>
 
 #include "rubberband.h"
-#include "config.h"
+#if defined BOCA_HEADLESS_CONFIG
+#	include "component_config_ids.h"
+#else
+#	include "config.h"
+#endif
 
 const String &BoCA::DSPRubberBand::GetComponentSpecs()
 {
@@ -244,7 +248,11 @@ Int BoCA::DSPRubberBand::Flush(Buffer<UnsignedByte> &data)
 
 ConfigLayer *BoCA::DSPRubberBand::GetConfigurationLayer()
 {
+#if defined BOCA_HEADLESS_CONFIG
+	return NIL;
+#else
 	if (configLayer == NIL) configLayer = new ConfigureRubberBand();
 
 	return configLayer;
+#endif
 }

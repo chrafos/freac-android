@@ -14,7 +14,11 @@
 #include <smooth/dll.h>
 
 #include "meh.h"
-#include "config.h"
+#if defined BOCA_HEADLESS_CONFIG
+#	include "component_config_ids.h"
+#else
+#	include "config.h"
+#endif
 
 using namespace smooth::IO;
 
@@ -765,7 +769,11 @@ Void BoCA::EncoderMultiEncoderHub::OnCancelTrackConversion(Int conversionID, con
 
 ConfigLayer *BoCA::EncoderMultiEncoderHub::GetConfigurationLayer()
 {
+#if defined BOCA_HEADLESS_CONFIG
+	return NIL;
+#else
 	if (configLayer == NIL) configLayer = new ConfigureMultiEncoderHub();
 
 	return configLayer;
+#endif
 }

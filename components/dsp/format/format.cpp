@@ -13,7 +13,11 @@
 #include <smooth.h>
 
 #include "format.h"
-#include "config.h"
+#if defined BOCA_HEADLESS_CONFIG
+#	include "component_config_ids.h"
+#else
+#	include "config.h"
+#endif
 
 #include <stdlib.h>
 
@@ -226,7 +230,11 @@ Void BoCA::DSPFormat::GenerateDither()
 
 ConfigLayer *BoCA::DSPFormat::GetConfigurationLayer()
 {
+#if defined BOCA_HEADLESS_CONFIG
+	return NIL;
+#else
 	if (configLayer == NIL) configLayer = new ConfigureFormat();
 
 	return configLayer;
+#endif
 }

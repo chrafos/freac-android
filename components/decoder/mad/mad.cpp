@@ -16,7 +16,11 @@
 #include <smooth/io/drivers/driver_ansi.h>
 
 #include "mad.h"
-#include "config.h"
+#if defined BOCA_HEADLESS_CONFIG
+#	include "component_config_ids.h"
+#else
+#	include "config.h"
+#endif
 
 #include "../../shared/mp3frame.h"
 #include "../../shared/vbrtag.h"
@@ -379,9 +383,13 @@ Int BoCA::DecoderMAD::ReadMAD(Bool readData)
 
 ConfigLayer *BoCA::DecoderMAD::GetConfigurationLayer()
 {
+#if defined BOCA_HEADLESS_CONFIG
+	return NIL;
+#else
 	if (configLayer == NIL) configLayer = new ConfigureMAD();
 
 	return configLayer;
+#endif
 }
 
 mad_flow BoCA::MADInputCallback(void *client_data, mad_stream *stream)

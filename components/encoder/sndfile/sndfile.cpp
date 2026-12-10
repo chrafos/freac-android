@@ -14,7 +14,11 @@
 #include <smooth/dll.h>
 
 #include "sndfile.h"
-#include "config.h"
+#if defined BOCA_HEADLESS_CONFIG
+#	include "component_config_ids.h"
+#else
+#	include "config.h"
+#endif
 
 const String &BoCA::EncoderSndFile::GetComponentSpecs()
 {
@@ -655,11 +659,15 @@ Bool BoCA::EncoderSndFile::ConvertArguments(Config *config)
 	return True;
 }
 
-ConfigLayer *BoCA::EncoderSndFile::GetConfigurationLayer()
+BoCA::ConfigLayer *BoCA::EncoderSndFile::GetConfigurationLayer()
 {
+#if defined BOCA_HEADLESS_CONFIG
+	return NIL;
+#else
 	if (configLayer == NIL) configLayer = new ConfigureSndFile();
 
 	return configLayer;
+#endif
 }
 
 sf_count_t BoCA::sf_vio_get_filelen_callback(void *user_data)

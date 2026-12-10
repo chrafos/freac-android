@@ -16,7 +16,13 @@
 #include <stdint.h>
 
 #include "opus.h"
-#include "config.h"
+#if defined BOCA_HEADLESS_CONFIG
+#	include "component_config_ids.h"
+#	define ConfigureOpus ConfigureOpusEncoderHeadless
+namespace BoCA { struct ConfigureOpusEncoderHeadless { static const String ConfigID; }; const String ConfigureOpusEncoderHeadless::ConfigID = "Opus"; }
+#else
+#	include "config.h"
+#endif
 
 const String &BoCA::EncoderOpus::GetComponentSpecs()
 {
@@ -567,7 +573,11 @@ Bool BoCA::EncoderOpus::ConvertArguments(Config *config)
 
 ConfigLayer *BoCA::EncoderOpus::GetConfigurationLayer()
 {
+#if defined BOCA_HEADLESS_CONFIG
+	return NIL;
+#else
 	if (configLayer == NIL) configLayer = new ConfigureOpus();
 
 	return configLayer;
+#endif
 }

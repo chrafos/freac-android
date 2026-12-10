@@ -33,6 +33,7 @@ namespace BoCA
 								~Registry();
 
 				Void				 LoadComponents(const Directory &, const String &, const String &);
+				Void				 LoadStaticComponents();
 
 				Void				 InsertComponent(ComponentSpecs *);
 
@@ -56,6 +57,7 @@ namespace BoCA
 				const Array<TagSpec *>		&GetComponentTagSpecs(Int);
 
 				Bool				 ComponentExists(const String &);
+				Void				 ReloadExternalComponents();
 
 				Component			*CreateComponentByID(const String &);
 				Bool				 DeleteComponent(Component *);

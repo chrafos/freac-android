@@ -14,7 +14,11 @@
 #include <smooth/dll.h>
 
 #include "bonk.h"
-#include "config.h"
+#if defined BOCA_HEADLESS_CONFIG
+#	include "component_config_ids.h"
+#else
+#	include "config.h"
+#endif
 
 const String &BoCA::EncoderBonk::GetComponentSpecs()
 {
@@ -285,7 +289,11 @@ Bool BoCA::EncoderBonk::ConvertArguments(Config *config)
 
 ConfigLayer *BoCA::EncoderBonk::GetConfigurationLayer()
 {
+#if defined BOCA_HEADLESS_CONFIG
+	return NIL;
+#else
 	if (configLayer == NIL) configLayer = new ConfigureBonk();
 
 	return configLayer;
+#endif
 }
