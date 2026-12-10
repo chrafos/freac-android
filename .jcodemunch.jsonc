@@ -1,0 +1,24 @@
+{
+  "max_file_size": 4000000,
+  "exclude": [
+    "android/third_party/src/**",
+    "android/third_party/build/**",
+    "android/third_party/prebuilt/**",
+    "android/app/build/**",
+    "android/app/.cxx/**",
+    "android/.gradle/**",
+    "smooth/libraries/v8/**",
+    "smooth/libraries/libiconv/**",
+    "smooth/libraries/libxml2/**",
+    "smooth/libraries/libwebp/**",
+    "smooth/libraries/libjpeg/**",
+    "smooth/libraries/libpng/**",
+    "smooth/libraries/zlib/**",
+    "smooth/libraries/libbz2/**",
+    "boca/components/decoder/alac/alac/**",
+    "boca/components/playlist/xspf/xspf/**",
+    "boca/components/dsp/surround/freesurround/**",
+    "boca/components/tagger/id3v2/id3/**",
+    "boca/components/dsp/hdcd/libhdcd/**"
+  ]
+}

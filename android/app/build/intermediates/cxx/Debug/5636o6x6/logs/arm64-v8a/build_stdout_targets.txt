@@ -1,30 +1,39 @@
 ninja: Entering directory `C:\Users\mocri\Downloads\Project\freac-android\android\app\.cxx\Debug\5636o6x6\arm64-v8a'
-[1/29] Building CXX object CMakeFiles/boca.dir/boca/runtime/common/utilities.cpp.o
-[2/29] Linking CXX shared library ..\..\..\..\build\intermediates\cxx\Debug\5636o6x6\obj\arm64-v8a\libboca-1.0.so
-[3/29] Linking CXX shared library ..\..\..\..\build\intermediates\cxx\Debug\5636o6x6\obj\arm64-v8a\libboca_encoder_sndfile_wave.so
-[4/29] Linking CXX shared library ..\..\..\..\build\intermediates\cxx\Debug\5636o6x6\obj\arm64-v8a\libboca_encoder_faac.so
-[5/29] Linking CXX shared library ..\..\..\..\build\intermediates\cxx\Debug\5636o6x6\obj\arm64-v8a\libboca_decoder_vorbis.so
-[6/29] Linking CXX shared library ..\..\..\..\build\intermediates\cxx\Debug\5636o6x6\obj\arm64-v8a\libboca_encoder_fdkaac.so
-[7/29] Linking CXX shared library ..\..\..\..\build\intermediates\cxx\Debug\5636o6x6\obj\arm64-v8a\libboca_decoder_mpg123.so
-[8/29] Linking CXX shared library ..\..\..\..\build\intermediates\cxx\Debug\5636o6x6\obj\arm64-v8a\libboca_encoder_sndfile.so
-[9/29] Linking CXX shared library ..\..\..\..\build\intermediates\cxx\Debug\5636o6x6\obj\arm64-v8a\libboca_decoder_sndfile.so
-[10/29] Linking CXX shared library ..\..\..\..\build\intermediates\cxx\Debug\5636o6x6\obj\arm64-v8a\libboca_decoder_faad2.so
-[11/29] Linking CXX shared library ..\..\..\..\build\intermediates\cxx\Debug\5636o6x6\obj\arm64-v8a\libboca_decoder_flac.so
-[12/29] Linking CXX shared library ..\..\..\..\build\intermediates\cxx\Debug\5636o6x6\obj\arm64-v8a\libboca_decoder_opus.so
-[13/29] Linking CXX shared library ..\..\..\..\build\intermediates\cxx\Debug\5636o6x6\obj\arm64-v8a\libboca_decoder_fdkaac.so
-[14/29] Linking CXX shared library ..\..\..\..\build\intermediates\cxx\Debug\5636o6x6\obj\arm64-v8a\libboca_decoder_lame.so
-[15/29] Linking CXX shared library ..\..\..\..\build\intermediates\cxx\Debug\5636o6x6\obj\arm64-v8a\libboca_muxer_ogg.so
-[16/29] Linking CXX shared library ..\..\..\..\build\intermediates\cxx\Debug\5636o6x6\obj\arm64-v8a\libboca_encoder_vorbis.so
-[17/29] Linking CXX shared library ..\..\..\..\build\intermediates\cxx\Debug\5636o6x6\obj\arm64-v8a\libboca_encoder_lame.so
-[18/29] Linking CXX shared library ..\..\..\..\build\intermediates\cxx\Debug\5636o6x6\obj\arm64-v8a\libboca_dsp_resample.so
-[19/29] Linking CXX shared library ..\..\..\..\build\intermediates\cxx\Debug\5636o6x6\obj\arm64-v8a\libboca_muxer_mp4.so
-[20/29] Linking CXX shared library ..\..\..\..\build\intermediates\cxx\Debug\5636o6x6\obj\arm64-v8a\libboca_encoder_opus.so
-[21/29] Linking CXX shared library ..\..\..\..\build\intermediates\cxx\Debug\5636o6x6\obj\arm64-v8a\libboca_encoder_flac.so
-[22/29] Linking CXX shared library ..\..\..\..\build\intermediates\cxx\Debug\5636o6x6\obj\arm64-v8a\libboca_decoder_mad.so
-[23/29] Linking CXX shared library ..\..\..\..\build\intermediates\cxx\Debug\5636o6x6\obj\arm64-v8a\libboca_tagger_flac.so
-[24/29] Linking CXX shared library ..\..\..\..\build\intermediates\cxx\Debug\5636o6x6\obj\arm64-v8a\libboca_dsp_rubberband.so
-[25/29] Linking CXX shared library ..\..\..\..\build\intermediates\cxx\Debug\5636o6x6\obj\arm64-v8a\libboca_encoder_meh.so
-[26/29] Linking CXX shared library ..\..\..\..\build\intermediates\cxx\Debug\5636o6x6\obj\arm64-v8a\libboca_tagger_mp4.so
-[27/29] Linking CXX shared library ..\..\..\..\build\intermediates\cxx\Debug\5636o6x6\obj\arm64-v8a\libboca_encoder_voaacenc.so
-[28/29] Linking CXX shared library ..\..\..\..\build\intermediates\cxx\Debug\5636o6x6\obj\arm64-v8a\libboca_tagger_vorbis.so
-[29/29] Linking CXX shared library ..\..\..\..\build\intermediates\cxx\Debug\5636o6x6\obj\arm64-v8a\libfreac_jni.so
+[1/38] Building CXX object CMakeFiles/smooth_core.dir/smooth/classes/files/file.cpp.o
+[2/38] Building CXX object CMakeFiles/smooth_core.dir/smooth/classes/io/instream.cpp.o
+[3/38] Building CXX object CMakeFiles/smooth_core.dir/smooth/classes/io/drivers/driver_fd.cpp.o
+[4/38] Building CXX object CMakeFiles/smooth_core.dir/smooth/classes/io/drivers/driver_ansi.cpp.o
+[5/38] Building CXX object CMakeFiles/smooth_core.dir/smooth/classes/io/outstream.cpp.o
+[6/38] Building CXX object CMakeFiles/boca_decoder_sndfile.dir/boca/components/decoder/sndfile/sndfile.cpp.o
+[7/38] Building CXX object CMakeFiles/boca.dir/boca/runtime/application/registry.cpp.o
+[8/38] Building CXX object CMakeFiles/freac_core.dir/android/core/android_joblist.cpp.o
+[9/38] Linking CXX shared library ..\..\..\..\build\intermediates\cxx\Debug\5636o6x6\obj\arm64-v8a\libsmooth-0.9.so
+[10/38] Linking CXX shared library ..\..\..\..\build\intermediates\cxx\Debug\5636o6x6\obj\arm64-v8a\libboca-1.0.so
+[11/38] Linking CXX static library libfreac_core.a
+[12/38] Linking CXX shared library ..\..\..\..\build\intermediates\cxx\Debug\5636o6x6\obj\arm64-v8a\libboca_decoder_vorbis.so
+[13/38] Linking CXX shared library ..\..\..\..\build\intermediates\cxx\Debug\5636o6x6\obj\arm64-v8a\libboca_decoder_lame.so
+[14/38] Linking CXX shared library ..\..\..\..\build\intermediates\cxx\Debug\5636o6x6\obj\arm64-v8a\libboca_decoder_flac.so
+[15/38] Linking CXX shared library ..\..\..\..\build\intermediates\cxx\Debug\5636o6x6\obj\arm64-v8a\libboca_decoder_mad.so
+[16/38] Linking CXX shared library ..\..\..\..\build\intermediates\cxx\Debug\5636o6x6\obj\arm64-v8a\libboca_decoder_sndfile.so
+[17/38] Linking CXX shared library ..\..\..\..\build\intermediates\cxx\Debug\5636o6x6\obj\arm64-v8a\libboca_decoder_fdkaac.so
+[18/38] Linking CXX shared library ..\..\..\..\build\intermediates\cxx\Debug\5636o6x6\obj\arm64-v8a\libboca_encoder_vorbis.so
+[19/38] Linking CXX shared library ..\..\..\..\build\intermediates\cxx\Debug\5636o6x6\obj\arm64-v8a\libboca_encoder_flac.so
+[20/38] Linking CXX shared library ..\..\..\..\build\intermediates\cxx\Debug\5636o6x6\obj\arm64-v8a\libboca_encoder_fdkaac.so
+[21/38] Linking CXX shared library ..\..\..\..\build\intermediates\cxx\Debug\5636o6x6\obj\arm64-v8a\libboca_encoder_voaacenc.so
+[22/38] Linking CXX shared library ..\..\..\..\build\intermediates\cxx\Debug\5636o6x6\obj\arm64-v8a\libboca_encoder_sndfile_wave.so
+[23/38] Linking CXX shared library ..\..\..\..\build\intermediates\cxx\Debug\5636o6x6\obj\arm64-v8a\libboca_encoder_sndfile.so
+[24/38] Linking CXX shared library ..\..\..\..\build\intermediates\cxx\Debug\5636o6x6\obj\arm64-v8a\libboca_muxer_ogg.so
+[25/38] Linking CXX shared library ..\..\..\..\build\intermediates\cxx\Debug\5636o6x6\obj\arm64-v8a\libboca_encoder_faac.so
+[26/38] Linking CXX shared library ..\..\..\..\build\intermediates\cxx\Debug\5636o6x6\obj\arm64-v8a\libboca_tagger_flac.so
+[27/38] Linking CXX shared library ..\..\..\..\build\intermediates\cxx\Debug\5636o6x6\obj\arm64-v8a\libboca_dsp_resample.so
+[28/38] Linking CXX shared library ..\..\..\..\build\intermediates\cxx\Debug\5636o6x6\obj\arm64-v8a\libboca_decoder_mpg123.so
+[29/38] Linking CXX shared library ..\..\..\..\build\intermediates\cxx\Debug\5636o6x6\obj\arm64-v8a\libboca_muxer_mp4.so
+[30/38] Linking CXX shared library ..\..\..\..\build\intermediates\cxx\Debug\5636o6x6\obj\arm64-v8a\libboca_decoder_opus.so
+[31/38] Linking CXX shared library ..\..\..\..\build\intermediates\cxx\Debug\5636o6x6\obj\arm64-v8a\libboca_encoder_opus.so
+[32/38] Linking CXX shared library ..\..\..\..\build\intermediates\cxx\Debug\5636o6x6\obj\arm64-v8a\libboca_decoder_faad2.so
+[33/38] Linking CXX shared library ..\..\..\..\build\intermediates\cxx\Debug\5636o6x6\obj\arm64-v8a\libboca_encoder_meh.so
+[34/38] Linking CXX shared library ..\..\..\..\build\intermediates\cxx\Debug\5636o6x6\obj\arm64-v8a\libboca_dsp_rubberband.so
+[35/38] Linking CXX shared library ..\..\..\..\build\intermediates\cxx\Debug\5636o6x6\obj\arm64-v8a\libboca_encoder_lame.so
+[36/38] Linking CXX shared library ..\..\..\..\build\intermediates\cxx\Debug\5636o6x6\obj\arm64-v8a\libboca_tagger_mp4.so
+[37/38] Linking CXX shared library ..\..\..\..\build\intermediates\cxx\Debug\5636o6x6\obj\arm64-v8a\libboca_tagger_vorbis.so
+[38/38] Linking CXX shared library ..\..\..\..\build\intermediates\cxx\Debug\5636o6x6\obj\arm64-v8a\libfreac_jni.so

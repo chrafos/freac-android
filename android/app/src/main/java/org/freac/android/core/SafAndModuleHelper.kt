@@ -29,7 +29,12 @@ object SafAndModuleHelper {
             synchronized(openFds) {
                 openFds.add(pfd)
             }
-            result.add("fd://${pfd.fd}")
+            // Append the display name so extension-based decoder probing works;
+            // BoCA::AS::Registry::CreateDecoderForStream matches on file extension.
+            val displayName = queryDisplayName(context, uri)?.replace('/', '_')?.ifBlank { null }
+            result.add(
+                if (displayName != null) "fd://${pfd.fd}/$displayName" else "fd://${pfd.fd}"
+            )
         }
         return result
     }
