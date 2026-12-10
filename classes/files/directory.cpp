@@ -21,7 +21,11 @@
 
 #	include <windows.h>
 #else
-#	include <glob.h>
+#	if !defined __ANDROID__ || __ANDROID_API__ >= 28
+#		include <glob.h>
+#	endif
+#	include <dirent.h>
+#	include <fnmatch.h>
 #	include <unistd.h>
 #	include <stdio.h>
 #	include <limits.h>
@@ -188,6 +192,33 @@ const S::Array<S::File> &S::Directory::GetFilesByPattern(const String &pattern) 
 
 	FindClose(handle);
 #else
+#if defined __ANDROID__ && __ANDROID_API__ < 28
+	String			 baseDir = *this;
+	String::OutputFormat	 outputFormat("UTF-8");
+	DIR			*dir	 = opendir(baseDir);
+
+	if (dir != NIL)
+	{
+		String::InputFormat	 inputFormat("UTF-8");
+		struct dirent		*entry = NIL;
+
+		while ((entry = readdir(dir)) != NIL)
+		{
+			String	 name = entry->d_name;
+
+			if (name == kDot || name == kDots) continue;
+
+			if (fnmatch(pattern.ConvertTo("UTF-8"), entry->d_name, 0) != 0) continue;
+
+			String		 fullPath = String(baseDir).Append(kSlash).Append(name);
+			struct stat	 info;
+
+			if (stat(fullPath.ConvertTo("UTF-8"), &info) == 0 && !S_ISDIR(info.st_mode)) files.Add(File(name, *this));
+		}
+
+		closedir(dir);
+	}
+#else
 	String	 path	  = String(*this).Replace("*", "\\*").Replace("?", "\\?").
 					  Replace("[", "\\[").Replace("]", "\\]");
 	glob_t	 fileData = { 0 };
@@ -203,6 +234,7 @@ const S::Array<S::File> &S::Directory::GetFilesByPattern(const String &pattern) 
 
 		globfree(&fileData);
 	}
+#endif
 #endif
 
 	return files;
@@ -227,6 +259,33 @@ const S::Array<S::Directory> &S::Directory::GetDirectoriesByPattern(const String
 
 	FindClose(handle);
 #else
+#if defined __ANDROID__ && __ANDROID_API__ < 28
+	String			 baseDir = *this;
+	String::OutputFormat	 outputFormat("UTF-8");
+	DIR			*dir	 = opendir(baseDir);
+
+	if (dir != NIL)
+	{
+		String::InputFormat	 inputFormat("UTF-8");
+		struct dirent		*entry = NIL;
+
+		while ((entry = readdir(dir)) != NIL)
+		{
+			String	 name = entry->d_name;
+
+			if (name == kDot || name == kDots) continue;
+
+			if (fnmatch(pattern.ConvertTo("UTF-8"), entry->d_name, 0) != 0) continue;
+
+			String		 fullPath = String(baseDir).Append(kSlash).Append(name);
+			struct stat	 info;
+
+			if (stat(fullPath.ConvertTo("UTF-8"), &info) == 0 && S_ISDIR(info.st_mode)) directories.Add(Directory(name, *this));
+		}
+
+		closedir(dir);
+	}
+#else
 	String	 path	  = String(*this).Replace("*", "\\*").Replace("?", "\\?").
 					  Replace("[", "\\[").Replace("]", "\\]");
 	glob_t	 fileData = { 0 };
@@ -242,6 +301,7 @@ const S::Array<S::Directory> &S::Directory::GetDirectoriesByPattern(const String
 
 		globfree(&fileData);
 	}
+#endif
 #endif
 
 	return directories;

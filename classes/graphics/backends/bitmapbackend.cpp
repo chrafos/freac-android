@@ -14,6 +14,8 @@
 
 #if defined __WIN32__ && defined SMOOTH_STATIC
 	#include <smooth/graphics/backends/gdi/bitmapgdi.h>
+#elif defined SMOOTH_HEADLESS && defined __ANDROID__
+	#include <smooth/graphics/backends/headless/bitmapheadless.h>
 #endif
 
 S::GUI::BitmapBackend *CreateBitmapBackend_pV(S::Void *iBitmap)
@@ -103,6 +105,10 @@ S::GUI::BitmapBackend::BitmapBackend(Void *iBitmap)
 	volatile Bool	 null = 0;
 
 	if (null) BitmapGDI();
+#elif defined SMOOTH_HEADLESS && defined __ANDROID__
+	volatile Bool	 null = 0;
+
+	if (null) BitmapHeadless();
 #endif
 
 	type	= BITMAP_NONE;

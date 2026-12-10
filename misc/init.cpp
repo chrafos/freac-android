@@ -139,7 +139,11 @@ S::Void S::Free()
 	if (--initCount) return;
 
 #ifdef DEBUG
+#	ifdef SMOOTH_HEADLESS
+	if (Object::GetNOfObjects() != 0) fprintf(stderr, "Incomplete smooth library shutdown: %d objects still alive.\n", (int) Object::GetNOfObjects());
+#	else
 	if (Object::GetNOfObjects() != 0) GUI::Dialogs::QuickMessage(String("Incomplete smooth library shutdown!\n\n").Append(String::FromInt(Object::GetNOfObjects())).Append(" objects are still alive.\n\nPlease make sure to delete any smooth objects\nyou create before exiting the program."), "Error", GUI::Dialogs::Message::Buttons::Ok, GUI::Dialogs::Message::Icon::Error);
+#	endif
 #endif
 
 	/* Stop running threads.

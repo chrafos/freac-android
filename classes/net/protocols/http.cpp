@@ -22,7 +22,9 @@
 #include <smooth/foreach.h>
 #include <smooth/version.h>
 
-#include <curl/curl.h>
+#if !defined __ANDROID__ || defined SMOOTH_USE_CURL
+#	include <curl/curl.h>
+#endif
 
 namespace smooth
 {
@@ -163,6 +165,9 @@ S::String S::Net::Protocols::HTTP::GetResponseHeaderField(const String &key) con
 
 S::Int S::Net::Protocols::HTTP::DownloadToFile(const String &fileName)
 {
+#if defined __ANDROID__ && !defined SMOOTH_USE_CURL
+	return Error();
+#else
 	/* Create a cURL context.
 	 */
 	Bool	 error = False;
@@ -345,6 +350,7 @@ S::Int S::Net::Protocols::HTTP::DownloadToFile(const String &fileName)
 
 	if (!error) return Success();
 	else	    return Error();
+#endif
 }
 
 S::String S::Net::Protocols::HTTP::GetParametersURLEncoded() const

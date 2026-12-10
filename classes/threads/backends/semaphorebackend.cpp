@@ -12,6 +12,8 @@
 
 #if defined __WIN32__ && defined SMOOTH_STATIC
 	#include <smooth/threads/backends/win32/semaphorewin32.h>
+#elif defined __ANDROID__
+	#include <smooth/threads/backends/posix/semaphoreposix.h>
 #endif
 
 S::Threads::SemaphoreBackend *CreateSemaphoreBackend(S::Int iValue, S::Void *iSemaphore)
@@ -41,6 +43,10 @@ S::Threads::SemaphoreBackend::SemaphoreBackend(Int iValue, Void *iSemaphore)
 	volatile Bool	 null = 0;
 
 	if (null) SemaphoreWin32(iValue, iSemaphore);
+#elif defined __ANDROID__
+	volatile Bool	 null = 0;
+
+	if (null) SemaphorePOSIX(iValue, iSemaphore);
 #endif
 
 	type = SEMAPHORE_NONE;

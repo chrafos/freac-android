@@ -10,7 +10,12 @@
 
 #include <smooth/system/cpu.h>
 
-#include <libcpuid/libcpuid.h>
+#ifdef __ANDROID__
+#	include <unistd.h>
+#	include <cstdio>
+#else
+#	include <libcpuid/libcpuid.h>
+#endif
 
 S::String	 S::System::CPU::vendorString;
 S::String	 S::System::CPU::brandString;
@@ -56,6 +61,63 @@ S::Errors::Error S::System::CPU::GetCPUID() const
 	if (initialized) return Success();
 	if (failed)	 return Error();
 
+#ifdef __ANDROID__
+	/* Probe online cores and big.LITTLE frequency tiers via sysfs (falls back
+	 * cleanly to sysconf(_SC_NPROCESSORS_ONLN) if SELinux restricts cpufreq).
+	 * numCores reports Prime + Performance core count when heterogeneous so
+	 * fre:ac's Auto thread count (`numCores + (numLogicalCPUs - numCores) / 2`)
+	 * schedules primarily on fast cores + half the LITTLE cluster.
+	 */
+	initialized    = True;
+
+	Int	 online = (Int) sysconf(_SC_NPROCESSORS_ONLN);
+	if (online < 1) online = 1;
+
+	Int	 maxFreq  = -1;
+	Int	 minFreq  = -1;
+	Int	 freqCPUs = 0;
+	Int	 bigCount = 0;
+
+	Int	 freqs[128] = { 0 };
+
+	for (Int cpu = 0; cpu < 128; cpu++)
+	{
+		char	 path[128];
+		snprintf(path, sizeof(path), "/sys/devices/system/cpu/cpu%d/cpufreq/cpuinfo_max_freq", cpu);
+
+		FILE	*f = fopen(path, "r");
+		if (!f)
+		{
+			if (cpu == 0) break;
+			continue;
+		}
+
+		long	 khz = 0;
+		if (fscanf(f, "%ld", &khz) == 1 && khz > 0)
+		{
+			freqs[cpu] = (Int) khz;
+			freqCPUs++;
+
+			if (minFreq < 0 || freqs[cpu] < minFreq) minFreq = freqs[cpu];
+			if (maxFreq < 0 || freqs[cpu] > maxFreq) maxFreq = freqs[cpu];
+		}
+
+		fclose(f);
+	}
+
+	if (freqCPUs > 1 && minFreq > 0 && maxFreq > minFreq)
+	{
+		for (Int cpu = 0; cpu < 128; cpu++)
+		{
+			if (freqs[cpu] > minFreq) bigCount++;
+		}
+	}
+
+	numLogicalCPUs = online;
+	numCores       = (bigCount > 0 && bigCount <= online) ? bigCount : online;
+
+	return Success();
+#else
 	/* Find total number of CPUs if CPUID is not available.
 	 */
 	if (!cpuid_present())
@@ -153,6 +215,7 @@ S::Errors::Error S::System::CPU::GetCPUID() const
 	cpuid_free_raw_data_array(&raw);
 
 	return Success();
+#endif
 }
 
 S::System::Endianness S::System::CPU::GetEndianness() const
@@ -173,7 +236,11 @@ S::System::Endianness S::System::CPU::GetEndianness() const
 
 S::Int S::System::CPU::MeasureClock(Int ms) const
 {
+#ifdef __ANDROID__
+	return 0;
+#else
 	/* Measure CPU clock.
 	 */
 	return cpu_clock_measure(ms, 1);
+#endif
 }

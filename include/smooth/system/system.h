@@ -44,6 +44,11 @@ namespace smooth
 			private:
 				static Int		 nextGUID;
 
+				static String		 appDataDirectory;
+				static String		 appCacheDirectory;
+				static String		 resourcesDirectory;
+				static String		 tempDirectory;
+
 							 System();
 							 System(const System &);
 			public:
@@ -67,6 +72,11 @@ namespace smooth
 				static String		 GetApplicationCacheDirectory();
 				static String		 GetResourcesDirectory();
 				static String		 GetTempDirectory();
+
+				static Void		 SetApplicationDataDirectory(const String &);
+				static Void		 SetApplicationCacheDirectory(const String &);
+				static Void		 SetResourcesDirectory(const String &);
+				static Void		 SetTempDirectory(const String &);
 		};
 	};
 };

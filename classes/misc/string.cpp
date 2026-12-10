@@ -18,6 +18,10 @@
 #include <smooth/templates/threadlocal.h>
 #include <smooth/init.h>
 
+/* Android API 26 lacks bionic iconv.h (added API 28+). Use smooth bundled GNU libiconv.
+ * <iconv.h> now resolves to smooth/include/support/libiconv/libiconv/iconv.h which contains
+ * real GNU libiconv declarations (libiconv_t/libiconv_open) needed by smooth_libiconv.a.
+ */
 #include <iconv.h>
 #include <wchar.h>
 #include <memory.h>
@@ -924,7 +928,7 @@ S::Int S::ConvertString(const char *inBuffer, Int inBytes, const char *inEncodin
 
 		if (cd != (iconv_t) -1)
 		{
-#if _LIBICONV_VERSION >= 0x0108
+#if _LIBICONV_VERSION >= 0x0108 && defined(ICONV_SET_TRANSLITERATE)
 			int	 on = 1;
 
 			iconvctl(cd, ICONV_SET_TRANSLITERATE, &on);

@@ -21,14 +21,35 @@
 #	include "init.win32.h"
 #endif
 
+#if defined BOCA_STATIC_COMPONENT_BUILD
+/* In static-component builds, each component TU compiles with -DBOCA_STATIC_COMPONENT_BUILD
+ * and -DBOCA_COMPONENT_UNIQUE_TAG=<target_id> so smooth::AttachDLL / DetachDLL resolve to
+ * TU-unique functions without ODR collisions.
+ * Pure built-in components (alac, wav, aiff, etc.) get a weak no-op fallback if they
+ * include <smooth/dll.h> and do not define AttachDLL/DetachDLL.
+ */
+#	if defined BOCA_COMPONENT_UNIQUE_TAG
+#		define BOCA_JOIN_HELPER(a, b) a##b
+#		define BOCA_JOIN(a, b) BOCA_JOIN_HELPER(a, b)
+#		define AttachDLL BOCA_JOIN(AttachDLL_, BOCA_COMPONENT_UNIQUE_TAG)
+#		define DetachDLL BOCA_JOIN(DetachDLL_, BOCA_COMPONENT_UNIQUE_TAG)
+#	endif
+namespace smooth
+{
+	__attribute__((weak)) Void AttachDLL(Void *) { }
+	__attribute__((weak)) Void DetachDLL() { }
+};
+#else
 namespace smooth
 {
 	static Void	 AttachDLL(Void *);
 	static Void	 DetachDLL();
 };
+#endif
 
 using namespace smooth;
 
+#if !defined BOCA_STATIC_COMPONENT_BUILD
 extern "C"
 {
 #if defined __WIN32__
@@ -100,5 +121,6 @@ extern "C"
 	}
 #endif
 }
+#endif
 
 #endif

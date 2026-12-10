@@ -13,6 +13,7 @@
 #include <smooth/io/filter.h>
 
 #include <smooth/io/drivers/driver_ansi.h>
+#include <smooth/io/drivers/driver_fd.h>
 #include <smooth/io/drivers/driver_memory.h>
 
 #include <smooth/files/directory.h>
@@ -51,9 +52,17 @@ S::IO::OutStream::OutStream(Int type, const String &fileName, Int mode)
 	inStream	= NIL;
 
 	if (type != STREAM_FILE)		   { lastError = IO_ERROR_BADPARAM;			return; }
-	if (Directory(fileName).Exists())	   { lastError = IO_ERROR_BADPARAM;			return; }
 
-	driver		= new DriverANSI(File(fileName), mode);
+	if (DriverFD::IsFDURI(fileName))
+	{
+		driver = new DriverFD(fileName, mode);
+	}
+	else
+	{
+		if (Directory(fileName).Exists())  { lastError = IO_ERROR_BADPARAM;			return; }
+
+		driver = new DriverANSI(File(fileName), mode);
+	}
 
 	if (driver->GetLastError() != IO_ERROR_OK) { lastError = driver->GetLastError(); delete driver; return; }
 

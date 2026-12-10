@@ -48,6 +48,9 @@ namespace smooth
 				static Void			 SetCommand(const String &nCommand)	{ command = nCommand; }
 				static Void			 SetArguments(const Array<String> &);
 
+				static Void			 SetStartupDirectory(const String &dir)		{ startupDirectory = dir; }
+				static Void			 SetApplicationDirectory(const String &dir)	{ applicationDirectory = dir; }
+
 				static const String		&GetCommand()				{ return command; }
 				static const Array<String>	&GetArguments()				{ return args; }
 

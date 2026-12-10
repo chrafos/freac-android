@@ -37,6 +37,11 @@
 
 S::Int S::System::System::nextGUID	= 0;
 
+S::String S::System::System::appDataDirectory;
+S::String S::System::System::appCacheDirectory;
+S::String S::System::System::resourcesDirectory;
+S::String S::System::System::tempDirectory;
+
 S::System::System::System()
 {
 }
@@ -315,6 +320,8 @@ S::String S::System::System::GetProgramFilesDirectory()
 
 S::String S::System::System::GetApplicationDataDirectory()
 {
+	if (appDataDirectory != NIL) return appDataDirectory;
+
 	static String	 configDir;
 
 	if (configDir != NIL) return configDir;
@@ -371,6 +378,8 @@ S::String S::System::System::GetApplicationDataDirectory()
 
 S::String S::System::System::GetApplicationCacheDirectory()
 {
+	if (appCacheDirectory != NIL) return appCacheDirectory;
+
 	static String	 cacheDir;
 
 	if (cacheDir != NIL) return cacheDir;
@@ -557,6 +566,8 @@ S::String S::System::System::GetPersonalFilesDirectory(PersonalFilesType type)
 
 S::String S::System::System::GetResourcesDirectory()
 {
+	if (resourcesDirectory != NIL) return resourcesDirectory;
+
 	static String	 resourcesDir;
 
 	if (resourcesDir != NIL) return resourcesDir;
@@ -584,6 +595,8 @@ S::String S::System::System::GetResourcesDirectory()
 
 S::String S::System::System::GetTempDirectory()
 {
+	if (tempDirectory != NIL) return tempDirectory;
+
 	static String	 tempDir;
 
 	if (tempDir != NIL) return tempDir;
@@ -617,4 +630,32 @@ S::String S::System::System::GetTempDirectory()
 	if ( tempDir == Directory::GetDirectoryDelimiter())	   tempDir = NIL;
 
 	return tempDir;
+}
+
+S::Void S::System::System::SetApplicationDataDirectory(const String &dir)
+{
+	appDataDirectory = dir;
+
+	if (appDataDirectory != NIL && !appDataDirectory.EndsWith(Directory::GetDirectoryDelimiter())) appDataDirectory.Append(Directory::GetDirectoryDelimiter());
+}
+
+S::Void S::System::System::SetApplicationCacheDirectory(const String &dir)
+{
+	appCacheDirectory = dir;
+
+	if (appCacheDirectory != NIL && !appCacheDirectory.EndsWith(Directory::GetDirectoryDelimiter())) appCacheDirectory.Append(Directory::GetDirectoryDelimiter());
+}
+
+S::Void S::System::System::SetResourcesDirectory(const String &dir)
+{
+	resourcesDirectory = dir;
+
+	if (resourcesDirectory != NIL && !resourcesDirectory.EndsWith(Directory::GetDirectoryDelimiter())) resourcesDirectory.Append(Directory::GetDirectoryDelimiter());
+}
+
+S::Void S::System::System::SetTempDirectory(const String &dir)
+{
+	tempDirectory = dir;
+
+	if (tempDirectory != NIL && !tempDirectory.EndsWith(Directory::GetDirectoryDelimiter())) tempDirectory.Append(Directory::GetDirectoryDelimiter());
 }

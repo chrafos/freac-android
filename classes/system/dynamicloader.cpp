@@ -9,7 +9,9 @@
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
 #ifdef __linux__
-#	include <gtk/gtk.h>
+#	ifndef __ANDROID__
+#		include <gtk/gtk.h>
+#	endif
 #endif
 
 #include <smooth/system/dynamicloader.h>
@@ -160,6 +162,18 @@ const S::Array<S::String> &S::System::DynamicLoader::GetLibraryDirectories()
 		 */
 		if (Directory("/opt/local/lib").Exists())   directories.Add("/opt/local/lib");
 		if (Directory("/sw/lib").Exists())	    directories.Add("/sw/lib");
+#elif defined __ANDROID__
+		/* Query smooth library path on Android to locate bundled/downloaded .so modules.
+		 */
+		Dl_info	 info = { 0 };
+		static int androidAddrAnchor = 0;
+
+		if (dladdr((void *) &androidAddrAnchor, &info) != 0 && info.dli_fname != NIL)
+		{
+			const String	 libraryPath = File(info.dli_fname).GetFilePath();
+
+			if (libraryPath != NIL) directories.Add(libraryPath);
+		}
 #elif defined __linux__
 		/* Query GTK library path to handle architecture-specific library paths on Linux.
 		 *
@@ -192,9 +206,11 @@ const S::Array<S::String> &S::System::DynamicLoader::GetLibraryDirectories()
 		if (Directory("/usr/pkg/lib").Exists())	    directories.Add("/usr/pkg/lib");
 #endif
 
+#ifndef __ANDROID__
 		/* Parse /etc/ld.so.conf if it exists.
 		 */
 		if (File("/etc/ld.so.conf").Exists())	    ParseDirectoryList("/etc/ld.so.conf", directories);
+#endif
 
 		/* Parse LD_LIBRARY_PATH environment variable.
 		 */

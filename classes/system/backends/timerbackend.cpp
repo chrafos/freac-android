@@ -12,6 +12,8 @@
 
 #if defined __WIN32__ && defined SMOOTH_STATIC
 	#include <smooth/system/backends/win32/timerwin32.h>
+#elif defined __ANDROID__
+	#include <smooth/system/backends/threads/timerthreads.h>
 #endif
 
 S::System::TimerBackend *CreateTimerBackend(S::System::Timer *timer)
@@ -41,6 +43,10 @@ S::System::TimerBackend::TimerBackend(Timer *iTimer)
 	volatile Bool	 null = 0;
 
 	if (null) TimerWin32();
+#elif defined __ANDROID__
+	volatile Bool	 null = 0;
+
+	if (null) TimerThreads(NIL);
 #endif
 
 	type = TIMER_NONE;

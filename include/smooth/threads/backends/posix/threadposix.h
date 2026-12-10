@@ -46,12 +46,15 @@ namespace smooth
 
 				pthread_t	*thread;
 				Bool		 myThread;
+				volatile Bool	 cancelled;
 			public:
 						 ThreadPOSIX(Void * = NIL);
 						~ThreadPOSIX();
 
 				Int		 Start(Void (*)(Void *), Void *);
 				Int		 Stop();
+
+				Bool		 IsCancelled() const { return cancelled; }
 
 				Int		 Wait();
 

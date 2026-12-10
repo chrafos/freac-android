@@ -13,11 +13,17 @@
 
 #include <sys/types.h>
 
-#define SMOOTHAPI __attribute__ ((visibility ("default")))
-#define SMOOTHVAR extern __attribute__ ((visibility ("default")))
-
-#define SMOOTH_PLUGIN_API __attribute__ ((visibility ("default")))
-#define SMOOTH_PLUGIN_VAR extern __attribute__ ((visibility ("default")))
+#ifdef SMOOTH_STATIC
+#	define SMOOTHAPI
+#	define SMOOTHVAR extern
+#	define SMOOTH_PLUGIN_API __attribute__ ((visibility ("default")))
+#	define SMOOTH_PLUGIN_VAR extern __attribute__ ((visibility ("default")))
+#else
+#	define SMOOTHAPI __attribute__ ((visibility ("default")))
+#	define SMOOTHVAR extern __attribute__ ((visibility ("default")))
+#	define SMOOTH_PLUGIN_API __attribute__ ((visibility ("default")))
+#	define SMOOTH_PLUGIN_VAR extern __attribute__ ((visibility ("default")))
+#endif
 
 #ifndef __declspec
 #	define __declspec(x)

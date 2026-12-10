@@ -11,6 +11,7 @@
 #define _FILE_OFFSET_BITS 64
 
 #include <smooth/io/drivers/driver_ansi.h>
+#include <smooth/io/drivers/driver_fd.h>
 
 #include <smooth/io/instream.h>
 #include <smooth/io/outstream.h>
@@ -42,17 +43,77 @@ S::IO::DriverANSI::DriverANSI(const String &file, Int mode) : Driver()
 	stream	    = NIL;
 	closeStream = False;
 
+	/* Android SAF descriptors arrive as fd://<num>. Wrap the descriptor itself
+	 * with fdopen after duplicating it, so pipes and other non-seekable providers
+	 * work without relying on /proc/self/fd reopen semantics.
+	 */
+	if (DriverFD::IsFDURI(file))
+	{
+		Int	 fd = DriverFD::ParseFDFromURI(file);
+
+		if (fd < 0)
+		{
+			lastError = IO_ERROR_BADPARAM;
+
+			return;
+		}
+
+#if defined F_DUPFD_CLOEXEC
+		Int	 dupFd = fcntl(fd, F_DUPFD_CLOEXEC, 0);
+#else
+		Int	 dupFd = dup(fd);
+#endif
+
+		if (dupFd < 0)
+		{
+			lastError = (errno == EACCES || errno == EBADF) ? IO_ERROR_NOACCESS : IO_ERROR_UNEXPECTED;
+
+			return;
+		}
+
+		const char	*modeStr = "rb";
+
+		switch (mode)
+		{
+			default:			   lastError = IO_ERROR_BADPARAM; close(dupFd); return;
+			case OS_APPEND: case IS_READ | IS_WRITE: modeStr = "r+b"; break;
+			case OS_REPLACE:			   modeStr = "w+b"; break;
+			case IS_READ:				   modeStr = "rb";  break;
+		}
+
+		stream = fdopen(dupFd, modeStr);
+
+		if (stream == NIL)
+		{
+			close(dupFd);
+
+			lastError = IO_ERROR_UNEXPECTED;
+
+			return;
+		}
+
+		if (mode == OS_APPEND)
+		{
+			Int64	 size = GetSize();
+
+			if (size >= 0) Seek(size);
+		}
+
+		streamID    = file;
+		closeStream = True;
+
+		return;
+	}
+
+	String	 fileName = file;
+	String	 options  = "e";
+
 #if defined __WIN32__
 	/* Add N mode option and Unicode prefix on Windows.
 	 */
-	String	 options  = "N";
-	String	 fileName = Directory::MakeExtendedPath(file);
+	options	 = "N";
+	fileName = Directory::MakeExtendedPath(file);
 #else
-	/* Use e mode option on other systems.
-	 */
-	String	 options  = "e";
-	String	 fileName = file;
-
 	/* Set output format to UTF-8 on non-Windows systems.
 	 */
 	String::OutputFormat	 outputFormat("UTF-8");

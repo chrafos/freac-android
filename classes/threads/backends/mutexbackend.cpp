@@ -12,6 +12,8 @@
 
 #if defined __WIN32__ && defined SMOOTH_STATIC
 	#include <smooth/threads/backends/win32/mutexwin32.h>
+#elif defined __ANDROID__
+	#include <smooth/threads/backends/posix/mutexposix.h>
 #endif
 
 S::Threads::MutexBackend *CreateMutexBackend(S::Void *iMutex)
@@ -41,6 +43,10 @@ S::Threads::MutexBackend::MutexBackend(Void *iMutex)
 	volatile Bool	 null = 0;
 
 	if (null) MutexWin32();
+#elif defined __ANDROID__
+	volatile Bool	 null = 0;
+
+	if (null) MutexPOSIX();
 #endif
 
 	type = MUTEX_NONE;

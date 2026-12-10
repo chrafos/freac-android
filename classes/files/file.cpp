@@ -16,7 +16,10 @@
 
 #include <smooth/files/file.h>
 #include <smooth/files/directory.h>
+#include <smooth/io/drivers/driver_fd.h>
 #include <smooth/misc/math.h>
+
+using namespace smooth::IO;
 
 #ifdef __WIN32__
 #	include <windows.h>
@@ -186,6 +189,19 @@ S::File::File()
 
 S::File::File(const String &iFileName, const String &iFilePath)
 {
+	if (DriverFD::IsFDURI(iFileName))
+	{
+		/* Keep the full URI in filePath and expose the display name (everything
+		 * after fd://<num>/) as fileName, so extension and name logic works.
+		 */
+		Int	 slash = iFileName.Tail(iFileName.Length() - 5).Find("/");
+
+		filePath = iFileName;
+		fileName = (slash >= 0 ? iFileName.Tail(iFileName.Length() - 5 - slash - 1) : iFileName);
+
+		return;
+	}
+
 	fileName = iFileName;
 	filePath = iFilePath;
 
@@ -260,6 +276,8 @@ S::File::~File()
 
 S::File::operator S::String() const
 {
+	if (DriverFD::IsFDURI(filePath)) return filePath;
+
 	return String(filePath).Append(kDelimiter).Append(fileName);
 }
 
@@ -275,6 +293,23 @@ const S::String &S::File::GetFilePath() const
 
 S::Int64 S::File::GetFileSize() const
 {
+	if (DriverFD::IsFDURI(filePath))
+	{
+		Int	 fd = DriverFD::ParseFDFromURI(filePath);
+
+		if (fd < 0) return -1;
+
+#ifdef __WIN32__
+		return -1;
+#else
+		struct stat	 info;
+
+		if (fstat(fd, &info) != 0) return -1;
+
+		return info.st_size;
+#endif
+	}
+
 	if (!Exists()) return -1;
 
 #ifdef __WIN32__
@@ -340,6 +375,21 @@ S::Bool S::File::SetWriteTime(const DateTime &dateTime)
 
 S::Bool S::File::Exists() const
 {
+	if (DriverFD::IsFDURI(filePath))
+	{
+		Int	 fd = DriverFD::ParseFDFromURI(filePath);
+
+		if (fd < 0) return False;
+
+#ifdef __WIN32__
+		return False;
+#else
+		struct stat	 info;
+
+		return (fstat(fd, &info) == 0);
+#endif
+	}
+
 #ifdef __WIN32__
 	WIN32_FIND_DATA	 findData;
 	HANDLE		 handle = FindFirstFile(Directory::MakeExtendedPath(*this), &findData);

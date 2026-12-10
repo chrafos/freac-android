@@ -25,6 +25,7 @@ S::Threads::ThreadPOSIX::ThreadPOSIX(Void *iThread)
 
 	thread		 = NIL;
 	myThread	 = False;
+	cancelled	 = False;
 
 	info.threadProc	 = NIL;
 	info.threadParam = NIL;
@@ -46,8 +47,9 @@ S::Int S::Threads::ThreadPOSIX::Start(Void (*threadProc)(Void *), Void *threadPa
 	info.threadProc	 = threadProc;
 	info.threadParam = threadParam;
 
-	thread	 = new pthread_t;
-	myThread = True;
+	thread	  = new pthread_t;
+	myThread  = True;
+	cancelled = False;
 
 	pthread_create(thread, NULL, Caller, &info);
 
@@ -68,11 +70,14 @@ S::Int S::Threads::ThreadPOSIX::Stop()
 	pthread_t	*thread	  = this->thread;
 	Bool		 myThread = this->myThread;
 
-	this->thread = NIL;
+	this->thread	= NIL;
+	this->cancelled = True;
 
 	pthread_mutex_unlock(&mutex);
 
+#ifndef __ANDROID__
 	pthread_cancel(*thread);
+#endif
 	pthread_detach(*thread);
 
 	if (myThread) delete thread;

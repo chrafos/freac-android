@@ -12,6 +12,8 @@
 
 #if defined __WIN32__ && defined SMOOTH_STATIC
 	#include <smooth/threads/backends/win32/threadwin32.h>
+#elif defined __ANDROID__
+	#include <smooth/threads/backends/posix/threadposix.h>
 #endif
 
 S::Threads::ThreadBackend *CreateThreadBackend(S::Void *iThread)
@@ -41,6 +43,10 @@ S::Threads::ThreadBackend::ThreadBackend(Void *iThread)
 	volatile Bool	 null = 0;
 
 	if (null) ThreadWin32();
+#elif defined __ANDROID__
+	volatile Bool	 null = 0;
+
+	if (null) ThreadPOSIX();
 #endif
 
 	type = THREAD_NONE;
