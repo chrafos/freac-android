@@ -20,4 +20,7 @@ include(SmoothCore)
 include(BocaCore)
 include(FreacCore)
 
-# Phase 3+: Codec modules, AAudio output, JNI bridge, and Compose app will be included below.
+# Phase 3: Built-in BoCA components, AAudio output, codec wrappers & optional pack targets
+include(BocaComponents)
+
+# Phase 4+: JNI bridge, third-party codec builds, and Jetpack Compose app will be included below.

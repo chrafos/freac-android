@@ -1,8 +1,2016 @@
+diff --git a/components/decoder/cdio/cdio.cpp b/components/decoder/cdio/cdio.cpp
+index eb09264f..09caa68d 100644
+--- a/components/decoder/cdio/cdio.cpp
++++ b/components/decoder/cdio/cdio.cpp
+@@ -24,7 +24,11 @@
+ #endif
+ 
+ #include "cdio.h"
+-#include "config.h"
++#if defined BOCA_HEADLESS_CONFIG
++#	include "component_config_ids.h"
++#else
++#	include "config.h"
++#endif
+ 
+ #ifndef PARANOIA_CB_CACHEERR
+ #	define PARANOIA_CB_CACHEERR 13
+@@ -363,6 +367,12 @@ Bool BoCA::DecoderCDIO::Deactivate()
+ 
+ 		if (!noCacheWarning)
+ 		{
++#ifdef __ANDROID__
++			BoCA::Utilities::WarningMessage("The CD-ROM drive appears to be seeking impossibly quickly.\n"
++							"This could be due to timer bugs, a drive that really is improbably fast,\n"
++							"or, most likely, a bug in cdparanoia's cache modelling.\n\n"
++							"Please consider using another drive for ripping audio CDs.");
++#else
+ 			MessageDlg	*msgBox = new MessageDlg("The CD-ROM drive appears to be seeking impossibly quickly.\n"
+ 								 "This could be due to timer bugs, a drive that really is improbably fast,\n"
+ 								 "or, most likely, a bug in cdparanoia's cache modelling.\n\n"
+@@ -375,6 +385,7 @@ Bool BoCA::DecoderCDIO::Deactivate()
+ 			config->SaveSettings();
+ 
+ 			Object::DeleteObject(msgBox);
++#endif
+ 		}
+ 	}
+ 
+@@ -574,9 +585,13 @@ Bool BoCA::DecoderCDIO::GetTrackSectors(Int &startSector, Int &endSector, Bool &
+ 
+ ConfigLayer *BoCA::DecoderCDIO::GetConfigurationLayer()
+ {
++#if defined BOCA_HEADLESS_CONFIG
++	return NIL;
++#else
+ 	if (configLayer == NIL) configLayer = new ConfigureCDIO();
+ 
+ 	return configLayer;
++#endif
+ }
+ 
+ String BoCA::DecoderCDIO::GetDriveID() const
+diff --git a/components/decoder/cdparanoia/cdparanoia.cpp b/components/decoder/cdparanoia/cdparanoia.cpp
+index d3a30b37..d071822c 100644
+--- a/components/decoder/cdparanoia/cdparanoia.cpp
++++ b/components/decoder/cdparanoia/cdparanoia.cpp
+@@ -16,7 +16,11 @@ extern "C" {
+ }
+ 
+ #include "cdparanoia.h"
+-#include "config.h"
++#if defined BOCA_HEADLESS_CONFIG
++#	include "component_config_ids.h"
++#else
++#	include "config.h"
++#endif
+ 
+ using namespace smooth::IO;
+ using namespace smooth::GUI::Dialogs;
+@@ -287,6 +291,12 @@ Bool BoCA::DecoderCDParanoia::Deactivate()
+ 
+ 		if (!noCacheWarning)
+ 		{
++#ifdef __ANDROID__
++			BoCA::Utilities::WarningMessage("The CD-ROM drive appears to be seeking impossibly quickly.\n"
++							"This could be due to timer bugs, a drive that really is improbably fast,\n"
++							"or, most likely, a bug in cdparanoia's cache modelling.\n\n"
++							"Please consider using another drive for ripping audio CDs.");
++#else
+ 			MessageDlg	*msgBox = new MessageDlg("The CD-ROM drive appears to be seeking impossibly quickly.\n"
+ 								 "This could be due to timer bugs, a drive that really is improbably fast,\n"
+ 								 "or, most likely, a bug in cdparanoia's cache modelling.\n\n"
+@@ -299,6 +309,7 @@ Bool BoCA::DecoderCDParanoia::Deactivate()
+ 			config->SaveSettings();
+ 
+ 			Object::DeleteObject(msgBox);
++#endif
+ 		}
+ 	}
+ 
+@@ -494,9 +505,13 @@ Bool BoCA::DecoderCDParanoia::GetTrackSectors(Int &startSector, Int &endSector,
+ 
+ ConfigLayer *BoCA::DecoderCDParanoia::GetConfigurationLayer()
+ {
++#if defined BOCA_HEADLESS_CONFIG
++	return NIL;
++#else
+ 	if (configLayer == NIL) configLayer = new ConfigureCDParanoia();
+ 
+ 	return configLayer;
++#endif
+ }
+ 
+ String BoCA::DecoderCDParanoia::GetDriveID() const
+diff --git a/components/decoder/cuesheet/cuesheet.cpp b/components/decoder/cuesheet/cuesheet.cpp
+index 42359a6a..6278c63f 100644
+--- a/components/decoder/cuesheet/cuesheet.cpp
++++ b/components/decoder/cuesheet/cuesheet.cpp
+@@ -11,7 +11,11 @@
+   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
+ 
+ #include "cuesheet.h"
+-#include "config.h"
++#if defined BOCA_HEADLESS_CONFIG
++#	include "component_config_ids.h"
++#else
++#	include "config.h"
++#endif
+ 
+ using namespace smooth::IO;
+ 
+@@ -675,7 +679,11 @@ Int BoCA::DecoderCueSheet::ReadData(Buffer<UnsignedByte> &data)
+ 
+ ConfigLayer *BoCA::DecoderCueSheet::GetConfigurationLayer()
+ {
++#if defined BOCA_HEADLESS_CONFIG
++	return NIL;
++#else
+ 	if (configLayer == NIL) configLayer = new ConfigureCueSheet();
+ 
+ 	return configLayer;
++#endif
+ }
+diff --git a/components/decoder/mad/mad.cpp b/components/decoder/mad/mad.cpp
+index 6e90ad7d..9fa61bee 100644
+--- a/components/decoder/mad/mad.cpp
++++ b/components/decoder/mad/mad.cpp
+@@ -16,7 +16,11 @@
+ #include <smooth/io/drivers/driver_ansi.h>
+ 
+ #include "mad.h"
+-#include "config.h"
++#if defined BOCA_HEADLESS_CONFIG
++#	include "component_config_ids.h"
++#else
++#	include "config.h"
++#endif
+ 
+ #include "../../shared/mp3frame.h"
+ #include "../../shared/vbrtag.h"
+@@ -379,9 +383,13 @@ Int BoCA::DecoderMAD::ReadMAD(Bool readData)
+ 
+ ConfigLayer *BoCA::DecoderMAD::GetConfigurationLayer()
+ {
++#if defined BOCA_HEADLESS_CONFIG
++	return NIL;
++#else
+ 	if (configLayer == NIL) configLayer = new ConfigureMAD();
+ 
+ 	return configLayer;
++#endif
+ }
+ 
+ mad_flow BoCA::MADInputCallback(void *client_data, mad_stream *stream)
+diff --git a/components/decoder/mpg123/mpg123.cpp b/components/decoder/mpg123/mpg123.cpp
+index 3bd0b646..b3775301 100644
+--- a/components/decoder/mpg123/mpg123.cpp
++++ b/components/decoder/mpg123/mpg123.cpp
+@@ -14,7 +14,11 @@
+ #include <smooth/dll.h>
+ 
+ #include "mpg123.h"
+-#include "config.h"
++#if defined BOCA_HEADLESS_CONFIG
++#	include "component_config_ids.h"
++#else
++#	include "config.h"
++#endif
+ 
+ #include "../../shared/mp3frame.h"
+ #include "../../shared/vbrtag.h"
+@@ -391,7 +395,11 @@ Bool BoCA::DecoderMPG123::ParseVBRHeaders(InStream &in)
+ 
+ ConfigLayer *BoCA::DecoderMPG123::GetConfigurationLayer()
+ {
++#if defined BOCA_HEADLESS_CONFIG
++	return NIL;
++#else
+ 	if (configLayer == NIL) configLayer = new ConfigureMPG123();
+ 
+ 	return configLayer;
++#endif
+ }
+diff --git a/components/decoder/opus/opus.cpp b/components/decoder/opus/opus.cpp
+index 49d33df4..cd7ea313 100644
+--- a/components/decoder/opus/opus.cpp
++++ b/components/decoder/opus/opus.cpp
+@@ -18,7 +18,13 @@
+ #include <stdint.h>
+ 
+ #include "opus.h"
+-#include "config.h"
++#if defined BOCA_HEADLESS_CONFIG
++#	include "component_config_ids.h"
++#	define ConfigureOpus ConfigureOpusDecoderHeadless
++namespace BoCA { struct ConfigureOpusDecoderHeadless { static const String ConfigID; }; const String ConfigureOpusDecoderHeadless::ConfigID = "OpusDecoder"; }
++#else
++#	include "config.h"
++#endif
+ 
+ using namespace smooth::IO;
+ 
+@@ -503,7 +509,11 @@ Void BoCA::DecoderOpus::CloseMuxer(AS::MuxerComponent *muxer) const
+ 
+ ConfigLayer *BoCA::DecoderOpus::GetConfigurationLayer()
+ {
++#if defined BOCA_HEADLESS_CONFIG
++	return NIL;
++#else
+ 	if (configLayer == NIL) configLayer = new ConfigureOpus(osceSupported, bweSupported);
+ 
+ 	return configLayer;
++#endif
+ }
+diff --git a/components/dsp/channels/channels.cpp b/components/dsp/channels/channels.cpp
+index 6177ed03..02462625 100644
+--- a/components/dsp/channels/channels.cpp
++++ b/components/dsp/channels/channels.cpp
+@@ -13,7 +13,11 @@
+ #include <smooth.h>
+ 
+ #include "channels.h"
+-#include "config.h"
++#if defined BOCA_HEADLESS_CONFIG
++#	include "component_config_ids.h"
++#else
++#	include "config.h"
++#endif
+ 
+ const String &BoCA::DSPChannels::GetComponentSpecs()
+ {
+@@ -299,7 +303,11 @@ Int BoCA::DSPChannels::TransformData(Buffer<UnsignedByte> &data)
+ 
+ ConfigLayer *BoCA::DSPChannels::GetConfigurationLayer()
+ {
++#if defined BOCA_HEADLESS_CONFIG
++	return NIL;
++#else
+ 	if (configLayer == NIL) configLayer = new ConfigureChannels();
+ 
+ 	return configLayer;
++#endif
+ }
+diff --git a/components/dsp/format/format.cpp b/components/dsp/format/format.cpp
+index 31b979d6..a0993d0c 100644
+--- a/components/dsp/format/format.cpp
++++ b/components/dsp/format/format.cpp
+@@ -13,7 +13,11 @@
+ #include <smooth.h>
+ 
+ #include "format.h"
+-#include "config.h"
++#if defined BOCA_HEADLESS_CONFIG
++#	include "component_config_ids.h"
++#else
++#	include "config.h"
++#endif
+ 
+ #include <stdlib.h>
+ 
+@@ -226,7 +230,11 @@ Void BoCA::DSPFormat::GenerateDither()
+ 
+ ConfigLayer *BoCA::DSPFormat::GetConfigurationLayer()
+ {
++#if defined BOCA_HEADLESS_CONFIG
++	return NIL;
++#else
+ 	if (configLayer == NIL) configLayer = new ConfigureFormat();
+ 
+ 	return configLayer;
++#endif
+ }
+diff --git a/components/dsp/resample/resample.cpp b/components/dsp/resample/resample.cpp
+index 7e9041b8..092fce48 100644
+--- a/components/dsp/resample/resample.cpp
++++ b/components/dsp/resample/resample.cpp
+@@ -14,7 +14,11 @@
+ #include <smooth/dll.h>
+ 
+ #include "resample.h"
+-#include "config.h"
++#if defined BOCA_HEADLESS_CONFIG
++#	include "component_config_ids.h"
++#else
++#	include "config.h"
++#endif
+ 
+ const String &BoCA::DSPResample::GetComponentSpecs()
+ {
+@@ -206,7 +210,11 @@ Int BoCA::DSPResample::Flush(Buffer<UnsignedByte> &data)
+ 
+ ConfigLayer *BoCA::DSPResample::GetConfigurationLayer()
+ {
++#if defined BOCA_HEADLESS_CONFIG
++	return NIL;
++#else
+ 	if (configLayer == NIL) configLayer = new ConfigureResample();
+ 
+ 	return configLayer;
++#endif
+ }
+diff --git a/components/dsp/rnnoise/rnnoise.cpp b/components/dsp/rnnoise/rnnoise.cpp
+index 8a8a01d5..9d0d203c 100644
+--- a/components/dsp/rnnoise/rnnoise.cpp
++++ b/components/dsp/rnnoise/rnnoise.cpp
+@@ -14,7 +14,11 @@
+ #include <smooth/dll.h>
+ 
+ #include "rnnoise.h"
+-#include "config.h"
++#if defined BOCA_HEADLESS_CONFIG
++#	include "component_config_ids.h"
++#else
++#	include "config.h"
++#endif
+ 
+ const String &BoCA::DSPRNNoise::GetComponentSpecs()
+ {
+@@ -202,7 +206,11 @@ Int BoCA::DSPRNNoise::Flush(Buffer<UnsignedByte> &data)
+ 
+ ConfigLayer *BoCA::DSPRNNoise::GetConfigurationLayer()
+ {
++#if defined BOCA_HEADLESS_CONFIG
++	return NIL;
++#else
+ 	if (configLayer == NIL) configLayer = new ConfigureRNNoise();
+ 
+ 	return configLayer;
++#endif
+ }
+diff --git a/components/dsp/rubberband/rubberband.cpp b/components/dsp/rubberband/rubberband.cpp
+index cb6cb3a5..0115815a 100644
+--- a/components/dsp/rubberband/rubberband.cpp
++++ b/components/dsp/rubberband/rubberband.cpp
+@@ -14,7 +14,11 @@
+ #include <smooth/dll.h>
+ 
+ #include "rubberband.h"
+-#include "config.h"
++#if defined BOCA_HEADLESS_CONFIG
++#	include "component_config_ids.h"
++#else
++#	include "config.h"
++#endif
+ 
+ const String &BoCA::DSPRubberBand::GetComponentSpecs()
+ {
+@@ -244,7 +248,11 @@ Int BoCA::DSPRubberBand::Flush(Buffer<UnsignedByte> &data)
+ 
+ ConfigLayer *BoCA::DSPRubberBand::GetConfigurationLayer()
+ {
++#if defined BOCA_HEADLESS_CONFIG
++	return NIL;
++#else
+ 	if (configLayer == NIL) configLayer = new ConfigureRubberBand();
+ 
+ 	return configLayer;
++#endif
+ }
+diff --git a/components/dsp/surround/surround.cpp b/components/dsp/surround/surround.cpp
+index 30e036a9..26de6aac 100644
+--- a/components/dsp/surround/surround.cpp
++++ b/components/dsp/surround/surround.cpp
+@@ -13,7 +13,11 @@
+ #include <smooth.h>
+ 
+ #include "surround.h"
+-#include "config.h"
++#if defined BOCA_HEADLESS_CONFIG
++#	include "component_config_ids.h"
++#else
++#	include "config.h"
++#endif
+ 
+ namespace BoCA
+ {
+@@ -234,7 +238,11 @@ Int BoCA::DSPSurround::Flush(Buffer<UnsignedByte> &data)
+ 
+ ConfigLayer *BoCA::DSPSurround::GetConfigurationLayer()
+ {
++#if defined BOCA_HEADLESS_CONFIG
++	return NIL;
++#else
+ 	if (configLayer == NIL) configLayer = new ConfigureSurround();
+ 
+ 	return configLayer;
++#endif
+ }
+diff --git a/components/dsp/volume/volume.cpp b/components/dsp/volume/volume.cpp
+index 2e4115f9..37ab1d8b 100644
+--- a/components/dsp/volume/volume.cpp
++++ b/components/dsp/volume/volume.cpp
+@@ -13,7 +13,11 @@
+ #include <smooth.h>
+ 
+ #include "volume.h"
+-#include "config.h"
++#if defined BOCA_HEADLESS_CONFIG
++#	include "component_config_ids.h"
++#else
++#	include "config.h"
++#endif
+ 
+ const String &BoCA::DSPVolume::GetComponentSpecs()
+ {
+@@ -78,7 +82,11 @@ Int BoCA::DSPVolume::TransformData(Buffer<UnsignedByte> &data)
+ 
+ ConfigLayer *BoCA::DSPVolume::GetConfigurationLayer()
+ {
++#if defined BOCA_HEADLESS_CONFIG
++	return NIL;
++#else
+ 	if (configLayer == NIL) configLayer = new ConfigureVolume();
+ 
+ 	return configLayer;
++#endif
+ }
+diff --git a/components/encoder/bonk/bonk.cpp b/components/encoder/bonk/bonk.cpp
+index 0f773751..1e7d0281 100644
+--- a/components/encoder/bonk/bonk.cpp
++++ b/components/encoder/bonk/bonk.cpp
+@@ -14,7 +14,11 @@
+ #include <smooth/dll.h>
+ 
+ #include "bonk.h"
+-#include "config.h"
++#if defined BOCA_HEADLESS_CONFIG
++#	include "component_config_ids.h"
++#else
++#	include "config.h"
++#endif
+ 
+ const String &BoCA::EncoderBonk::GetComponentSpecs()
+ {
+@@ -285,7 +289,11 @@ Bool BoCA::EncoderBonk::ConvertArguments(Config *config)
+ 
+ ConfigLayer *BoCA::EncoderBonk::GetConfigurationLayer()
+ {
++#if defined BOCA_HEADLESS_CONFIG
++	return NIL;
++#else
+ 	if (configLayer == NIL) configLayer = new ConfigureBonk();
+ 
+ 	return configLayer;
++#endif
+ }
+diff --git a/components/encoder/faac/faac.cpp b/components/encoder/faac/faac.cpp
+index 748805a7..bb0d782a 100644
+--- a/components/encoder/faac/faac.cpp
++++ b/components/encoder/faac/faac.cpp
+@@ -14,7 +14,11 @@
+ #include <smooth/dll.h>
+ 
+ #include "faac.h"
+-#include "config.h"
++#if defined BOCA_HEADLESS_CONFIG
++#	include "component_config_ids.h"
++#else
++#	include "config.h"
++#endif
+ 
+ using namespace smooth::IO;
+ 
+@@ -558,7 +562,11 @@ Bool BoCA::EncoderFAAC::ConvertArguments(Config *config)
+ 
+ ConfigLayer *BoCA::EncoderFAAC::GetConfigurationLayer()
+ {
++#if defined BOCA_HEADLESS_CONFIG
++	return NIL;
++#else
+ 	if (configLayer == NIL) configLayer = new ConfigureFAAC();
+ 
+ 	return configLayer;
++#endif
+ }
+diff --git a/components/encoder/faac/worker.cpp b/components/encoder/faac/worker.cpp
+index ff89a207..48b845e5 100644
+--- a/components/encoder/faac/worker.cpp
++++ b/components/encoder/faac/worker.cpp
+@@ -13,7 +13,11 @@
+ #include <smooth.h>
+ 
+ #include "worker.h"
+-#include "config.h"
++#if defined BOCA_HEADLESS_CONFIG
++#	include "component_config_ids.h"
++#else
++#	include "config.h"
++#endif
+ 
+ BoCA::SuperWorker::SuperWorker(const Config *config, const Format &iFormat) : processSignal(1), readySignal(1)
+ {
+diff --git a/components/encoder/fdkaac/fdkaac.cpp b/components/encoder/fdkaac/fdkaac.cpp
+index 9bff33d6..18bed0f8 100644
+--- a/components/encoder/fdkaac/fdkaac.cpp
++++ b/components/encoder/fdkaac/fdkaac.cpp
+@@ -14,7 +14,11 @@
+ #include <smooth/dll.h>
+ 
+ #include "fdkaac.h"
+-#include "config.h"
++#if defined BOCA_HEADLESS_CONFIG
++#	include "component_config_ids.h"
++#else
++#	include "config.h"
++#endif
+ 
+ using namespace smooth::IO;
+ 
+@@ -670,7 +674,11 @@ Bool BoCA::EncoderFDKAAC::ConvertArguments(Config *config)
+ 
+ ConfigLayer *BoCA::EncoderFDKAAC::GetConfigurationLayer()
+ {
++#if defined BOCA_HEADLESS_CONFIG
++	return NIL;
++#else
+ 	if (configLayer == NIL) configLayer = new ConfigureFDKAAC();
+ 
+ 	return configLayer;
++#endif
+ }
+diff --git a/components/encoder/fdkaac/worker.cpp b/components/encoder/fdkaac/worker.cpp
+index f05c9f67..314b19aa 100644
+--- a/components/encoder/fdkaac/worker.cpp
++++ b/components/encoder/fdkaac/worker.cpp
+@@ -13,7 +13,11 @@
+ #include <smooth.h>
+ 
+ #include "worker.h"
+-#include "config.h"
++#if defined BOCA_HEADLESS_CONFIG
++#	include "component_config_ids.h"
++#else
++#	include "config.h"
++#endif
+ 
+ BoCA::SuperWorker::SuperWorker(const Config *config, const Format &iFormat) : processSignal(1), readySignal(1)
+ {
+diff --git a/components/encoder/flac/flac.cpp b/components/encoder/flac/flac.cpp
+index a5aff911..2278fab3 100644
+--- a/components/encoder/flac/flac.cpp
++++ b/components/encoder/flac/flac.cpp
+@@ -14,7 +14,11 @@
+ #include <smooth/dll.h>
+ 
+ #include "flac.h"
+-#include "config.h"
++#if defined BOCA_HEADLESS_CONFIG
++#	include "component_config_ids.h"
++#else
++#	include "config.h"
++#endif
+ 
+ using namespace smooth::IO;
+ 
+@@ -522,9 +526,13 @@ Bool BoCA::EncoderFLAC::ConvertArguments(Config *config)
+ 
+ ConfigLayer *BoCA::EncoderFLAC::GetConfigurationLayer()
+ {
++#if defined BOCA_HEADLESS_CONFIG
++	return NIL;
++#else
+ 	if (configLayer == NIL) configLayer = new ConfigureFLAC();
+ 
+ 	return configLayer;
++#endif
+ }
+ 
+ FLAC__StreamEncoderReadStatus BoCA::FLACStreamEncoderReadCallback(const FLAC__StreamEncoder *encoder, FLAC__byte buffer[], size_t *bytes, void *client_data)
+diff --git a/components/encoder/lame/lame.cpp b/components/encoder/lame/lame.cpp
+index 1851a323..97f07fca 100644
+--- a/components/encoder/lame/lame.cpp
++++ b/components/encoder/lame/lame.cpp
+@@ -14,7 +14,11 @@
+ #include <smooth/dll.h>
+ 
+ #include "lame.h"
+-#include "config.h"
++#if defined BOCA_HEADLESS_CONFIG
++#	include "component_config_ids.h"
++#else
++#	include "config.h"
++#endif
+ 
+ const String &BoCA::EncoderLAME::GetComponentSpecs()
+ {
+@@ -551,7 +555,11 @@ Bool BoCA::EncoderLAME::ConvertArguments(Config *config)
+ 
+ ConfigLayer *BoCA::EncoderLAME::GetConfigurationLayer()
+ {
++#if defined BOCA_HEADLESS_CONFIG
++	return NIL;
++#else
+ 	if (configLayer == NIL) configLayer = new ConfigureLAME();
+ 
+ 	return configLayer;
++#endif
+ }
+diff --git a/components/encoder/lame/worker.cpp b/components/encoder/lame/worker.cpp
+index e269d3b5..1482b35f 100644
+--- a/components/encoder/lame/worker.cpp
++++ b/components/encoder/lame/worker.cpp
+@@ -13,7 +13,11 @@
+ #include <smooth.h>
+ 
+ #include "worker.h"
+-#include "config.h"
++#if defined BOCA_HEADLESS_CONFIG
++#	include "component_config_ids.h"
++#else
++#	include "config.h"
++#endif
+ 
+ BoCA::SuperWorker::SuperWorker(const Config *config, const Format &iFormat, Int iOverlap) : processSignal(1), readySignal(1)
+ {
+diff --git a/components/encoder/mac/mac.cpp b/components/encoder/mac/mac.cpp
+index 81d5e094..a1f3f898 100644
+--- a/components/encoder/mac/mac.cpp
++++ b/components/encoder/mac/mac.cpp
+@@ -14,7 +14,11 @@
+ #include <smooth/dll.h>
+ 
+ #include "mac.h"
+-#include "config.h"
++#if defined BOCA_HEADLESS_CONFIG
++#	include "component_config_ids.h"
++#else
++#	include "config.h"
++#endif
+ 
+ #ifndef WAVE_FORMAT_PCM
+ #	define WAVE_FORMAT_PCM	      0x0001
+@@ -240,7 +244,11 @@ Bool BoCA::EncoderMAC::ConvertArguments(Config *config)
+ 
+ ConfigLayer *BoCA::EncoderMAC::GetConfigurationLayer()
+ {
++#if defined BOCA_HEADLESS_CONFIG
++	return NIL;
++#else
+ 	if (configLayer == NIL) configLayer = new ConfigureMAC();
+ 
+ 	return configLayer;
++#endif
+ }
+diff --git a/components/encoder/meh/meh.cpp b/components/encoder/meh/meh.cpp
+index 4778e3b2..17201fb8 100644
+--- a/components/encoder/meh/meh.cpp
++++ b/components/encoder/meh/meh.cpp
+@@ -14,7 +14,11 @@
+ #include <smooth/dll.h>
+ 
+ #include "meh.h"
+-#include "config.h"
++#if defined BOCA_HEADLESS_CONFIG
++#	include "component_config_ids.h"
++#else
++#	include "config.h"
++#endif
+ 
+ using namespace smooth::IO;
+ 
+@@ -765,7 +769,11 @@ Void BoCA::EncoderMultiEncoderHub::OnCancelTrackConversion(Int conversionID, con
+ 
+ ConfigLayer *BoCA::EncoderMultiEncoderHub::GetConfigurationLayer()
+ {
++#if defined BOCA_HEADLESS_CONFIG
++	return NIL;
++#else
+ 	if (configLayer == NIL) configLayer = new ConfigureMultiEncoderHub();
+ 
+ 	return configLayer;
++#endif
+ }
+diff --git a/components/encoder/opus/opus.cpp b/components/encoder/opus/opus.cpp
+index dda89cc5..a95ad746 100644
+--- a/components/encoder/opus/opus.cpp
++++ b/components/encoder/opus/opus.cpp
+@@ -16,7 +16,13 @@
+ #include <stdint.h>
+ 
+ #include "opus.h"
+-#include "config.h"
++#if defined BOCA_HEADLESS_CONFIG
++#	include "component_config_ids.h"
++#	define ConfigureOpus ConfigureOpusEncoderHeadless
++namespace BoCA { struct ConfigureOpusEncoderHeadless { static const String ConfigID; }; const String ConfigureOpusEncoderHeadless::ConfigID = "Opus"; }
++#else
++#	include "config.h"
++#endif
+ 
+ const String &BoCA::EncoderOpus::GetComponentSpecs()
+ {
+@@ -567,7 +573,11 @@ Bool BoCA::EncoderOpus::ConvertArguments(Config *config)
+ 
+ ConfigLayer *BoCA::EncoderOpus::GetConfigurationLayer()
+ {
++#if defined BOCA_HEADLESS_CONFIG
++	return NIL;
++#else
+ 	if (configLayer == NIL) configLayer = new ConfigureOpus();
+ 
+ 	return configLayer;
++#endif
+ }
+diff --git a/components/encoder/opus/worker.cpp b/components/encoder/opus/worker.cpp
+index 7c6588f6..11e49e42 100644
+--- a/components/encoder/opus/worker.cpp
++++ b/components/encoder/opus/worker.cpp
+@@ -15,7 +15,13 @@
+ #include <stdint.h>
+ 
+ #include "worker.h"
+-#include "config.h"
++#if defined BOCA_HEADLESS_CONFIG
++#	include "component_config_ids.h"
++#	define ConfigureOpus ConfigureOpusEncoderWorkerHeadless
++namespace BoCA { struct ConfigureOpusEncoderWorkerHeadless { static const String ConfigID; }; const String ConfigureOpusEncoderWorkerHeadless::ConfigID = "Opus"; }
++#else
++#	include "config.h"
++#endif
+ 
+ BoCA::SuperWorker::SuperWorker(const Config *config, const Format &iFormat) : processSignal(1), readySignal(1)
+ {
+diff --git a/components/encoder/sndfile/sndfile-wave.cpp b/components/encoder/sndfile/sndfile-wave.cpp
+index 5fc340bb..d042efd5 100644
+--- a/components/encoder/sndfile/sndfile-wave.cpp
++++ b/components/encoder/sndfile/sndfile-wave.cpp
+@@ -14,7 +14,13 @@
+ #include <smooth/dll.h>
+ 
+ #include "sndfile.h"
+-#include "config.h"
++#if defined BOCA_HEADLESS_CONFIG
++#	include "component_config_ids.h"
++#	define ConfigureSndFile ConfigureSndFileWaveHeadless
++namespace BoCA { struct ConfigureSndFileWaveHeadless { static const String ConfigID; }; const String ConfigureSndFileWaveHeadless::ConfigID = "SndFileWave"; }
++#else
++#	include "config.h"
++#endif
+ 
+ const String &BoCA::EncoderSndFile::GetComponentSpecs()
+ {
+@@ -151,7 +157,11 @@ String BoCA::EncoderSndFile::GetOutputFileExtension() const
+ 
+ ConfigLayer *BoCA::EncoderSndFile::GetConfigurationLayer()
+ {
++#if defined BOCA_HEADLESS_CONFIG
++	return NIL;
++#else
+ 	if (configLayer == NIL) configLayer = new ConfigureSndFile();
+ 
+ 	return configLayer;
++#endif
+ }
+diff --git a/components/encoder/sndfile/sndfile.cpp b/components/encoder/sndfile/sndfile.cpp
+index efd30a7b..57995a1f 100644
+--- a/components/encoder/sndfile/sndfile.cpp
++++ b/components/encoder/sndfile/sndfile.cpp
+@@ -14,7 +14,11 @@
+ #include <smooth/dll.h>
+ 
+ #include "sndfile.h"
+-#include "config.h"
++#if defined BOCA_HEADLESS_CONFIG
++#	include "component_config_ids.h"
++#else
++#	include "config.h"
++#endif
+ 
+ const String &BoCA::EncoderSndFile::GetComponentSpecs()
+ {
+@@ -657,9 +661,13 @@ Bool BoCA::EncoderSndFile::ConvertArguments(Config *config)
+ 
+ ConfigLayer *BoCA::EncoderSndFile::GetConfigurationLayer()
+ {
++#if defined BOCA_HEADLESS_CONFIG
++	return NIL;
++#else
+ 	if (configLayer == NIL) configLayer = new ConfigureSndFile();
+ 
+ 	return configLayer;
++#endif
+ }
+ 
+ sf_count_t BoCA::sf_vio_get_filelen_callback(void *user_data)
+diff --git a/components/encoder/speex/speex.cpp b/components/encoder/speex/speex.cpp
+index af814c98..d96f6b3c 100644
+--- a/components/encoder/speex/speex.cpp
++++ b/components/encoder/speex/speex.cpp
+@@ -14,7 +14,11 @@
+ #include <smooth/dll.h>
+ 
+ #include "speex.h"
+-#include "config.h"
++#if defined BOCA_HEADLESS_CONFIG
++#	include "component_config_ids.h"
++#else
++#	include "config.h"
++#endif
+ 
+ const String &BoCA::EncoderSpeex::GetComponentSpecs()
+ {
+@@ -446,7 +450,11 @@ Bool BoCA::EncoderSpeex::ConvertArguments(Config *config)
+ 
+ ConfigLayer *BoCA::EncoderSpeex::GetConfigurationLayer()
+ {
++#if defined BOCA_HEADLESS_CONFIG
++	return NIL;
++#else
+ 	if (configLayer == NIL) configLayer = new ConfigureSpeex();
+ 
+ 	return configLayer;
++#endif
+ }
+diff --git a/components/encoder/speex/worker.cpp b/components/encoder/speex/worker.cpp
+index 0b165dc5..d80147e8 100644
+--- a/components/encoder/speex/worker.cpp
++++ b/components/encoder/speex/worker.cpp
+@@ -13,7 +13,11 @@
+ #include <smooth.h>
+ 
+ #include "worker.h"
+-#include "config.h"
++#if defined BOCA_HEADLESS_CONFIG
++#	include "component_config_ids.h"
++#else
++#	include "config.h"
++#endif
+ 
+ BoCA::SuperWorker::SuperWorker(const Config *config, const Format &iFormat) : processSignal(1), readySignal(1)
+ {
+diff --git a/components/encoder/voaacenc/voaacenc.cpp b/components/encoder/voaacenc/voaacenc.cpp
+index a7bc6f3a..b9158ab6 100644
+--- a/components/encoder/voaacenc/voaacenc.cpp
++++ b/components/encoder/voaacenc/voaacenc.cpp
+@@ -14,7 +14,11 @@
+ #include <smooth/dll.h>
+ 
+ #include "voaacenc.h"
+-#include "config.h"
++#if defined BOCA_HEADLESS_CONFIG
++#	include "component_config_ids.h"
++#else
++#	include "config.h"
++#endif
+ 
+ using namespace smooth::IO;
+ 
+@@ -501,7 +505,11 @@ Bool BoCA::EncoderVOAAC::ConvertArguments(Config *config)
+ 
+ ConfigLayer *BoCA::EncoderVOAAC::GetConfigurationLayer()
+ {
++#if defined BOCA_HEADLESS_CONFIG
++	return NIL;
++#else
+ 	if (configLayer == NIL) configLayer = new ConfigureVOAAC();
+ 
+ 	return configLayer;
++#endif
+ }
+diff --git a/components/encoder/vorbis/vorbis.cpp b/components/encoder/vorbis/vorbis.cpp
+index 67d97ec9..39f626db 100644
+--- a/components/encoder/vorbis/vorbis.cpp
++++ b/components/encoder/vorbis/vorbis.cpp
+@@ -14,7 +14,11 @@
+ #include <smooth/dll.h>
+ 
+ #include "vorbis.h"
+-#include "config.h"
++#if defined BOCA_HEADLESS_CONFIG
++#	include "component_config_ids.h"
++#else
++#	include "config.h"
++#endif
+ 
+ using namespace smooth::IO;
+ 
+@@ -370,7 +374,11 @@ Bool BoCA::EncoderVorbis::ConvertArguments(Config *config)
+ 
+ ConfigLayer *BoCA::EncoderVorbis::GetConfigurationLayer()
+ {
++#if defined BOCA_HEADLESS_CONFIG
++	return NIL;
++#else
+ 	if (configLayer == NIL) configLayer = new ConfigureVorbis();
+ 
+ 	return configLayer;
++#endif
+ }
+diff --git a/components/output/aaudio/aaudio.cpp b/components/output/aaudio/aaudio.cpp
+new file mode 100644
+index 00000000..2b2e4559
+--- /dev/null
++++ b/components/output/aaudio/aaudio.cpp
+@@ -0,0 +1,357 @@
++ /* BoCA - BonkEnc Component Architecture
++  * Copyright (C) 2007-2026 Robert Kausch <robert.kausch@freac.org>
++  *
++  * This program is free software; you can redistribute it and/or
++  * modify it under the terms of the GNU General Public License as
++  * published by the Free Software Foundation, either version 2 of
++  * the License, or (at your option) any later version.
++  *
++  * THIS PACKAGE IS PROVIDED "AS IS" AND WITHOUT ANY EXPRESS OR
++  * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
++  * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
++
++#include <algorithm>
++#include <cstring>
++
++#include "aaudio.h"
++
++const String &BoCA::OutputAAudio::GetComponentSpecs()
++{
++	static String	 componentSpecs = "				\
++									\
++	  <?xml version=\"1.0\" encoding=\"UTF-8\"?>			\
++	  <component>							\
++	    <name>AAudio Output Plugin</name>				\
++	    <version>1.0</version>					\
++	    <id>aaudio-out</id>						\
++	    <type>output</type>						\
++	    <input bits=\"8\" signed=\"false\"/>			\
++	    <input bits=\"16,32\"/>					\
++	    <input float=\"true\"/>					\
++	  </component>							\
++									\
++	";
++
++	return componentSpecs;
++}
++
++BoCA::OutputAAudio::OutputAAudio()
++{
++	stream		  = NIL;
++	ringCapacity	  = 0;
++	readPos		  = 0;
++	writePos	  = 0;
++	paused		  = false;
++	finished	  = false;
++	streamError	  = false;
++	frameBytes	  = 0;
++	inputBits	  = 16;
++	channels	  = 2;
++	inputFloat	  = false;
++	convertU8ToS16	  = false;
++	convertS32ToFloat = false;
++}
++
++BoCA::OutputAAudio::~OutputAAudio()
++{
++	Deactivate();
++}
++
++size_t BoCA::OutputAAudio::AvailableRead() const
++{
++	const size_t	 cap = ringCapacity.load(std::memory_order_relaxed);
++	if (cap == 0) return 0;
++
++	const size_t	 r = readPos.load(std::memory_order_relaxed);
++	const size_t	 w = writePos.load(std::memory_order_acquire);
++
++	return (w >= r) ? (w - r) : (cap - r + w);
++}
++
++size_t BoCA::OutputAAudio::AvailableWrite() const
++{
++	const size_t	 cap = ringCapacity.load(std::memory_order_relaxed);
++	if (cap <= frameBytes) return 0;
++
++	const size_t	 used = AvailableRead();
++	const size_t	 freeBytes = (cap - frameBytes) - used;
++
++	return freeBytes - (freeBytes % frameBytes);
++}
++
++bool BoCA::OutputAAudio::OpenStream()
++{
++	const Format	&format = track.GetFormat();
++
++	channels   = std::max<uint32_t>(1, format.channels);
++	inputBits  = format.bits;
++	inputFloat = format.fp;
++
++	convertU8ToS16	  = (inputBits == 8 && !inputFloat);
++	convertS32ToFloat = (inputBits == 32 && !inputFloat);
++
++	aaudio_format_t	 aaudioFormat = AAUDIO_FORMAT_PCM_I16;
++	uint32_t	 outSampleBytes = 2;
++
++	if (inputFloat || convertS32ToFloat)
++	{
++		aaudioFormat   = AAUDIO_FORMAT_PCM_FLOAT;
++		outSampleBytes = 4;
++	}
++	else if (inputBits == 16 || convertU8ToS16)
++	{
++		aaudioFormat   = AAUDIO_FORMAT_PCM_I16;
++		outSampleBytes = 2;
++	}
++
++	frameBytes = channels * outSampleBytes;
++
++	/* Allocate ~250 ms lock-free SPSC ring buffer aligned to frameBytes.
++	 */
++	const size_t	 bufferFrames = std::max<size_t>(4096, format.rate / 4);
++	const size_t	 cap = (bufferFrames + 1) * frameBytes;
++
++	ringBuffer.assign(cap, 0);
++	ringCapacity.store(cap, std::memory_order_relaxed);
++	readPos.store(0, std::memory_order_relaxed);
++	writePos.store(0, std::memory_order_relaxed);
++
++	AAudioStreamBuilder	*builder = NIL;
++
++	if (AAudio_createStreamBuilder(&builder) != AAUDIO_OK || builder == NIL) return false;
++
++	AAudioStreamBuilder_setDirection(builder, AAUDIO_DIRECTION_OUTPUT);
++	AAudioStreamBuilder_setSharingMode(builder, AAUDIO_SHARING_MODE_SHARED);
++	AAudioStreamBuilder_setPerformanceMode(builder, AAUDIO_PERFORMANCE_MODE_NONE);
++	AAudioStreamBuilder_setUsage(builder, AAUDIO_USAGE_MEDIA);
++	AAudioStreamBuilder_setContentType(builder, AAUDIO_CONTENT_TYPE_MUSIC);
++	AAudioStreamBuilder_setSampleRate(builder, format.rate);
++	AAudioStreamBuilder_setChannelCount(builder, static_cast<int32_t>(channels));
++	AAudioStreamBuilder_setFormat(builder, aaudioFormat);
++	AAudioStreamBuilder_setDataCallback(builder, &OutputAAudio::DataCallback, this);
++	AAudioStreamBuilder_setErrorCallback(builder, &OutputAAudio::ErrorCallback, this);
++
++	aaudio_result_t	 result = AAudioStreamBuilder_openStream(builder, &stream);
++
++	AAudioStreamBuilder_delete(builder);
++
++	if (result != AAUDIO_OK || stream == NIL)
++	{
++		stream = NIL;
++		return false;
++	}
++
++	/* Set a generous buffer size to prevent underruns on background playback.
++	 */
++	const int32_t	 framesPerBurst = AAudioStream_getFramesPerBurst(stream);
++	if (framesPerBurst > 0) AAudioStream_setBufferSizeInFrames(stream, framesPerBurst * 4);
++
++	if (AAudioStream_requestStart(stream) != AAUDIO_OK)
++	{
++		AAudioStream_close(stream);
++		stream = NIL;
++		return false;
++	}
++
++	return true;
++}
++
++Bool BoCA::OutputAAudio::Activate()
++{
++	paused	    = false;
++	finished    = false;
++	streamError = false;
++
++	if (!OpenStream())
++	{
++		errorState  = True;
++		errorString = "Could not open AAudio output stream.";
++		return False;
++	}
++
++	return True;
++}
++
++Bool BoCA::OutputAAudio::Deactivate()
++{
++	if (stream != NIL)
++	{
++		AAudioStream_requestStop(stream);
++		AAudioStream_close(stream);
++		stream = NIL;
++	}
++
++	ringCapacity.store(0, std::memory_order_relaxed);
++	ringBuffer.clear();
++
++	return True;
++}
++
++Int BoCA::OutputAAudio::WriteData(Buffer<UnsignedByte> &data)
++{
++	if (stream == NIL || streamError.load(std::memory_order_acquire))
++	{
++		if (streamError.load(std::memory_order_acquire))
++		{
++			/* Recover stream on device route disconnect (e.g. headphones unplugged).
++			 */
++			Deactivate();
++			streamError = false;
++			if (!OpenStream()) return 0;
++		}
++		else
++		{
++			return 0;
++		}
++	}
++
++	const uint8_t	*srcBytes   = static_cast<const uint8_t *>(data);
++	const size_t	 inBytes    = static_cast<size_t>(data.Size());
++	const size_t	 inFrameSz  = channels * (inputBits / 8);
++
++	if (inFrameSz == 0 || inBytes < inFrameSz) return 0;
++
++	const size_t	 inFrames   = inBytes / inFrameSz;
++	const size_t	 availBytes = AvailableWrite();
++	const size_t	 maxFrames  = availBytes / frameBytes;
++	const size_t	 framesToWrite = std::min(inFrames, maxFrames);
++
++	if (framesToWrite == 0) return 0;
++
++	const size_t	 bytesToWrite = framesToWrite * frameBytes;
++	const size_t	 cap = ringCapacity.load(std::memory_order_relaxed);
++	size_t		 w   = writePos.load(std::memory_order_relaxed);
++
++	if (!convertU8ToS16 && !convertS32ToFloat)
++	{
++		const size_t	 first = std::min(bytesToWrite, cap - w);
++		std::memcpy(ringBuffer.data() + w, srcBytes, first);
++		if (bytesToWrite > first) std::memcpy(ringBuffer.data(), srcBytes + first, bytesToWrite - first);
++	}
++	else if (convertU8ToS16)
++	{
++		const size_t	 samples = framesToWrite * channels;
++		for (size_t i = 0; i < samples; i++)
++		{
++			const int16_t	 s = static_cast<int16_t>((static_cast<int>(srcBytes[i]) - 128) << 8);
++			const size_t	 pos = (w + i * 2) % cap;
++			std::memcpy(ringBuffer.data() + pos, &s, 2);
++		}
++	}
++	else if (convertS32ToFloat)
++	{
++		const int32_t	*src32 = reinterpret_cast<const int32_t *>(srcBytes);
++		const size_t	 samples = framesToWrite * channels;
++		constexpr float	 invScale = 1.0f / 2147483648.0f;
++		for (size_t i = 0; i < samples; i++)
++		{
++			const float	 f = static_cast<float>(src32[i]) * invScale;
++			const size_t	 pos = (w + i * 4) % cap;
++			std::memcpy(ringBuffer.data() + pos, &f, 4);
++		}
++	}
++
++	writePos.store((w + bytesToWrite) % cap, std::memory_order_release);
++
++	return static_cast<Int>(framesToWrite * inFrameSz);
++}
++
++Bool BoCA::OutputAAudio::Finish()
++{
++	if (stream == NIL) return False;
++
++	finished.store(true, std::memory_order_release);
++
++	return True;
++}
++
++Int BoCA::OutputAAudio::CanWrite()
++{
++	if (stream == NIL || paused.load(std::memory_order_acquire)) return 0;
++
++	const size_t	 inFrameSz = channels * (inputBits / 8);
++	if (inFrameSz == 0 || frameBytes == 0) return 0;
++
++	const size_t	 outFramesAvail = AvailableWrite() / frameBytes;
++
++	return static_cast<Int>(outFramesAvail * inFrameSz);
++}
++
++Int BoCA::OutputAAudio::SetPause(Bool pause)
++{
++	if (stream == NIL) return Error();
++
++	if (pause)
++	{
++		paused.store(true, std::memory_order_release);
++		AAudioStream_requestPause(stream);
++	}
++	else
++	{
++		paused.store(false, std::memory_order_release);
++		AAudioStream_requestStart(stream);
++	}
++
++	return Success();
++}
++
++Bool BoCA::OutputAAudio::IsPlaying()
++{
++	if (stream == NIL) return False;
++
++	return AvailableRead() > 0;
++}
++
++aaudio_data_callback_result_t BoCA::OutputAAudio::DataCallback(AAudioStream *, void *userData, void *audioData, int32_t numFrames)
++{
++	return static_cast<OutputAAudio *>(userData)->OnAudioReady(audioData, numFrames);
++}
++
++void BoCA::OutputAAudio::ErrorCallback(AAudioStream *, void *userData, aaudio_result_t error)
++{
++	static_cast<OutputAAudio *>(userData)->OnStreamError(error);
++}
++
++aaudio_data_callback_result_t BoCA::OutputAAudio::OnAudioReady(void *audioData, int32_t numFrames)
++{
++	const size_t	 requestedBytes = static_cast<size_t>(numFrames) * frameBytes;
++	uint8_t		*dst = static_cast<uint8_t *>(audioData);
++
++	if (paused.load(std::memory_order_acquire) || requestedBytes == 0)
++	{
++		std::memset(dst, 0, requestedBytes);
++		return AAUDIO_CALLBACK_RESULT_CONTINUE;
++	}
++
++	const size_t	 cap   = ringCapacity.load(std::memory_order_relaxed);
++	const size_t	 avail = AvailableRead();
++	const size_t	 copyBytes = std::min(requestedBytes, avail);
++
++	if (copyBytes > 0 && cap > 0)
++	{
++		const size_t	 r = readPos.load(std::memory_order_relaxed);
++		const size_t	 first = std::min(copyBytes, cap - r);
++
++		std::memcpy(dst, ringBuffer.data() + r, first);
++		if (copyBytes > first) std::memcpy(dst + first, ringBuffer.data(), copyBytes - first);
++
++		readPos.store((r + copyBytes) % cap, std::memory_order_release);
++	}
++
++	if (copyBytes < requestedBytes)
++	{
++		std::memset(dst + copyBytes, 0, requestedBytes - copyBytes);
++	}
++
++	if (finished.load(std::memory_order_acquire) && AvailableRead() == 0)
++	{
++		return AAUDIO_CALLBACK_RESULT_STOP;
++	}
++
++	return AAUDIO_CALLBACK_RESULT_CONTINUE;
++}
++
++void BoCA::OutputAAudio::OnStreamError(aaudio_result_t)
++{
++	streamError.store(true, std::memory_order_release);
++}
+diff --git a/components/output/aaudio/aaudio.h b/components/output/aaudio/aaudio.h
+new file mode 100644
+index 00000000..d448fa82
+--- /dev/null
++++ b/components/output/aaudio/aaudio.h
+@@ -0,0 +1,79 @@
++ /* BoCA - BonkEnc Component Architecture
++  * Copyright (C) 2007-2026 Robert Kausch <robert.kausch@freac.org>
++  *
++  * This program is free software; you can redistribute it and/or
++  * modify it under the terms of the GNU General Public License as
++  * published by the Free Software Foundation, either version 2 of
++  * the License, or (at your option) any later version.
++  *
++  * THIS PACKAGE IS PROVIDED "AS IS" AND WITHOUT ANY EXPRESS OR
++  * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
++  * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
++
++#ifndef H_BOCA_OUTPUT_AAUDIO
++#define H_BOCA_OUTPUT_AAUDIO
++
++#include <boca.h>
++#include <aaudio/AAudio.h>
++
++#include <atomic>
++#include <vector>
++
++BoCA_BEGIN_COMPONENT(OutputAAudio)
++
++namespace BoCA
++{
++	class OutputAAudio : public CS::OutputComponent
++	{
++		private:
++			AAudioStream		*stream;
++
++			std::vector<uint8_t>	 ringBuffer;
++			std::atomic<size_t>	 ringCapacity;
++			std::atomic<size_t>	 readPos;
++			std::atomic<size_t>	 writePos;
++
++			std::atomic<bool>	 paused;
++			std::atomic<bool>	 finished;
++			std::atomic<bool>	 streamError;
++
++			uint32_t		 frameBytes;
++			uint32_t		 inputBits;
++			uint32_t		 channels;
++			bool			 inputFloat;
++			bool			 convertU8ToS16;
++			bool			 convertS32ToFloat;
++
++			static aaudio_data_callback_result_t DataCallback(AAudioStream *, void *, void *, int32_t);
++			static void			     ErrorCallback(AAudioStream *, void *, aaudio_result_t);
++
++			aaudio_data_callback_result_t	     OnAudioReady(void *, int32_t);
++			void				     OnStreamError(aaudio_result_t);
++
++			size_t				     AvailableRead() const;
++			size_t				     AvailableWrite() const;
++			bool				     OpenStream();
++		public:
++			static const String	&GetComponentSpecs();
++
++						 OutputAAudio();
++						~OutputAAudio();
++
++			Bool			 Activate();
++			Bool			 Deactivate();
++
++			Int			 WriteData(Buffer<UnsignedByte> &);
++			Bool			 Finish();
++
++			Int			 CanWrite();
++
++			Int			 SetPause(Bool);
++			Bool			 IsPlaying();
++	};
++};
++
++BoCA_DEFINE_OUTPUT_COMPONENT(OutputAAudio)
++
++BoCA_END_COMPONENT(OutputAAudio)
++
++#endif
+diff --git a/components/tagger/mp4/mp4.cpp b/components/tagger/mp4/mp4.cpp
+index 9c463a64..cb4fa9a2 100644
+--- a/components/tagger/mp4/mp4.cpp
++++ b/components/tagger/mp4/mp4.cpp
+@@ -14,7 +14,11 @@
+ #include <smooth/dll.h>
+ 
+ #include "mp4.h"
+-#include "config.h"
++#if defined BOCA_HEADLESS_CONFIG
++#	include "component_config_ids.h"
++#else
++#	include "config.h"
++#endif
+ 
+ const String &BoCA::TaggerMP4::GetComponentSpecs()
+ {
+@@ -1055,7 +1059,11 @@ const String &BoCA::TaggerMP4::GetID3CategoryName(UnsignedInt id)
+ 
+ ConfigLayer *BoCA::TaggerMP4::GetConfigurationLayer()
+ {
++#if defined BOCA_HEADLESS_CONFIG
++	return NIL;
++#else
+ 	if (configLayer == NIL) configLayer = new ConfigureMP4();
+ 
+ 	return configLayer;
++#endif
+ }
+diff --git a/include/boca.h b/include/boca.h
+index c846a1bc..f5d396b1 100755
+--- a/include/boca.h
++++ b/include/boca.h
+@@ -77,192 +77,235 @@ using namespace smooth;
+ #include "boca/common/communication/menu.h"
+ #include "boca/common/communication/settings.h"
+ 
+-#define BoCA_BEGIN_COMPONENT(componentName)																													\
++#if defined __WIN32__
++#	define BOCA_STATIC_COMPONENT_EXPORT
++#else
++#	define BOCA_STATIC_COMPONENT_EXPORT
++#endif
++
++#if defined BOCA_STATIC_COMPONENT_BUILD
++#	include <smooth/dll.h>
++#	include "boca/application/staticregistry.h"
++#	define BoCA_BEGIN_COMPONENT(componentName)																												\
++	namespace BoCA { struct StaticComponentRegistrar_##componentName; }
++
++#	define BoCA_SYMBOL_EXPORT
++#	define BOCA_STATIC_HOOK_DECODER(componentName)		BOCA_STATIC_REGISTER_DECODER(componentName)
++#	define BOCA_STATIC_HOOK_ENCODER(componentName)		BOCA_STATIC_REGISTER_ENCODER(componentName)
++#	define BOCA_STATIC_HOOK_DEVICEINFO(componentName)	BOCA_STATIC_REGISTER_DEVICEINFO(componentName)
++#	define BOCA_STATIC_HOOK_DSP(componentName)		BOCA_STATIC_REGISTER_DSP(componentName)
++#	define BOCA_STATIC_HOOK_MUXER(componentName)		BOCA_STATIC_REGISTER_MUXER(componentName)
++#	define BOCA_STATIC_HOOK_OUTPUT(componentName)		BOCA_STATIC_REGISTER_OUTPUT(componentName)
++#	define BOCA_STATIC_HOOK_PLAYLIST(componentName)		BOCA_STATIC_REGISTER_PLAYLIST(componentName)
++#	define BOCA_STATIC_HOOK_TAGGER(componentName)		BOCA_STATIC_REGISTER_TAGGER(componentName)
++#	define BOCA_STATIC_HOOK_VERIFIER(componentName)		BOCA_STATIC_REGISTER_VERIFIER(componentName)
++#else
++#	define BoCA_SYMBOL_EXPORT BOCA_EXPORT
++#	define BOCA_STATIC_HOOK_DECODER(componentName)
++#	define BOCA_STATIC_HOOK_ENCODER(componentName)
++#	define BOCA_STATIC_HOOK_DEVICEINFO(componentName)
++#	define BOCA_STATIC_HOOK_DSP(componentName)
++#	define BOCA_STATIC_HOOK_MUXER(componentName)
++#	define BOCA_STATIC_HOOK_OUTPUT(componentName)
++#	define BOCA_STATIC_HOOK_PLAYLIST(componentName)
++#	define BOCA_STATIC_HOOK_TAGGER(componentName)
++#	define BOCA_STATIC_HOOK_VERIFIER(componentName)
++#	define BoCA_BEGIN_COMPONENT(componentName)																												\
+ 	extern "C" {																																\
+ 		BOCA_EXPORT const char *BoCA_GetComponentName()										{ return (const char *) #componentName; }												\
+ 	}
++#endif
+ 
+ #define BoCA_DEFINE_DECODER_COMPONENT(componentName)																												\
+ 	extern "C" {																																\
+-		BOCA_EXPORT bool BoCA_##componentName##_SetAudioTrackInfo(void *component, const void *track)				{ return ((BoCA::componentName *) component)->SetAudioTrackInfo(*((const BoCA::Track *) track)); }					\
+-		BOCA_EXPORT bool BoCA_##componentName##_CanOpenStream(void *component, const wchar_t *file)				{ return ((BoCA::componentName *) component)->CanOpenStream(file); }									\
+-		BOCA_EXPORT int BoCA_##componentName##_GetStreamInfo(void *component, const wchar_t *file, void *track)			{ return ((BoCA::componentName *) component)->GetStreamInfo(file, *((BoCA::Track *) track)); }						\
++		BoCA_SYMBOL_EXPORT bool BoCA_##componentName##_SetAudioTrackInfo(void *component, const void *track)			{ return ((BoCA::componentName *) component)->SetAudioTrackInfo(*((const BoCA::Track *) track)); }					\
++		BoCA_SYMBOL_EXPORT bool BoCA_##componentName##_CanOpenStream(void *component, const wchar_t *file)			{ return ((BoCA::componentName *) component)->CanOpenStream(file); }									\
++		BoCA_SYMBOL_EXPORT int BoCA_##componentName##_GetStreamInfo(void *component, const wchar_t *file, void *track)		{ return ((BoCA::componentName *) component)->GetStreamInfo(file, *((BoCA::Track *) track)); }						\
+ 																																		\
+-		BOCA_EXPORT bool BoCA_##componentName##_IsThreadSafe(const void *component)						{ return ((const BoCA::componentName *) component)->IsThreadSafe(); }									\
++		BoCA_SYMBOL_EXPORT bool BoCA_##componentName##_IsThreadSafe(const void *component)					{ return ((const BoCA::componentName *) component)->IsThreadSafe(); }									\
+ 																																		\
+-		BOCA_EXPORT __int64 BoCA_##componentName##_GetInBytes(const void *component)						{ return ((const BoCA::componentName *) component)->GetInBytes(); }									\
++		BoCA_SYMBOL_EXPORT __int64 BoCA_##componentName##_GetInBytes(const void *component)					{ return ((const BoCA::componentName *) component)->GetInBytes(); }									\
+ 																																		\
+-		BOCA_EXPORT bool BoCA_##componentName##_Activate(void *component)							{ return ((BoCA::componentName *) component)->Activate(); }										\
+-		BOCA_EXPORT bool BoCA_##componentName##_Deactivate(void *component)							{ return ((BoCA::componentName *) component)->Deactivate(); }										\
++		BoCA_SYMBOL_EXPORT bool BoCA_##componentName##_Activate(void *component)						{ return ((BoCA::componentName *) component)->Activate(); }										\
++		BoCA_SYMBOL_EXPORT bool BoCA_##componentName##_Deactivate(void *component)						{ return ((BoCA::componentName *) component)->Deactivate(); }										\
+ 																																		\
+-		BOCA_EXPORT bool BoCA_##componentName##_Seek(void *component, __int64 samplePosition)					{ return ((BoCA::componentName *) component)->Seek(samplePosition); }									\
++		BoCA_SYMBOL_EXPORT bool BoCA_##componentName##_Seek(void *component, __int64 samplePosition)				{ return ((BoCA::componentName *) component)->Seek(samplePosition); }									\
+ 																																		\
+-		BOCA_EXPORT int BoCA_##componentName##_ReadData(void *component, void *buffer)						{ return ((BoCA::componentName *) component)->ReadData(*((Buffer<UnsignedByte> *) buffer)); }						\
++		BoCA_SYMBOL_EXPORT int BoCA_##componentName##_ReadData(void *component, void *buffer)					{ return ((BoCA::componentName *) component)->ReadData(*((Buffer<UnsignedByte> *) buffer)); }						\
+ 																																		\
+-		BOCA_EXPORT void BoCA_##componentName##_SetDriver(void *component, void *driver)					{ return ((BoCA::componentName *) component)->SetDriver((IO::Driver *) driver); }							\
+-	}
++		BoCA_SYMBOL_EXPORT void BoCA_##componentName##_SetDriver(void *component, void *driver)					{ return ((BoCA::componentName *) component)->SetDriver((IO::Driver *) driver); }							\
++	}																																		\
++	BOCA_STATIC_HOOK_DECODER(componentName)
+ 
+ #define BoCA_DEFINE_ENCODER_COMPONENT(componentName)																												\
+ 	extern "C" {																																\
+-		BOCA_EXPORT bool BoCA_##componentName##_SetAudioTrackInfo(void *component, const void *track)				{ return ((BoCA::componentName *) component)->SetAudioTrackInfo(*((const BoCA::Track *) track)); }					\
++		BoCA_SYMBOL_EXPORT bool BoCA_##componentName##_SetAudioTrackInfo(void *component, const void *track)			{ return ((BoCA::componentName *) component)->SetAudioTrackInfo(*((const BoCA::Track *) track)); }					\
+ 																																		\
+-		BOCA_EXPORT bool BoCA_##componentName##_SetOutputFormat(void *component, int n)						{ return ((BoCA::componentName *) component)->SetOutputFormat(n); }									\
+-		BOCA_EXPORT char *BoCA_##componentName##_GetOutputFileExtension(void *component)					{ return ((BoCA::componentName *) component)->GetOutputFileExtension(); }								\
++		BoCA_SYMBOL_EXPORT bool BoCA_##componentName##_SetOutputFormat(void *component, int n)					{ return ((BoCA::componentName *) component)->SetOutputFormat(n); }									\
++		BoCA_SYMBOL_EXPORT char *BoCA_##componentName##_GetOutputFileExtension(void *component)				{ return ((BoCA::componentName *) component)->GetOutputFileExtension(); }								\
+ 																																		\
+-		BOCA_EXPORT int BoCA_##componentName##_GetNumberOfPasses(void *component)						{ return ((BoCA::componentName *) component)->GetNumberOfPasses(); }									\
++		BoCA_SYMBOL_EXPORT int BoCA_##componentName##_GetNumberOfPasses(void *component)					{ return ((BoCA::componentName *) component)->GetNumberOfPasses(); }									\
+ 																																		\
+-		BOCA_EXPORT bool BoCA_##componentName##_IsThreadSafe(const void *component)						{ return ((const BoCA::componentName *) component)->IsThreadSafe(); }									\
++		BoCA_SYMBOL_EXPORT bool BoCA_##componentName##_IsThreadSafe(const void *component)					{ return ((const BoCA::componentName *) component)->IsThreadSafe(); }									\
+ 																																		\
+-		BOCA_EXPORT bool BoCA_##componentName##_IsLossless(const void *component)						{ return ((const BoCA::componentName *) component)->IsLossless(); }									\
++		BoCA_SYMBOL_EXPORT bool BoCA_##componentName##_IsLossless(const void *component)					{ return ((const BoCA::componentName *) component)->IsLossless(); }									\
+ 																																		\
+-		BOCA_EXPORT bool BoCA_##componentName##_Activate(void *component)							{ return ((BoCA::componentName *) component)->Activate(); }										\
+-		BOCA_EXPORT bool BoCA_##componentName##_Deactivate(void *component)							{ return ((BoCA::componentName *) component)->Deactivate(); }										\
++		BoCA_SYMBOL_EXPORT bool BoCA_##componentName##_Activate(void *component)						{ return ((BoCA::componentName *) component)->Activate(); }										\
++		BoCA_SYMBOL_EXPORT bool BoCA_##componentName##_Deactivate(void *component)						{ return ((BoCA::componentName *) component)->Deactivate(); }										\
+ 																																		\
+-		BOCA_EXPORT int BoCA_##componentName##_WriteData(void *component, void *buffer)						{ return ((BoCA::componentName *) component)->WriteData(*((Buffer<UnsignedByte> *) buffer)); }						\
+-		BOCA_EXPORT bool BoCA_##componentName##_NextPass(void *component)							{ return ((BoCA::componentName *) component)->NextPass(); }										\
++		BoCA_SYMBOL_EXPORT int BoCA_##componentName##_WriteData(void *component, void *buffer)					{ return ((BoCA::componentName *) component)->WriteData(*((Buffer<UnsignedByte> *) buffer)); }						\
++		BoCA_SYMBOL_EXPORT bool BoCA_##componentName##_NextPass(void *component)						{ return ((BoCA::componentName *) component)->NextPass(); }										\
+ 																																		\
+-		BOCA_EXPORT void BoCA_##componentName##_SetDriver(void *component, void *driver)					{ return ((BoCA::componentName *) component)->SetDriver((IO::Driver *) driver); }							\
+-	}
++		BoCA_SYMBOL_EXPORT void BoCA_##componentName##_SetDriver(void *component, void *driver)					{ return ((BoCA::componentName *) component)->SetDriver((IO::Driver *) driver); }							\
++	}																																		\
++	BOCA_STATIC_HOOK_ENCODER(componentName)
+ 
+ #define BoCA_DEFINE_DEVICEINFO_COMPONENT(componentName)																												\
+ 	extern "C" {																																\
+-		BOCA_EXPORT int BoCA_##componentName##_GetNumberOfDevices(void *component)						{ return ((BoCA::componentName *) component)->GetNumberOfDevices(); }									\
+-		BOCA_EXPORT const void *BoCA_##componentName##_GetNthDeviceInfo(void *component, int n)					{ return &((BoCA::componentName *) component)->GetNthDeviceInfo(n); }									\
++		BoCA_SYMBOL_EXPORT int BoCA_##componentName##_GetNumberOfDevices(void *component)					{ return ((BoCA::componentName *) component)->GetNumberOfDevices(); }									\
++		BoCA_SYMBOL_EXPORT const void *BoCA_##componentName##_GetNthDeviceInfo(void *component, int n)				{ return &((BoCA::componentName *) component)->GetNthDeviceInfo(n); }									\
+ 																																		\
+-		BOCA_EXPORT bool BoCA_##componentName##_IsNthDeviceTrayOpen(void *component, int n)					{ return ((BoCA::componentName *) component)->IsNthDeviceTrayOpen(n); }									\
++		BoCA_SYMBOL_EXPORT bool BoCA_##componentName##_IsNthDeviceTrayOpen(void *component, int n)				{ return ((BoCA::componentName *) component)->IsNthDeviceTrayOpen(n); }									\
+ 																																		\
+-		BOCA_EXPORT bool BoCA_##componentName##_OpenNthDeviceTray(void *component, int n)					{ return ((BoCA::componentName *) component)->OpenNthDeviceTray(n); }									\
+-		BOCA_EXPORT bool BoCA_##componentName##_CloseNthDeviceTray(void *component, int n)					{ return ((BoCA::componentName *) component)->CloseNthDeviceTray(n); }									\
++		BoCA_SYMBOL_EXPORT bool BoCA_##componentName##_OpenNthDeviceTray(void *component, int n)				{ return ((BoCA::componentName *) component)->OpenNthDeviceTray(n); }									\
++		BoCA_SYMBOL_EXPORT bool BoCA_##componentName##_CloseNthDeviceTray(void *component, int n)				{ return ((BoCA::componentName *) component)->CloseNthDeviceTray(n); }									\
+ 																																		\
+-		BOCA_EXPORT const void *BoCA_##componentName##_GetNthDeviceTrackList(void *component, int n)				{ return &((BoCA::componentName *) component)->GetNthDeviceTrackList(n); }								\
+-		BOCA_EXPORT const void *BoCA_##componentName##_GetNthDeviceMCDI(void *component, int n)					{ return &((BoCA::componentName *) component)->GetNthDeviceMCDI(n); }									\
+-	}
++		BoCA_SYMBOL_EXPORT const void *BoCA_##componentName##_GetNthDeviceTrackList(void *component, int n)			{ return &((BoCA::componentName *) component)->GetNthDeviceTrackList(n); }								\
++		BoCA_SYMBOL_EXPORT const void *BoCA_##componentName##_GetNthDeviceMCDI(void *component, int n)				{ return &((BoCA::componentName *) component)->GetNthDeviceMCDI(n); }									\
++	}																																		\
++	BOCA_STATIC_HOOK_DEVICEINFO(componentName)
+ 
+ #define BoCA_DEFINE_DSP_COMPONENT(componentName)																												\
+ 	extern "C" {																																\
+-		BOCA_EXPORT bool BoCA_##componentName##_SetAudioTrackInfo(void *component, const void *track)				{ return ((BoCA::componentName *) component)->SetAudioTrackInfo(*((const BoCA::Track *) track)); }					\
+-		BOCA_EXPORT const void *BoCA_##componentName##_GetFormatInfo(void *component)						{ return &((BoCA::componentName *) component)->GetFormatInfo(); }									\
++		BoCA_SYMBOL_EXPORT bool BoCA_##componentName##_SetAudioTrackInfo(void *component, const void *track)			{ return ((BoCA::componentName *) component)->SetAudioTrackInfo(*((const BoCA::Track *) track)); }					\
++		BoCA_SYMBOL_EXPORT const void *BoCA_##componentName##_GetFormatInfo(void *component)					{ return &((BoCA::componentName *) component)->GetFormatInfo(); }									\
+ 																																		\
+-		BOCA_EXPORT bool BoCA_##componentName##_IsThreadSafe(const void *component)						{ return ((const BoCA::componentName *) component)->IsThreadSafe(); }									\
++		BoCA_SYMBOL_EXPORT bool BoCA_##componentName##_IsThreadSafe(const void *component)					{ return ((const BoCA::componentName *) component)->IsThreadSafe(); }									\
+ 																																		\
+-		BOCA_EXPORT bool BoCA_##componentName##_Activate(void *component)							{ return ((BoCA::componentName *) component)->Activate(); }										\
+-		BOCA_EXPORT bool BoCA_##componentName##_Deactivate(void *component)							{ return ((BoCA::componentName *) component)->Deactivate(); }										\
++		BoCA_SYMBOL_EXPORT bool BoCA_##componentName##_Activate(void *component)						{ return ((BoCA::componentName *) component)->Activate(); }										\
++		BoCA_SYMBOL_EXPORT bool BoCA_##componentName##_Deactivate(void *component)						{ return ((BoCA::componentName *) component)->Deactivate(); }										\
+ 																																		\
+-		BOCA_EXPORT int BoCA_##componentName##_TransformData(void *component, void *buffer)					{ return ((BoCA::componentName *) component)->TransformData(*((Buffer<UnsignedByte> *) buffer)); }					\
++		BoCA_SYMBOL_EXPORT int BoCA_##componentName##_TransformData(void *component, void *buffer)				{ return ((BoCA::componentName *) component)->TransformData(*((Buffer<UnsignedByte> *) buffer)); }					\
+ 																																		\
+-		BOCA_EXPORT int BoCA_##componentName##_Flush(void *component, void *buffer)						{ return ((BoCA::componentName *) component)->Flush(*((Buffer<UnsignedByte> *) buffer)); }						\
+-	}
++		BoCA_SYMBOL_EXPORT int BoCA_##componentName##_Flush(void *component, void *buffer)					{ return ((BoCA::componentName *) component)->Flush(*((Buffer<UnsignedByte> *) buffer)); }						\
++	}																																		\
++	BOCA_STATIC_HOOK_DSP(componentName)
+ 
+ #define BoCA_DEFINE_EXTENSION_COMPONENT(componentName)																												\
+ 	extern "C" {																																\
+-		BOCA_EXPORT void *BoCA_##componentName##_GetMainTabLayer(void *component)						{ return ((BoCA::componentName *) component)->getMainTabLayer.Emit(); }									\
+-		BOCA_EXPORT void *BoCA_##componentName##_GetStatusBarLayer(void *component)						{ return ((BoCA::componentName *) component)->getStatusBarLayer.Emit(); }								\
++		BoCA_SYMBOL_EXPORT void *BoCA_##componentName##_GetMainTabLayer(void *component)					{ return ((BoCA::componentName *) component)->getMainTabLayer.Emit(); }									\
++		BoCA_SYMBOL_EXPORT void *BoCA_##componentName##_GetStatusBarLayer(void *component)					{ return ((BoCA::componentName *) component)->getStatusBarLayer.Emit(); }								\
+ 	}
+ 
+ #define BoCA_DEFINE_MUXER_COMPONENT(componentName)																												\
+ 	extern "C" {																																\
+-		BOCA_EXPORT bool BoCA_##componentName##_SetAudioTrackInfo(void *component, const void *track)				{ return ((BoCA::componentName *) component)->SetAudioTrackInfo(*((const BoCA::Track *) track)); }					\
+-		BOCA_EXPORT const void *BoCA_##componentName##_GetFormatInfo(void *component)						{ return &((BoCA::componentName *) component)->GetFormatInfo(); }									\
++		BoCA_SYMBOL_EXPORT bool BoCA_##componentName##_SetAudioTrackInfo(void *component, const void *track)			{ return ((BoCA::componentName *) component)->SetAudioTrackInfo(*((const BoCA::Track *) track)); }					\
++		BoCA_SYMBOL_EXPORT const void *BoCA_##componentName##_GetFormatInfo(void *component)					{ return &((BoCA::componentName *) component)->GetFormatInfo(); }									\
+ 																																		\
+-		BOCA_EXPORT void BoCA_##componentName##_SetDriver(void *component, void *driver)					{ return ((BoCA::componentName *) component)->SetDriver((IO::Driver *) driver); }							\
++		BoCA_SYMBOL_EXPORT void BoCA_##componentName##_SetDriver(void *component, void *driver)					{ return ((BoCA::componentName *) component)->SetDriver((IO::Driver *) driver); }							\
+ 																																		\
+-		BOCA_EXPORT bool BoCA_##componentName##_Open(void *component, int mode)							{ return ((BoCA::componentName *) component)->Open((BoCA::MuxerMode) mode); }								\
+-		BOCA_EXPORT bool BoCA_##componentName##_Close(void *component)								{ return ((BoCA::componentName *) component)->Close(); }										\
++		BoCA_SYMBOL_EXPORT bool BoCA_##componentName##_Open(void *component, int mode)						{ return ((BoCA::componentName *) component)->Open((BoCA::MuxerMode) mode); }								\
++		BoCA_SYMBOL_EXPORT bool BoCA_##componentName##_Close(void *component)							{ return ((BoCA::componentName *) component)->Close(); }										\
+ 																																		\
+-		BOCA_EXPORT int BoCA_##componentName##_GetCodec(const void *component)							{ return ((const BoCA::componentName *) component)->GetCodec(); }									\
+-		BOCA_EXPORT bool BoCA_##componentName##_SetCodec(void *component, int codec)						{ return ((BoCA::componentName *) component)->SetCodec((BoCA::MuxerCodec) codec); }							\
++		BoCA_SYMBOL_EXPORT int BoCA_##componentName##_GetCodec(const void *component)						{ return ((const BoCA::componentName *) component)->GetCodec(); }									\
++		BoCA_SYMBOL_EXPORT bool BoCA_##componentName##_SetCodec(void *component, int codec)					{ return ((BoCA::componentName *) component)->SetCodec((BoCA::MuxerCodec) codec); }							\
+ 																																		\
+-		BOCA_EXPORT bool BoCA_##componentName##_GetCodecConfig(const void *component, void *buffer)				{ return ((const BoCA::componentName *) component)->GetCodecConfig(*((Buffer<UnsignedByte> *) buffer)); }				\
+-		BOCA_EXPORT bool BoCA_##componentName##_SetCodecConfig(void *component, const void *buffer)				{ return ((BoCA::componentName *) component)->SetCodecConfig(*((const Buffer<UnsignedByte> *) buffer)); }				\
++		BoCA_SYMBOL_EXPORT bool BoCA_##componentName##_GetCodecConfig(const void *component, void *buffer)			{ return ((const BoCA::componentName *) component)->GetCodecConfig(*((Buffer<UnsignedByte> *) buffer)); }				\
++		BoCA_SYMBOL_EXPORT bool BoCA_##componentName##_SetCodecConfig(void *component, const void *buffer)			{ return ((BoCA::componentName *) component)->SetCodecConfig(*((const Buffer<UnsignedByte> *) buffer)); }				\
+ 																																		\
+-		BOCA_EXPORT int BoCA_##componentName##_GetTimeScale(const void *component)						{ return ((const BoCA::componentName *) component)->GetTimeScale(); }									\
+-		BOCA_EXPORT bool BoCA_##componentName##_SetTimeScale(void *component, int timeScale)					{ return ((BoCA::componentName *) component)->SetTimeScale(timeScale); }								\
++		BoCA_SYMBOL_EXPORT int BoCA_##componentName##_GetTimeScale(const void *component)					{ return ((const BoCA::componentName *) component)->GetTimeScale(); }									\
++		BoCA_SYMBOL_EXPORT bool BoCA_##componentName##_SetTimeScale(void *component, int timeScale)				{ return ((BoCA::componentName *) component)->SetTimeScale(timeScale); }								\
+ 																																		\
+-		BOCA_EXPORT bool BoCA_##componentName##_GetGaplessInfo(const void *component, int *d, int *p, __int64 *l)		{ return ((const BoCA::componentName *) component)->GetGaplessInfo(*((Int *) d), *((Int *) p), *((Int64 *) l)); }			\
+-		BOCA_EXPORT bool BoCA_##componentName##_SetGaplessInfo(void *component, int d, int p, __int64 l)			{ return ((BoCA::componentName *) component)->SetGaplessInfo(d, p, l); }								\
++		BoCA_SYMBOL_EXPORT bool BoCA_##componentName##_GetGaplessInfo(const void *component, int *d, int *p, __int64 *l)	{ return ((const BoCA::componentName *) component)->GetGaplessInfo(*((Int *) d), *((Int *) p), *((Int64 *) l)); }			\
++		BoCA_SYMBOL_EXPORT bool BoCA_##componentName##_SetGaplessInfo(void *component, int d, int p, __int64 l)			{ return ((BoCA::componentName *) component)->SetGaplessInfo(d, p, l); }								\
+ 																																		\
+-		BOCA_EXPORT __int64 BoCA_##componentName##_GetNumberOfPackets(void *component)						{ return ((BoCA::componentName *) component)->GetNumberOfPackets(); }									\
+-		BOCA_EXPORT __int64 BoCA_##componentName##_GetDuration(void *component)							{ return ((BoCA::componentName *) component)->GetDuration(); }										\
++		BoCA_SYMBOL_EXPORT __int64 BoCA_##componentName##_GetNumberOfPackets(void *component)					{ return ((BoCA::componentName *) component)->GetNumberOfPackets(); }									\
++		BoCA_SYMBOL_EXPORT __int64 BoCA_##componentName##_GetDuration(void *component)						{ return ((BoCA::componentName *) component)->GetDuration(); }										\
+ 																																		\
+-		BOCA_EXPORT __int64 BoCA_##componentName##_SeekPacket(void *component, __int64 position)				{ return ((BoCA::componentName *) component)->SeekPacket(position); }									\
++		BoCA_SYMBOL_EXPORT __int64 BoCA_##componentName##_SeekPacket(void *component, __int64 position)				{ return ((BoCA::componentName *) component)->SeekPacket(position); }									\
+ 																																		\
+-		BOCA_EXPORT int BoCA_##componentName##_ReadPacket(void *component, void *buffer, __int64 *position, int *flags)		{ return ((BoCA::componentName *) component)->ReadPacket(*((Buffer<UnsignedByte> *) buffer), *((Int64 *) position), *((Int *) flags)); } \
+-		BOCA_EXPORT int BoCA_##componentName##_WritePacket(void *component, const unsigned char *d, int s, __int64 p, int f)	{ return ((BoCA::componentName *) component)->WritePacket(d, s, p, f); }								\
++		BoCA_SYMBOL_EXPORT int BoCA_##componentName##_ReadPacket(void *component, void *buffer, __int64 *position, int *flags)	{ return ((BoCA::componentName *) component)->ReadPacket(*((Buffer<UnsignedByte> *) buffer), *((Int64 *) position), *((Int *) flags)); } \
++		BoCA_SYMBOL_EXPORT int BoCA_##componentName##_WritePacket(void *component, const unsigned char *d, int s, __int64 p, int f) { return ((BoCA::componentName *) component)->WritePacket(d, s, p, f); }								\
+ 																																		\
+-		BOCA_EXPORT bool BoCA_##componentName##_UpdateStreamInfo(void *component)						{ return ((BoCA::componentName *) component)->UpdateStreamInfo(); }									\
++		BoCA_SYMBOL_EXPORT bool BoCA_##componentName##_UpdateStreamInfo(void *component)					{ return ((BoCA::componentName *) component)->UpdateStreamInfo(); }									\
+ 																																		\
+-		BOCA_EXPORT bool BoCA_##componentName##_OptimizeFile(void *component, const wchar_t *file)				{ return ((BoCA::componentName *) component)->OptimizeFile(file); }									\
+-	}
++		BoCA_SYMBOL_EXPORT bool BoCA_##componentName##_OptimizeFile(void *component, const wchar_t *file)			{ return ((BoCA::componentName *) component)->OptimizeFile(file); }									\
++	}																																		\
++	BOCA_STATIC_HOOK_MUXER(componentName)
+ 
+ #define BoCA_DEFINE_OUTPUT_COMPONENT(componentName)																												\
+ 	extern "C" {																																\
+-		BOCA_EXPORT bool BoCA_##componentName##_SetAudioTrackInfo(void *component, const void *track)				{ return ((BoCA::componentName *) component)->SetAudioTrackInfo(*((const BoCA::Track *) track)); }					\
++		BoCA_SYMBOL_EXPORT bool BoCA_##componentName##_SetAudioTrackInfo(void *component, const void *track)			{ return ((BoCA::componentName *) component)->SetAudioTrackInfo(*((const BoCA::Track *) track)); }					\
+ 																																		\
+-		BOCA_EXPORT bool BoCA_##componentName##_IsThreadSafe(const void *component)						{ return ((const BoCA::componentName *) component)->IsThreadSafe(); }									\
++		BoCA_SYMBOL_EXPORT bool BoCA_##componentName##_IsThreadSafe(const void *component)					{ return ((const BoCA::componentName *) component)->IsThreadSafe(); }									\
+ 																																		\
+-		BOCA_EXPORT bool BoCA_##componentName##_Activate(void *component)							{ return ((BoCA::componentName *) component)->Activate(); }										\
+-		BOCA_EXPORT bool BoCA_##componentName##_Deactivate(void *component)							{ return ((BoCA::componentName *) component)->Deactivate(); }										\
++		BoCA_SYMBOL_EXPORT bool BoCA_##componentName##_Activate(void *component)						{ return ((BoCA::componentName *) component)->Activate(); }										\
++		BoCA_SYMBOL_EXPORT bool BoCA_##componentName##_Deactivate(void *component)						{ return ((BoCA::componentName *) component)->Deactivate(); }										\
+ 																																		\
+-		BOCA_EXPORT int BoCA_##componentName##_WriteData(void *component, void *buffer)						{ return ((BoCA::componentName *) component)->WriteData(*((Buffer<UnsignedByte> *) buffer)); }						\
+-		BOCA_EXPORT bool BoCA_##componentName##_Finish(void *component)								{ return ((BoCA::componentName *) component)->Finish(); }										\
++		BoCA_SYMBOL_EXPORT int BoCA_##componentName##_WriteData(void *component, void *buffer)					{ return ((BoCA::componentName *) component)->WriteData(*((Buffer<UnsignedByte> *) buffer)); }						\
++		BoCA_SYMBOL_EXPORT bool BoCA_##componentName##_Finish(void *component)							{ return ((BoCA::componentName *) component)->Finish(); }										\
+ 																																		\
+-		BOCA_EXPORT int BoCA_##componentName##_CanWrite(void *component)							{ return ((BoCA::componentName *) component)->CanWrite(); }										\
++		BoCA_SYMBOL_EXPORT int BoCA_##componentName##_CanWrite(void *component)						{ return ((BoCA::componentName *) component)->CanWrite(); }										\
+ 																																		\
+-		BOCA_EXPORT int BoCA_##componentName##_SetPause(void *component, bool pause)						{ return ((BoCA::componentName *) component)->SetPause(pause); }									\
+-		BOCA_EXPORT bool BoCA_##componentName##_IsPlaying(void *component)							{ return ((BoCA::componentName *) component)->IsPlaying(); }										\
+-	}
++		BoCA_SYMBOL_EXPORT int BoCA_##componentName##_SetPause(void *component, bool pause)					{ return ((BoCA::componentName *) component)->SetPause(pause); }									\
++		BoCA_SYMBOL_EXPORT bool BoCA_##componentName##_IsPlaying(void *component)						{ return ((BoCA::componentName *) component)->IsPlaying(); }										\
++	}																																		\
++	BOCA_STATIC_HOOK_OUTPUT(componentName)
+ 
+ #define BoCA_DEFINE_PLAYLIST_COMPONENT(componentName)																												\
+ 	extern "C" {																																\
+-		BOCA_EXPORT void BoCA_##componentName##_SetTrackList(void *component, const void *trackList)				{ return ((BoCA::componentName *) component)->SetTrackList(*((const Array<BoCA::Track> *) trackList)); }				\
+-		BOCA_EXPORT bool BoCA_##componentName##_CanOpenFile(void *component, const wchar_t *file)				{ return ((BoCA::componentName *) component)->CanOpenFile(file); }									\
++		BoCA_SYMBOL_EXPORT void BoCA_##componentName##_SetTrackList(void *component, const void *trackList)			{ return ((BoCA::componentName *) component)->SetTrackList(*((const Array<BoCA::Track> *) trackList)); }				\
++		BoCA_SYMBOL_EXPORT bool BoCA_##componentName##_CanOpenFile(void *component, const wchar_t *file)			{ return ((BoCA::componentName *) component)->CanOpenFile(file); }									\
+ 																																		\
+-		BOCA_EXPORT const void *BoCA_##componentName##_ReadPlaylist(void *component, const wchar_t *file)			{ return &((BoCA::componentName *) component)->ReadPlaylist(file); }									\
+-		BOCA_EXPORT int BoCA_##componentName##_WritePlaylist(void *component, const wchar_t *file)				{ return ((BoCA::componentName *) component)->WritePlaylist(file); }									\
+-	}
++		BoCA_SYMBOL_EXPORT const void *BoCA_##componentName##_ReadPlaylist(void *component, const wchar_t *file)		{ return &((BoCA::componentName *) component)->ReadPlaylist(file); }									\
++		BoCA_SYMBOL_EXPORT int BoCA_##componentName##_WritePlaylist(void *component, const wchar_t *file)			{ return ((BoCA::componentName *) component)->WritePlaylist(file); }									\
++	}																																		\
++	BOCA_STATIC_HOOK_PLAYLIST(componentName)
+ 
+ #define BoCA_DEFINE_TAGGER_COMPONENT(componentName)																												\
+ 	extern "C" {																																\
+-		BOCA_EXPORT void BoCA_##componentName##_SetVendorString(void *component, const wchar_t *vendor)				{ return ((BoCA::componentName *) component)->SetVendorString(vendor); }								\
++		BoCA_SYMBOL_EXPORT void BoCA_##componentName##_SetVendorString(void *component, const wchar_t *vendor)			{ return ((BoCA::componentName *) component)->SetVendorString(vendor); }								\
+ 																																		\
+-		BOCA_EXPORT int BoCA_##componentName##_ParseBuffer(void *component, const void *buffer, void *track)			{ return ((BoCA::componentName *) component)->ParseBuffer(*((const Buffer<UnsignedByte> *) buffer), *((BoCA::Track *) track)); }	\
+-		BOCA_EXPORT int BoCA_##componentName##_ParseStreamInfo(void *component, const wchar_t *file, void *track)		{ return ((BoCA::componentName *) component)->ParseStreamInfo(file, *((BoCA::Track *) track)); }					\
++		BoCA_SYMBOL_EXPORT int BoCA_##componentName##_ParseBuffer(void *component, const void *buffer, void *track)		{ return ((BoCA::componentName *) component)->ParseBuffer(*((const Buffer<UnsignedByte> *) buffer), *((BoCA::Track *) track)); }	\
++		BoCA_SYMBOL_EXPORT int BoCA_##componentName##_ParseStreamInfo(void *component, const wchar_t *file, void *track)	{ return ((BoCA::componentName *) component)->ParseStreamInfo(file, *((BoCA::Track *) track)); }					\
+ 																																		\
+-		BOCA_EXPORT int BoCA_##componentName##_RenderBuffer(void *component, void *buffer, const void *track)			{ return ((BoCA::componentName *) component)->RenderBuffer(*((Buffer<UnsignedByte> *) buffer), *((const BoCA::Track *) track)); }	\
+-		BOCA_EXPORT int BoCA_##componentName##_RenderStreamInfo(void *component, const wchar_t *file, const void *track)	{ return ((BoCA::componentName *) component)->RenderStreamInfo(file, *((const BoCA::Track *) track)); }					\
++		BoCA_SYMBOL_EXPORT int BoCA_##componentName##_RenderBuffer(void *component, void *buffer, const void *track)		{ return ((BoCA::componentName *) component)->RenderBuffer(*((Buffer<UnsignedByte> *) buffer), *((const BoCA::Track *) track)); }	\
++		BoCA_SYMBOL_EXPORT int BoCA_##componentName##_RenderStreamInfo(void *component, const wchar_t *file, const void *track) { return ((BoCA::componentName *) component)->RenderStreamInfo(file, *((const BoCA::Track *) track)); }					\
+ 																																		\
+-		BOCA_EXPORT int BoCA_##componentName##_UpdateStreamInfo(void *component, const wchar_t *file, const void *track)	{ return ((BoCA::componentName *) component)->UpdateStreamInfo(file, *((const BoCA::Track *) track)); }					\
+-	}
++		BoCA_SYMBOL_EXPORT int BoCA_##componentName##_UpdateStreamInfo(void *component, const wchar_t *file, const void *track) { return ((BoCA::componentName *) component)->UpdateStreamInfo(file, *((const BoCA::Track *) track)); }					\
++	}																																		\
++	BOCA_STATIC_HOOK_TAGGER(componentName)
+ 
+ #define BoCA_DEFINE_VERIFIER_COMPONENT(componentName)																												\
+ 	extern "C" {																																\
+-		BOCA_EXPORT bool BoCA_##componentName##_SetAudioTrackInfo(void *component, const void *track)				{ return ((BoCA::componentName *) component)->SetAudioTrackInfo(*((BoCA::Track *) track)); }						\
+-		BOCA_EXPORT bool BoCA_##componentName##_CanVerifyTrack(void *component, const void *track)				{ return ((BoCA::componentName *) component)->CanVerifyTrack(*((BoCA::Track *) track)); }						\
++		BoCA_SYMBOL_EXPORT bool BoCA_##componentName##_SetAudioTrackInfo(void *component, const void *track)			{ return ((BoCA::componentName *) component)->SetAudioTrackInfo(*((BoCA::Track *) track)); }						\
++		BoCA_SYMBOL_EXPORT bool BoCA_##componentName##_CanVerifyTrack(void *component, const void *track)			{ return ((BoCA::componentName *) component)->CanVerifyTrack(*((BoCA::Track *) track)); }						\
+ 																																		\
+-		BOCA_EXPORT bool BoCA_##componentName##_IsThreadSafe(const void *component)						{ return ((const BoCA::componentName *) component)->IsThreadSafe(); }									\
++		BoCA_SYMBOL_EXPORT bool BoCA_##componentName##_IsThreadSafe(const void *component)					{ return ((const BoCA::componentName *) component)->IsThreadSafe(); }									\
+ 																																		\
+-		BOCA_EXPORT bool BoCA_##componentName##_Activate(void *component)							{ return ((BoCA::componentName *) component)->Activate(); }										\
+-		BOCA_EXPORT bool BoCA_##componentName##_Deactivate(void *component)							{ return ((BoCA::componentName *) component)->Deactivate(); }										\
++		BoCA_SYMBOL_EXPORT bool BoCA_##componentName##_Activate(void *component)						{ return ((BoCA::componentName *) component)->Activate(); }										\
++		BoCA_SYMBOL_EXPORT bool BoCA_##componentName##_Deactivate(void *component)						{ return ((BoCA::componentName *) component)->Deactivate(); }										\
+ 																																		\
+-		BOCA_EXPORT int BoCA_##componentName##_ProcessData(void *component, void *buffer)					{ return ((BoCA::componentName *) component)->ProcessData(*((Buffer<UnsignedByte> *) buffer)); }					\
++		BoCA_SYMBOL_EXPORT int BoCA_##componentName##_ProcessData(void *component, void *buffer)				{ return ((BoCA::componentName *) component)->ProcessData(*((Buffer<UnsignedByte> *) buffer)); }					\
+ 																																		\
+-		BOCA_EXPORT bool BoCA_##componentName##_Verify(void *component)								{ return ((BoCA::componentName *) component)->Verify(); }										\
+-	}
++		BoCA_SYMBOL_EXPORT bool BoCA_##componentName##_Verify(void *component)							{ return ((BoCA::componentName *) component)->Verify(); }										\
++	}																																		\
++	BOCA_STATIC_HOOK_VERIFIER(componentName)
+ 
+ #define BoCA_END_COMPONENT(componentName)																													\
+ 	extern "C" {																																\
+-		BOCA_EXPORT const char *BoCA_##componentName##_GetComponentSpecs()							{ return BoCA::componentName::GetComponentSpecs().ConvertTo("UTF-8"); }									\
++		BoCA_SYMBOL_EXPORT const char *BoCA_##componentName##_GetComponentSpecs()						{ return BoCA::componentName::GetComponentSpecs().ConvertTo("UTF-8"); }									\
+ 																																		\
+-		BOCA_EXPORT void *BoCA_##componentName##_Create()									{ return new BoCA::componentName(); }													\
+-		BOCA_EXPORT bool BoCA_##componentName##_Delete(void *component)								{ delete ((BoCA::componentName *) component); return True; }										\
++		BoCA_SYMBOL_EXPORT void *BoCA_##componentName##_Create()								{ return new BoCA::componentName(); }													\
++		BoCA_SYMBOL_EXPORT bool BoCA_##componentName##_Delete(void *component)							{ delete ((BoCA::componentName *) component); return True; }										\
+ 																																		\
+-		BOCA_EXPORT void *BoCA_##componentName##_GetConfigurationLayer(void *component)						{ return ((BoCA::componentName *) component)->GetConfigurationLayer(); }								\
++		BoCA_SYMBOL_EXPORT void *BoCA_##componentName##_GetConfigurationLayer(void *component)					{ return ((BoCA::componentName *) component)->GetConfigurationLayer(); }								\
+ 																																		\
+-		BOCA_EXPORT bool BoCA_##componentName##_GetErrorState(const void *component)						{ return ((const BoCA::componentName *) component)->GetErrorState(); }									\
+-		BOCA_EXPORT const void *BoCA_##componentName##_GetErrorString(const void *component)					{ return &((const BoCA::componentName *) component)->GetErrorString(); }								\
++		BoCA_SYMBOL_EXPORT bool BoCA_##componentName##_GetErrorState(const void *component)					{ return ((const BoCA::componentName *) component)->GetErrorState(); }									\
++		BoCA_SYMBOL_EXPORT const void *BoCA_##componentName##_GetErrorString(const void *component)				{ return &((const BoCA::componentName *) component)->GetErrorString(); }								\
+ 																																		\
+-		BOCA_EXPORT const void *BoCA_##componentName##_GetConfiguration(void *component)					{ return ((BoCA::componentName *) component)->GetConfiguration(); }									\
+-		BOCA_EXPORT bool BoCA_##componentName##_SetConfiguration(void *component, const void *configuration)			{ return ((BoCA::componentName *) component)->SetConfiguration((const BoCA::Config *) configuration); }					\
++		BoCA_SYMBOL_EXPORT const void *BoCA_##componentName##_GetConfiguration(void *component)				{ return ((BoCA::componentName *) component)->GetConfiguration(); }									\
++		BoCA_SYMBOL_EXPORT bool BoCA_##componentName##_SetConfiguration(void *component, const void *configuration)		{ return ((BoCA::componentName *) component)->SetConfiguration((const BoCA::Config *) configuration); }					\
+ 	}
+ 
+ #endif
+diff --git a/include/boca/application/componentspecs.h b/include/boca/application/componentspecs.h
+index 33f6d437..964e9b95 100755
+--- a/include/boca/application/componentspecs.h
++++ b/include/boca/application/componentspecs.h
+@@ -346,6 +346,7 @@ namespace BoCA
+ 
+ 				Bool			 LoadFromDLL(const String &);
+ 				Bool			 LoadFromXML(const String &);
++				Bool			 ParseSpecs(const String &);
+ 
+ 				String			 GetExternalArgumentsString(const Config *);
+ 
+diff --git a/include/boca/application/registry.h b/include/boca/application/registry.h
+index 3a8c23cf..e7747fdc 100755
+--- a/include/boca/application/registry.h
++++ b/include/boca/application/registry.h
+@@ -33,6 +33,7 @@ namespace BoCA
+ 								~Registry();
+ 
+ 				Void				 LoadComponents(const Directory &, const String &, const String &);
++				Void				 LoadStaticComponents();
+ 
+ 				Void				 InsertComponent(ComponentSpecs *);
+ 
+@@ -56,6 +57,7 @@ namespace BoCA
+ 				const Array<TagSpec *>		&GetComponentTagSpecs(Int);
+ 
+ 				Bool				 ComponentExists(const String &);
++				Void				 ReloadExternalComponents();
+ 
+ 				Component			*CreateComponentByID(const String &);
+ 				Bool				 DeleteComponent(Component *);
+diff --git a/include/boca/application/staticregistry.h b/include/boca/application/staticregistry.h
+new file mode 100644
+index 00000000..04c121f5
+--- /dev/null
++++ b/include/boca/application/staticregistry.h
+@@ -0,0 +1,200 @@
++ /* BoCA - BonkEnc Component Architecture
++  * Copyright (C) 2007-2026 Robert Kausch <robert.kausch@freac.org>
++  *
++  * This program is free software; you can redistribute it and/or
++  * modify it under the terms of the GNU General Public License as
++  * published by the Free Software Foundation, either version 2 of
++  * the License, or (at your option) any later version.
++  *
++  * THIS PACKAGE IS PROVIDED "AS IS" AND WITHOUT ANY EXPRESS OR
++  * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
++  * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
++
++#ifndef H_BOCA_STATIC_REGISTRY
++#define H_BOCA_STATIC_REGISTRY
++
++#include <boca/application/componentspecs.h>
++
++namespace BoCA
++{
++	namespace AS
++	{
++		typedef Void (*StaticSpecsPopulator)(ComponentSpecs *);
++
++		struct StaticComponentEntry
++		{
++			const char		*componentName;
++			const char		*componentType;
++			StaticSpecsPopulator	 populate;
++			Void			 (*init)();
++			Void			 (*cleanup)();
++		};
++
++		BOCA_DLL_EXPORT Void RegisterStaticComponent(const StaticComponentEntry &entry);
++		BOCA_DLL_EXPORT const Array<StaticComponentEntry> &GetStaticComponentEntries();
++	};
++};
++
++#define BOCA_STATIC_COMPONENT_INIT(componentName, componentTypeStr, populateBody)					\
++namespace BoCA														\
++{															\
++	namespace													\
++	{														\
++		static Void StaticInit_##componentName()								\
++		{													\
++			smooth::AttachDLL(NIL);										\
++		}													\
++		static Void StaticCleanup_##componentName()								\
++		{													\
++			smooth::DetachDLL();										\
++		}													\
++		static Void PopulateStaticSpecs_##componentName(BoCA::AS::ComponentSpecs *specs)			\
++		{													\
++			specs->componentName = #componentName;								\
++			specs->func_GetComponentSpecs		= &BoCA_##componentName##_GetComponentSpecs;		\
++			specs->func_Create			= &BoCA_##componentName##_Create;			\
++			specs->func_Delete			= &BoCA_##componentName##_Delete;			\
++			specs->func_GetConfigurationLayer	= &BoCA_##componentName##_GetConfigurationLayer;	\
++			specs->func_GetErrorState		= &BoCA_##componentName##_GetErrorState;		\
++			specs->func_GetErrorString		= &BoCA_##componentName##_GetErrorString;		\
++			specs->func_GetConfiguration		= &BoCA_##componentName##_GetConfiguration;		\
++			specs->func_SetConfiguration		= &BoCA_##componentName##_SetConfiguration;		\
++			populateBody											\
++		}													\
++		struct StaticComponentRegistrar_##componentName								\
++		{													\
++			StaticComponentRegistrar_##componentName()							\
++			{												\
++				BoCA::AS::StaticComponentEntry entry =							\
++				{											\
++					#componentName,									\
++					componentTypeStr,								\
++					&PopulateStaticSpecs_##componentName,						\
++					&StaticInit_##componentName,							\
++					&StaticCleanup_##componentName							\
++				};											\
++				BoCA::AS::RegisterStaticComponent(entry);						\
++			}												\
++		};													\
++		static StaticComponentRegistrar_##componentName g_staticRegistrar_##componentName;			\
++	}														\
++}
++
++#define BOCA_STATIC_REGISTER_DECODER(componentName)									\
++BOCA_STATIC_COMPONENT_INIT(componentName, "decoder",									\
++	specs->func_SetAudioTrackInfo	= &BoCA_##componentName##_SetAudioTrackInfo;					\
++	specs->func_CanOpenStream	= &BoCA_##componentName##_CanOpenStream;					\
++	specs->func_GetStreamInfo	= &BoCA_##componentName##_GetStreamInfo;					\
++	specs->func_IsThreadSafe	= (bool (*)(void *)) &BoCA_##componentName##_IsThreadSafe;			\
++	specs->func_GetInBytes		= &BoCA_##componentName##_GetInBytes;						\
++	specs->func_Activate		= &BoCA_##componentName##_Activate;						\
++	specs->func_Deactivate		= &BoCA_##componentName##_Deactivate;						\
++	specs->func_Seek		= &BoCA_##componentName##_Seek;							\
++	specs->func_ReadData		= &BoCA_##componentName##_ReadData;						\
++	specs->func_SetDriver		= &BoCA_##componentName##_SetDriver;						\
++)
++
++#define BOCA_STATIC_REGISTER_ENCODER(componentName)									\
++BOCA_STATIC_COMPONENT_INIT(componentName, "encoder",									\
++	specs->func_SetAudioTrackInfo	= &BoCA_##componentName##_SetAudioTrackInfo;					\
++	specs->func_SetOutputFormat	= &BoCA_##componentName##_SetOutputFormat;					\
++	specs->func_GetOutputFileExtension = &BoCA_##componentName##_GetOutputFileExtension;				\
++	specs->func_GetNumberOfPasses	= &BoCA_##componentName##_GetNumberOfPasses;					\
++	specs->func_IsThreadSafe	= (bool (*)(void *)) &BoCA_##componentName##_IsThreadSafe;			\
++	specs->func_IsLossless		= (bool (*)(void *)) &BoCA_##componentName##_IsLossless;			\
++	specs->func_Activate		= &BoCA_##componentName##_Activate;						\
++	specs->func_Deactivate		= &BoCA_##componentName##_Deactivate;						\
++	specs->func_WriteData		= &BoCA_##componentName##_WriteData;						\
++	specs->func_NextPass		= &BoCA_##componentName##_NextPass;						\
++	specs->func_SetDriver		= &BoCA_##componentName##_SetDriver;						\
++)
++
++#define BOCA_STATIC_REGISTER_DSP(componentName)										\
++BOCA_STATIC_COMPONENT_INIT(componentName, "dsp",										\
++	specs->func_SetAudioTrackInfo	= &BoCA_##componentName##_SetAudioTrackInfo;					\
++	specs->func_GetFormatInfo	= &BoCA_##componentName##_GetFormatInfo;					\
++	specs->func_IsThreadSafe	= (bool (*)(void *)) &BoCA_##componentName##_IsThreadSafe;			\
++	specs->func_Activate		= &BoCA_##componentName##_Activate;						\
++	specs->func_Deactivate		= &BoCA_##componentName##_Deactivate;						\
++	specs->func_TransformData	= &BoCA_##componentName##_TransformData;					\
++	specs->func_Flush		= &BoCA_##componentName##_Flush;						\
++)
++
++#define BOCA_STATIC_REGISTER_MUXER(componentName)									\
++BOCA_STATIC_COMPONENT_INIT(componentName, "muxer",									\
++	specs->func_SetAudioTrackInfo	= &BoCA_##componentName##_SetAudioTrackInfo;					\
++	specs->func_GetFormatInfo	= &BoCA_##componentName##_GetFormatInfo;					\
++	specs->func_SetDriver		= &BoCA_##componentName##_SetDriver;						\
++	specs->func_Open		= &BoCA_##componentName##_Open;							\
++	specs->func_Close		= &BoCA_##componentName##_Close;						\
++	specs->func_GetCodec		= &BoCA_##componentName##_GetCodec;						\
++	specs->func_SetCodec		= &BoCA_##componentName##_SetCodec;						\
++	specs->func_GetCodecConfig	= &BoCA_##componentName##_GetCodecConfig;					\
++	specs->func_SetCodecConfig	= &BoCA_##componentName##_SetCodecConfig;					\
++	specs->func_GetTimeScale	= &BoCA_##componentName##_GetTimeScale;						\
++	specs->func_SetTimeScale	= &BoCA_##componentName##_SetTimeScale;						\
++	specs->func_GetGaplessInfo	= &BoCA_##componentName##_GetGaplessInfo;					\
++	specs->func_SetGaplessInfo	= &BoCA_##componentName##_SetGaplessInfo;					\
++	specs->func_GetNumberOfPackets	= &BoCA_##componentName##_GetNumberOfPackets;					\
++	specs->func_GetDuration	= &BoCA_##componentName##_GetDuration;						\
++	specs->func_SeekPacket		= &BoCA_##componentName##_SeekPacket;						\
++	specs->func_ReadPacket		= &BoCA_##componentName##_ReadPacket;						\
++	specs->func_WritePacket		= &BoCA_##componentName##_WritePacket;						\
++	specs->func_MuxerUpdateStreamInfo = &BoCA_##componentName##_UpdateStreamInfo;					\
++	specs->func_OptimizeFile	= &BoCA_##componentName##_OptimizeFile;						\
++)
++
++#define BOCA_STATIC_REGISTER_OUTPUT(componentName)									\
++BOCA_STATIC_COMPONENT_INIT(componentName, "output",									\
++	specs->func_SetAudioTrackInfo	= &BoCA_##componentName##_SetAudioTrackInfo;					\
++	specs->func_IsThreadSafe	= (bool (*)(void *)) &BoCA_##componentName##_IsThreadSafe;			\
++	specs->func_Activate		= &BoCA_##componentName##_Activate;						\
++	specs->func_Deactivate		= &BoCA_##componentName##_Deactivate;						\
++	specs->func_WriteData		= &BoCA_##componentName##_WriteData;						\
++	specs->func_Finish		= &BoCA_##componentName##_Finish;						\
++	specs->func_CanWrite		= &BoCA_##componentName##_CanWrite;						\
++	specs->func_SetPause		= &BoCA_##componentName##_SetPause;						\
++	specs->func_IsPlaying		= &BoCA_##componentName##_IsPlaying;						\
++)
++
++#define BOCA_STATIC_REGISTER_PLAYLIST(componentName)									\
++BOCA_STATIC_COMPONENT_INIT(componentName, "playlist",									\
++	specs->func_SetTrackList	= &BoCA_##componentName##_SetTrackList;						\
++	specs->func_CanOpenFile		= &BoCA_##componentName##_CanOpenFile;						\
++	specs->func_ReadPlaylist	= &BoCA_##componentName##_ReadPlaylist;						\
++	specs->func_WritePlaylist	= &BoCA_##componentName##_WritePlaylist;					\
++)
++
++#define BOCA_STATIC_REGISTER_TAGGER(componentName)									\
++BOCA_STATIC_COMPONENT_INIT(componentName, "tagger",									\
++	specs->func_SetVendorString	= &BoCA_##componentName##_SetVendorString;					\
++	specs->func_ParseBuffer		= &BoCA_##componentName##_ParseBuffer;						\
++	specs->func_ParseStreamInfo	= &BoCA_##componentName##_ParseStreamInfo;					\
++	specs->func_RenderBuffer	= &BoCA_##componentName##_RenderBuffer;						\
++	specs->func_RenderStreamInfo	= &BoCA_##componentName##_RenderStreamInfo;					\
++	specs->func_UpdateStreamInfo	= &BoCA_##componentName##_UpdateStreamInfo;					\
++)
++
++#define BOCA_STATIC_REGISTER_VERIFIER(componentName)									\
++BOCA_STATIC_COMPONENT_INIT(componentName, "verifier",									\
++	specs->func_SetAudioTrackInfo	= &BoCA_##componentName##_SetAudioTrackInfo;					\
++	specs->func_CanVerifyTrack	= &BoCA_##componentName##_CanVerifyTrack;					\
++	specs->func_IsThreadSafe	= (bool (*)(void *)) &BoCA_##componentName##_IsThreadSafe;			\
++	specs->func_Activate		= &BoCA_##componentName##_Activate;						\
++	specs->func_Deactivate		= &BoCA_##componentName##_Deactivate;						\
++	specs->func_ProcessData		= &BoCA_##componentName##_ProcessData;						\
++	specs->func_Verify		= &BoCA_##componentName##_Verify;						\
++)
++
++#define BOCA_STATIC_REGISTER_DEVICEINFO(componentName)									\
++BOCA_STATIC_COMPONENT_INIT(componentName, "deviceinfo",									\
++	specs->func_GetNumberOfDevices	= &BoCA_##componentName##_GetNumberOfDevices;					\
++	specs->func_GetNthDeviceInfo	= &BoCA_##componentName##_GetNthDeviceInfo;					\
++	specs->func_IsNthDeviceTrayOpen = &BoCA_##componentName##_IsNthDeviceTrayOpen;					\
++	specs->func_OpenNthDeviceTray	= &BoCA_##componentName##_OpenNthDeviceTray;					\
++	specs->func_CloseNthDeviceTray	= &BoCA_##componentName##_CloseNthDeviceTray;					\
++	specs->func_GetNthDeviceTrackList = &BoCA_##componentName##_GetNthDeviceTrackList;				\
++	specs->func_GetNthDeviceMCDI	= &BoCA_##componentName##_GetNthDeviceMCDI;					\
++)
++
++#endif
+diff --git a/runtime/application/componentspecs.cpp b/runtime/application/componentspecs.cpp
+index 413634ff..5eb3d62f 100755
+--- a/runtime/application/componentspecs.cpp
++++ b/runtime/application/componentspecs.cpp
+@@ -384,6 +384,13 @@ Bool BoCA::AS::ComponentSpecs::LoadFromXML(const String &file)
+ 	return ParseXMLSpec(in.InputString(in.Size()).Trim());
+ }
+ 
++Bool BoCA::AS::ComponentSpecs::ParseSpecs(const String &xml)
++{
++	String::InputFormat	 inputFormat("UTF-8");
++
++	return ParseXMLSpec(String(xml).Trim());
++}
++
+ String BoCA::AS::ComponentSpecs::GetExternalArgumentsString(const Config *config)
+ {
+ 	/* Get number of threads to use.
 diff --git a/runtime/application/registry.cpp b/runtime/application/registry.cpp
-index 4f91b893..12aea070 100755
+index 4f91b893..e42a5853 100755
 --- a/runtime/application/registry.cpp
 +++ b/runtime/application/registry.cpp
-@@ -144,6 +144,11 @@ Void BoCA::AS::Registry::LoadComponents(const Directory &dir, const String &pref
+@@ -11,6 +11,7 @@
+   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
+ 
+ #include <boca/application/registry.h>
++#include <boca/application/staticregistry.h>
+ #include <boca/application/decodercomponent.h>
+ #include <boca/application/encodercomponent.h>
+ #include <boca/application/deviceinfocomponent.h>
+@@ -66,6 +67,10 @@ BoCA::AS::Registry::Registry()
+ 	 */
+ 	registry = this;
+ 
++	/* Register statically linked BoCA components (Android/core build).
++	 */
++	LoadStaticComponents();
++
+ 	/* Load available components by type.
+ 	 *
+ 	 * Muxer components are loaded first, so codec
+@@ -130,6 +135,15 @@ BoCA::AS::Registry::~Registry()
+ 	/* Unregister all components.
+ 	 */
+ 	foreach (ComponentSpecs *cs, componentSpecs) delete cs;
++
++	/* Run cleanup hooks for statically linked components.
++	 */
++	const Array<StaticComponentEntry>	&entries = GetStaticComponentEntries();
++
++	for (Int i = entries.Length() - 1; i >= 0; i--)
++	{
++		if (entries.GetNth(i).cleanup != NIL) entries.GetNth(i).cleanup();
++	}
+ }
+ 
+ Void BoCA::AS::Registry::LoadComponents(const Directory &dir, const String &prefix, const String &type)
+@@ -144,6 +158,11 @@ Void BoCA::AS::Registry::LoadComponents(const Directory &dir, const String &pref
  	const Array<File>	&dllFiles = dir.GetFilesByPattern(String(filePrefix).Append("*.dll"));
  #elif defined __APPLE__
  	const Array<File>	&dllFiles = dir.GetFilesByPattern(String(filePrefix).Append("*.dylib"));
@@ -14,6 +2022,126 @@ index 4f91b893..12aea070 100755
  #else
  	const Array<File>	&dllFiles = dir.GetFilesByPattern(String(filePrefix).Append("*.so"));
  #endif
+@@ -157,7 +176,8 @@ Void BoCA::AS::Registry::LoadComponents(const Directory &dir, const String &pref
+ 
+ 		if (specs->LoadFromDLL(file))
+ 		{
+-			InsertComponent(specs);
++			if (!ComponentExists(specs->id)) InsertComponent(specs);
++			else				 delete specs;
+ 		}
+ 		else
+ 		{
+@@ -182,7 +202,8 @@ Void BoCA::AS::Registry::LoadComponents(const Directory &dir, const String &pref
+ 		{
+ 			ExternalUtilities::CheckParameterRequirements(specs);
+ 
+-			InsertComponent(specs);
++			if (!ComponentExists(specs->id)) InsertComponent(specs);
++			else				 delete specs;
+ 		}
+ 		else
+ 		{
+@@ -193,6 +214,99 @@ Void BoCA::AS::Registry::LoadComponents(const Directory &dir, const String &pref
+ 	}
+ }
+ 
++namespace BoCA
++{
++	namespace AS
++	{
++		static Array<StaticComponentEntry> &StaticEntriesStorage()
++		{
++			static Array<StaticComponentEntry> entries;
++			return entries;
++		}
++	};
++};
++
++Void BoCA::AS::RegisterStaticComponent(const StaticComponentEntry &entry)
++{
++	StaticEntriesStorage().Add(entry);
++}
++
++const Array<BoCA::AS::StaticComponentEntry> &BoCA::AS::GetStaticComponentEntries()
++{
++	return StaticEntriesStorage();
++}
++
++Void BoCA::AS::Registry::LoadStaticComponents()
++{
++	Protocol				*debug	 = Protocol::Get("Debug output");
++	const Array<StaticComponentEntry>	&entries = GetStaticComponentEntries();
++
++	if (entries.Length() == 0) return;
++
++	static const char *componentTypes[] = { "muxer", "decoder", "deviceinfo", "dsp", "encoder", "extension", "output", "playlist", "tagger", "verifier", NIL };
++
++	for (Int t = 0; componentTypes[t] != NIL; t++)
++	{
++		for (Int i = 0; i < entries.Length(); i++)
++		{
++			const StaticComponentEntry	&entry = entries.GetNth(i);
++
++			if (strcmp(entry.componentType, componentTypes[t]) != 0) continue;
++
++			if (entry.init != NIL) entry.init();
++
++			ComponentSpecs	*specs = new ComponentSpecs();
++
++			debug->Write(String("  Registering static ").Append(entry.componentType).Append(" component ").Append(entry.componentName).Append("..."));
++
++			entry.populate(specs);
++
++			if (specs->func_GetComponentSpecs != NIL && specs->ParseSpecs(specs->func_GetComponentSpecs()))
++			{
++				if (!ComponentExists(specs->id)) InsertComponent(specs);
++				else				 delete specs;
++			}
++			else
++			{
++				debug->Write(String("    Failed to register static component ").Append(entry.componentName).Append("."));
++
++				delete specs;
++			}
++		}
++	}
++}
++
++Void BoCA::AS::Registry::ReloadExternalComponents()
++{
++	static const char	*componentTypes[] = { "muxer", "decoder", "deviceinfo", "dsp", "encoder", "extension", "output", "playlist", "tagger", "verifier", NIL };
++
++	Config	*configuration	   = Config::Get();
++	String	 bocaPrefix	   = "boca";
++	String	 applicationPrefix = BoCA::GetApplicationPrefix();
++	String	 bocaDirectory	   = Utilities::GetBoCADirectory();
++	String	 configDirectory   = String(configuration->configDir).Append(bocaPrefix).Append(Directory::GetDirectoryDelimiter());
++
++	for (Int i = 0; componentTypes[i] != NIL; i++)
++	{
++		const String	 type = componentTypes[i];
++
++		if (configDirectory != bocaDirectory) LoadComponents(configDirectory, bocaPrefix, type);
++
++		LoadComponents(bocaDirectory, bocaPrefix, type);
++
++		if (applicationPrefix != NIL && applicationPrefix != bocaPrefix)
++		{
++			if (configDirectory != bocaDirectory) LoadComponents(configDirectory, applicationPrefix, type);
++
++			LoadComponents(bocaDirectory, applicationPrefix, type);
++			LoadComponents(String(bocaDirectory).Append("..").Append(Directory::GetDirectoryDelimiter()).Append(applicationPrefix), applicationPrefix, type);
++		}
++	}
++
++	CheckComponents();
++	OrderComponents();
++}
++
+ Void BoCA::AS::Registry::InsertComponent(ComponentSpecs *specs)
+ {
+ 	Protocol	*debug = Protocol::Get("Debug output");
 diff --git a/runtime/common/config.cpp b/runtime/common/config.cpp
 index 36765bf7..75c8fe94 100755
 --- a/runtime/common/config.cpp
@@ -37,7 +2165,7 @@ index 36765bf7..75c8fe94 100755
  #endif
  			cacheDir.Append(applicationPrefix).Append(Directory::GetDirectoryDelimiter());
 diff --git a/runtime/common/utilities.cpp b/runtime/common/utilities.cpp
-index 590414f8..c0177fcf 100755
+index 590414f8..eaf69710 100755
 --- a/runtime/common/utilities.cpp
 +++ b/runtime/common/utilities.cpp
 @@ -14,6 +14,10 @@
@@ -106,3 +2234,47 @@ index 590414f8..c0177fcf 100755
  #if !defined __WIN32__
  	if (!bocaDirectory.Exists())
  	{
+@@ -113,6 +141,23 @@ DynamicLoader *BoCA::Utilities::LoadCodecDLL(const String &module)
+ {
+ 	DynamicLoader	*loader = NIL;
+ 
++#ifdef __ANDROID__
++	/* On Android, check downloaded module codec libs in appData/boca/codecs
++	 * and appData/boca before falling back to dlopen / nativeLibraryDir.
++	 */
++	String	 configCodec = String(Config::Get()->configDir).Append("boca/codecs/lib").Append(module).Append(".so");
++
++	if (File(configCodec).Exists())
++	{
++		loader = new DynamicLoader(configCodec);
++
++		if (loader != NIL && loader->GetSystemModuleHandle() != NIL) return loader;
++
++		Object::DeleteObject(loader);
++		loader = NIL;
++	}
++#endif
++
+ 	/* Try loading a custom version of the codec.
+ 	 */
+ #ifdef __WIN32__
+@@ -132,6 +177,19 @@ DynamicLoader *BoCA::Utilities::LoadCodecDLL(const String &module)
+ 	 */
+ 	if (loader == NIL)
+ 	{
++#ifdef __ANDROID__
++		String	 configLib = String(Config::Get()->configDir).Append("boca/lib").Append(module).Append(".so");
++
++		if (File(configLib).Exists())
++		{
++			loader = new DynamicLoader(configLib);
++
++			if (loader != NIL && loader->GetSystemModuleHandle() != NIL) return loader;
++
++			Object::DeleteObject(loader);
++			loader = NIL;
++		}
++#endif
+ #ifdef __WIN32__
+ 		if (File(GUI::Application::GetApplicationDirectory().Append(module).Append(".dll")).Exists())
+ #endif

@@ -52,6 +52,7 @@ set(FREAC_CORE_SOURCES
     ${FREAC_ANDROID_CORE_DIR}/android_joblist.cpp
     ${FREAC_ANDROID_CORE_DIR}/splitter_engine.cpp
     ${FREAC_ANDROID_CORE_DIR}/cddb_service.cpp
+    ${FREAC_ANDROID_CORE_DIR}/cpu_topology.cpp
     ${FREAC_ANDROID_CORE_DIR}/freac_android_context.cpp
 )
 

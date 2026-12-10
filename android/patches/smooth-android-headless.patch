@@ -366,43 +366,88 @@ index 21ce7532..453c0318 100755
  
  	type = TIMER_NONE;
 diff --git a/classes/system/cpu.cpp b/classes/system/cpu.cpp
-index 18ee343b..f7f37afe 100755
+index 18ee343b..57dca7f8 100755
 --- a/classes/system/cpu.cpp
 +++ b/classes/system/cpu.cpp
-@@ -10,7 +10,11 @@
+@@ -10,7 +10,12 @@
  
  #include <smooth/system/cpu.h>
  
 -#include <libcpuid/libcpuid.h>
 +#ifdef __ANDROID__
 +#	include <unistd.h>
++#	include <cstdio>
 +#else
 +#	include <libcpuid/libcpuid.h>
 +#endif
  
  S::String	 S::System::CPU::vendorString;
  S::String	 S::System::CPU::brandString;
-@@ -56,6 +60,19 @@ S::Errors::Error S::System::CPU::GetCPUID() const
+@@ -56,6 +61,63 @@ S::Errors::Error S::System::CPU::GetCPUID() const
  	if (initialized) return Success();
  	if (failed)	 return Error();
  
 +#ifdef __ANDROID__
-+	/* Avoid bundled libcpuid sysfs/MSR probes on Android where SELinux restricts /dev/cpu
-+	 * and /sys/devices/system/cpu/cpu*/regs. Use sysconf(_SC_NPROCESSORS_ONLN) directly.
++	/* Probe online cores and big.LITTLE frequency tiers via sysfs (falls back
++	 * cleanly to sysconf(_SC_NPROCESSORS_ONLN) if SELinux restricts cpufreq).
++	 * numCores reports Prime + Performance core count when heterogeneous so
++	 * fre:ac's Auto thread count (`numCores + (numLogicalCPUs - numCores) / 2`)
++	 * schedules primarily on fast cores + half the LITTLE cluster.
 +	 */
 +	initialized    = True;
-+	numCores       = (Int) sysconf(_SC_NPROCESSORS_ONLN);
 +
-+	if (numCores < 1) numCores = 1;
++	Int	 online = (Int) sysconf(_SC_NPROCESSORS_ONLN);
++	if (online < 1) online = 1;
 +
-+	numLogicalCPUs = numCores;
++	Int	 maxFreq  = -1;
++	Int	 minFreq  = -1;
++	Int	 freqCPUs = 0;
++	Int	 bigCount = 0;
++
++	Int	 freqs[128] = { 0 };
++
++	for (Int cpu = 0; cpu < 128; cpu++)
++	{
++		char	 path[128];
++		snprintf(path, sizeof(path), "/sys/devices/system/cpu/cpu%d/cpufreq/cpuinfo_max_freq", cpu);
++
++		FILE	*f = fopen(path, "r");
++		if (!f)
++		{
++			if (cpu == 0) break;
++			continue;
++		}
++
++		long	 khz = 0;
++		if (fscanf(f, "%ld", &khz) == 1 && khz > 0)
++		{
++			freqs[cpu] = (Int) khz;
++			freqCPUs++;
++
++			if (minFreq < 0 || freqs[cpu] < minFreq) minFreq = freqs[cpu];
++			if (maxFreq < 0 || freqs[cpu] > maxFreq) maxFreq = freqs[cpu];
++		}
++
++		fclose(f);
++	}
++
++	if (freqCPUs > 1 && minFreq > 0 && maxFreq > minFreq)
++	{
++		for (Int cpu = 0; cpu < 128; cpu++)
++		{
++			if (freqs[cpu] > minFreq) bigCount++;
++		}
++	}
++
++	numLogicalCPUs = online;
++	numCores       = (bigCount > 0 && bigCount <= online) ? bigCount : online;
 +
 +	return Success();
 +#else
  	/* Find total number of CPUs if CPUID is not available.
  	 */
  	if (!cpuid_present())
-@@ -153,6 +170,7 @@ S::Errors::Error S::System::CPU::GetCPUID() const
+@@ -153,6 +215,7 @@ S::Errors::Error S::System::CPU::GetCPUID() const
  	cpuid_free_raw_data_array(&raw);
  
  	return Success();
@@ -410,7 +455,7 @@ index 18ee343b..f7f37afe 100755
  }
  
  S::System::Endianness S::System::CPU::GetEndianness() const
-@@ -173,7 +191,11 @@ S::System::Endianness S::System::CPU::GetEndianness() const
+@@ -173,7 +236,11 @@ S::System::Endianness S::System::CPU::GetEndianness() const
  
  S::Int S::System::CPU::MeasureClock(Int ms) const
  {
@@ -690,6 +735,53 @@ index bb8525bf..277bef3c 100644
  
  #ifndef __declspec
  #	define __declspec(x)
+diff --git a/include/smooth/dll.h b/include/smooth/dll.h
+index 56b93496..6b553dd7 100644
+--- a/include/smooth/dll.h
++++ b/include/smooth/dll.h
+@@ -21,14 +21,35 @@
+ #	include "init.win32.h"
+ #endif
+ 
++#if defined BOCA_STATIC_COMPONENT_BUILD
++/* In static-component builds, each component TU compiles with -DBOCA_STATIC_COMPONENT_BUILD
++ * and -DBOCA_COMPONENT_UNIQUE_TAG=<target_id> so smooth::AttachDLL / DetachDLL resolve to
++ * TU-unique functions without ODR collisions.
++ * Pure built-in components (alac, wav, aiff, etc.) get a weak no-op fallback if they
++ * include <smooth/dll.h> and do not define AttachDLL/DetachDLL.
++ */
++#	if defined BOCA_COMPONENT_UNIQUE_TAG
++#		define BOCA_JOIN_HELPER(a, b) a##b
++#		define BOCA_JOIN(a, b) BOCA_JOIN_HELPER(a, b)
++#		define AttachDLL BOCA_JOIN(AttachDLL_, BOCA_COMPONENT_UNIQUE_TAG)
++#		define DetachDLL BOCA_JOIN(DetachDLL_, BOCA_COMPONENT_UNIQUE_TAG)
++#	endif
++namespace smooth
++{
++	__attribute__((weak)) Void AttachDLL(Void *) { }
++	__attribute__((weak)) Void DetachDLL() { }
++};
++#else
+ namespace smooth
+ {
+ 	static Void	 AttachDLL(Void *);
+ 	static Void	 DetachDLL();
+ };
++#endif
+ 
+ using namespace smooth;
+ 
++#if !defined BOCA_STATIC_COMPONENT_BUILD
+ extern "C"
+ {
+ #if defined __WIN32__
+@@ -100,5 +121,6 @@ extern "C"
+ 	}
+ #endif
+ }
++#endif
+ 
+ #endif
 diff --git a/include/smooth/gui/application/application.h b/include/smooth/gui/application/application.h
 index 89bd58fb..dbda6cfe 100755
 --- a/include/smooth/gui/application/application.h

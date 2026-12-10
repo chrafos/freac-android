@@ -21,6 +21,10 @@
 #include <config.h>
 #include <utilities.h>
 
+#ifdef __ANDROID__
+#	include "cpu_topology.h"
+#endif
+
 using namespace BoCA;
 using namespace BoCA::AS;
 
@@ -101,6 +105,14 @@ Int freac::ConvertWorker::Perform()
 {
 	Bool	 enableParallel	 = configuration->GetIntValue(Config::CategoryResourcesID, Config::ResourcesEnableParallelConversionsID, Config::ResourcesEnableParallelConversionsDefault);
 	Int	 numberOfThreads = configuration->GetIntValue(Config::CategoryResourcesID, Config::ResourcesNumberOfConversionThreadsID, Config::ResourcesNumberOfConversionThreadsDefault);
+
+#ifdef __ANDROID__
+	static Int	 nextWorkerPinIndex = 0;
+	const Int	 workerPinIndex = Threads::Access::Increment(nextWorkerPinIndex) - 1;
+	const Bool	 efficiencyOnly = configuration->GetIntValue("Android", "BackgroundEfficiencyOnly", False);
+
+	AndroidCpuTopology::PinCurrentThread(workerPinIndex, efficiencyOnly);
+#endif
 
 	while (!Threads::Access::Value(quit))
 	{

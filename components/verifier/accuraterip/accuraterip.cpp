@@ -17,7 +17,11 @@
 #include "database.h"
 #include "drive.h"
 #include "driveoffsets.h"
-#include "config.h"
+#if defined BOCA_HEADLESS_CONFIG
+#	include "component_config_ids.h"
+#else
+#	include "config.h"
+#endif
 
 const String &BoCA::VerifierAccurateRip::GetComponentSpecs()
 {
@@ -200,16 +204,23 @@ Void BoCA::VerifierAccurateRip::NotifyMissingEntry()
 
 	i18n->SetContext("Verifiers::AccurateRip::Messages");
 
+#ifdef BOCA_HEADLESS_CONFIG
+	BoCA::Utilities::WarningMessage(i18n->TranslateString("The inserted disc could not be found in the AccurateRip database."));
+#else
 	Bool		 doNotDisplayAgain = False;
 	MessageDlg	 messageBox(i18n->TranslateString("The inserted disc could not be found in the AccurateRip database."), i18n->TranslateString("Warning"), Message::Buttons::Ok, Message::Icon::Warning, i18n->TranslateString("Do not display this warning again"), &doNotDisplayAgain);
 
 	messageBox.ShowDialog();
 
-	config->SetIntValue(ConfigureAccurateRip::ConfigID, ConfigureAccurateRip::ConfigNotifyMissingEntryID, !doNotDisplayAgain); 
+	config->SetIntValue(ConfigureAccurateRip::ConfigID, ConfigureAccurateRip::ConfigNotifyMissingEntryID, !doNotDisplayAgain);
+#endif
 }
 
 ConfigLayer *BoCA::VerifierAccurateRip::GetConfigurationLayer()
 {
+#if defined BOCA_HEADLESS_CONFIG
+	return NIL;
+#else
 	if (configLayer != NIL) return configLayer;
 
 	AS::Registry		&boca = AS::Registry::Get();
@@ -223,4 +234,5 @@ ConfigLayer *BoCA::VerifierAccurateRip::GetConfigurationLayer()
 	}
 
 	return configLayer;
+#endif
 }
