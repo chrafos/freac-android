@@ -1,0 +1,15 @@
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/vorbis/CMakeFiles/edit_cache.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/vorbis/CMakeFiles/rebuild_cache.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/vorbis/CMakeFiles/list_install_components.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/vorbis/CMakeFiles/install.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/vorbis/CMakeFiles/install/local.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/vorbis/CMakeFiles/install/strip.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/vorbis/lib/CMakeFiles/vorbis.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/vorbis/lib/CMakeFiles/vorbisenc.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/vorbis/lib/CMakeFiles/vorbisfile.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/vorbis/lib/CMakeFiles/edit_cache.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/vorbis/lib/CMakeFiles/rebuild_cache.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/vorbis/lib/CMakeFiles/list_install_components.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/vorbis/lib/CMakeFiles/install.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/vorbis/lib/CMakeFiles/install/local.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/vorbis/lib/CMakeFiles/install/strip.dir

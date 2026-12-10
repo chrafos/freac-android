@@ -1,0 +1,7 @@
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/rubberband/CMakeFiles/rubberband.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/rubberband/CMakeFiles/edit_cache.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/rubberband/CMakeFiles/rebuild_cache.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/rubberband/CMakeFiles/list_install_components.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/rubberband/CMakeFiles/install.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/rubberband/CMakeFiles/install/local.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/rubberband/CMakeFiles/install/strip.dir

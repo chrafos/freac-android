@@ -33,16 +33,16 @@ freac::SplitterConfig freac::SplitterConfig::LoadFromConfig(const BoCA::Config *
 	cfg.splitAtTracks   = config->GetIntValue(Config::CategorySplitterID, Config::SplitterSplitAtTracksID, Config::SplitterSplitAtTracksDefault);
 
 	cfg.partDuration    = config->GetIntValue(Config::CategorySplitterID, Config::SplitterPartDurationID, Config::SplitterPartDurationDefault);
-	cfg.durationUnit    = config->GetIntValue(Config::CategorySplitterID, Config::SplitterDurationUnitID, Config::SplitterDurationUnitDefault);
-	cfg.durationMode    = config->GetIntValue(Config::CategorySplitterID, Config::SplitterDurationModeID, Config::SplitterDurationModeDefault);
+	cfg.durationUnit    = config->GetIntValue(Config::CategorySplitterID, Config::SplitterPartDurationUnitID, Config::SplitterPartDurationUnitDefault);
+	cfg.durationMode    = config->GetIntValue(Config::CategorySplitterID, Config::SplitterPartDurationModeID, Config::SplitterPartDurationModeDefault);
 
 	cfg.numberOfParts   = config->GetIntValue(Config::CategorySplitterID, Config::SplitterNumberOfPartsID, Config::SplitterNumberOfPartsDefault);
 
 	cfg.repeatEnd	    = config->GetIntValue(Config::CategorySplitterID, Config::SplitterRepeatEndID, Config::SplitterRepeatEndDefault);
 	cfg.repeatSeconds   = config->GetIntValue(Config::CategorySplitterID, Config::SplitterRepeatSecondsID, Config::SplitterRepeatSecondsDefault);
 
-	cfg.metadataPattern = config->GetStringValue(Config::CategorySplitterID, Config::SplitterMetadataPatternID, Config::SplitterMetadataPatternDefault);
-	cfg.filenamePattern = config->GetStringValue(Config::CategorySplitterID, Config::SplitterFilenamePatternID, Config::SplitterFilenamePatternDefault);
+	cfg.metadataPattern = config->GetStringValue(Config::CategorySplitterID, Config::SplitterMetadataStringID, Config::SplitterMetadataStringDefault);
+	cfg.filenamePattern = config->GetStringValue(Config::CategorySplitterID, Config::SplitterFileNamePatternID, Config::SplitterFileNamePatternDefault);
 
 	return cfg;
 }
@@ -53,16 +53,16 @@ Void freac::SplitterConfig::SaveToConfig(BoCA::Config *config) const
 	config->SetIntValue(Config::CategorySplitterID, Config::SplitterSplitAtTracksID, splitAtTracks);
 
 	config->SetIntValue(Config::CategorySplitterID, Config::SplitterPartDurationID, partDuration);
-	config->SetIntValue(Config::CategorySplitterID, Config::SplitterDurationUnitID, durationUnit);
-	config->SetIntValue(Config::CategorySplitterID, Config::SplitterDurationModeID, durationMode);
+	config->SetIntValue(Config::CategorySplitterID, Config::SplitterPartDurationUnitID, durationUnit);
+	config->SetIntValue(Config::CategorySplitterID, Config::SplitterPartDurationModeID, durationMode);
 
 	config->SetIntValue(Config::CategorySplitterID, Config::SplitterNumberOfPartsID, numberOfParts);
 
 	config->SetIntValue(Config::CategorySplitterID, Config::SplitterRepeatEndID, repeatEnd);
 	config->SetIntValue(Config::CategorySplitterID, Config::SplitterRepeatSecondsID, repeatSeconds);
 
-	config->SetStringValue(Config::CategorySplitterID, Config::SplitterMetadataPatternID, metadataPattern);
-	config->SetStringValue(Config::CategorySplitterID, Config::SplitterFilenamePatternID, filenamePattern);
+	config->SetStringValue(Config::CategorySplitterID, Config::SplitterMetadataStringID, metadataPattern);
+	config->SetStringValue(Config::CategorySplitterID, Config::SplitterFileNamePatternID, filenamePattern);
 }
 
 Int64 freac::SplitterEngine::GetTrackDuration(const Track &track, Int durationRate)

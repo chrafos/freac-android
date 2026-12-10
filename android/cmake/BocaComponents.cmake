@@ -199,6 +199,7 @@ function(boca_add_dynamic_component target_name out_name)
     )
     target_compile_definitions(${target_name} PRIVATE
         BOCA_HEADLESS_CONFIG=1
+        BOCA_COMPONENT_BUILD=1
         ${ARG_DEFS}
     )
     target_link_libraries(${target_name} PRIVATE

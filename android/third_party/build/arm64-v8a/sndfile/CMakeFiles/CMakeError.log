@@ -1,0 +1,116 @@
+Determining if the include file direct.h exists failed with the following output:
+Change Dir: C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/CMakeTmp
+
+Run Build Command(s):C:/Users/mocri/Downloads/App/android-sdk/cmake/3.22.1/bin/ninja.exe cmTC_b6ec8 && [1/2] Building C object CMakeFiles/cmTC_b6ec8.dir/CheckIncludeFile.c.o
+FAILED: CMakeFiles/cmTC_b6ec8.dir/CheckIncludeFile.c.o 
+C:\Users\mocri\Downloads\App\android-ndk-r27\toolchains\llvm\prebuilt\windows-x86_64\bin\clang.exe --target=aarch64-none-linux-android26 --sysroot=C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot   -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D__BIONIC_NO_PAGE_SIZE_MACRO -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security -O3 -march=armv8-a+simd -ffunction-sections -fdata-sections -D_FILE_OFFSET_BITS=64 -IC:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/include  -fPIE -MD -MT CMakeFiles/cmTC_b6ec8.dir/CheckIncludeFile.c.o -MF CMakeFiles\cmTC_b6ec8.dir\CheckIncludeFile.c.o.d -o CMakeFiles/cmTC_b6ec8.dir/CheckIncludeFile.c.o -c C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/CMakeTmp/CheckIncludeFile.c
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/CMakeTmp/CheckIncludeFile.c:1:10: fatal error: 'direct.h' file not found
+    1 | #include <direct.h>
+      |          ^~~~~~~~~~
+1 error generated.
+ninja: build stopped: subcommand failed.
+
+
+
+Determining if the include file io.h exists failed with the following output:
+Change Dir: C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/CMakeTmp
+
+Run Build Command(s):C:/Users/mocri/Downloads/App/android-sdk/cmake/3.22.1/bin/ninja.exe cmTC_13bef && [1/2] Building C object CMakeFiles/cmTC_13bef.dir/CheckIncludeFile.c.o
+FAILED: CMakeFiles/cmTC_13bef.dir/CheckIncludeFile.c.o 
+C:\Users\mocri\Downloads\App\android-ndk-r27\toolchains\llvm\prebuilt\windows-x86_64\bin\clang.exe --target=aarch64-none-linux-android26 --sysroot=C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot   -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D__BIONIC_NO_PAGE_SIZE_MACRO -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security -O3 -march=armv8-a+simd -ffunction-sections -fdata-sections -D_FILE_OFFSET_BITS=64 -IC:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/include  -fPIE -MD -MT CMakeFiles/cmTC_13bef.dir/CheckIncludeFile.c.o -MF CMakeFiles\cmTC_13bef.dir\CheckIncludeFile.c.o.d -o CMakeFiles/cmTC_13bef.dir/CheckIncludeFile.c.o -c C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/CMakeTmp/CheckIncludeFile.c
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/CMakeTmp/CheckIncludeFile.c:1:10: fatal error: 'io.h' file not found
+    1 | #include <io.h>
+      |          ^~~~~~
+1 error generated.
+ninja: build stopped: subcommand failed.
+
+
+
+Determining if the include file immintrin.h exists failed with the following output:
+Change Dir: C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/CMakeTmp
+
+Run Build Command(s):C:/Users/mocri/Downloads/App/android-sdk/cmake/3.22.1/bin/ninja.exe cmTC_171e9 && [1/2] Building C object CMakeFiles/cmTC_171e9.dir/CheckIncludeFile.c.o
+FAILED: CMakeFiles/cmTC_171e9.dir/CheckIncludeFile.c.o 
+C:\Users\mocri\Downloads\App\android-ndk-r27\toolchains\llvm\prebuilt\windows-x86_64\bin\clang.exe --target=aarch64-none-linux-android26 --sysroot=C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot   -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D__BIONIC_NO_PAGE_SIZE_MACRO -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security -O3 -march=armv8-a+simd -ffunction-sections -fdata-sections -D_FILE_OFFSET_BITS=64 -IC:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/include  -fPIE -MD -MT CMakeFiles/cmTC_171e9.dir/CheckIncludeFile.c.o -MF CMakeFiles\cmTC_171e9.dir\CheckIncludeFile.c.o.d -o CMakeFiles/cmTC_171e9.dir/CheckIncludeFile.c.o -c C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/CMakeTmp/CheckIncludeFile.c
+In file included from C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/CMakeTmp/CheckIncludeFile.c:1:
+C:\Users\mocri\Downloads\App\android-ndk-r27\toolchains\llvm\prebuilt\windows-x86_64/lib/clang/18/include/immintrin.h:14:2: error: "This header is only meant to be used on x86 and x64 architecture"
+   14 | #error "This header is only meant to be used on x86 and x64 architecture"
+      |  ^
+In file included from C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/CMakeTmp/CheckIncludeFile.c:1:
+In file included from C:\Users\mocri\Downloads\App\android-ndk-r27\toolchains\llvm\prebuilt\windows-x86_64/lib/clang/18/include/immintrin.h:17:
+In file included from C:\Users\mocri\Downloads\App\android-ndk-r27\toolchains\llvm\prebuilt\windows-x86_64/lib/clang/18/include/x86gprintrin.h:15:
+C:\Users\mocri\Downloads\App\android-ndk-r27\toolchains\llvm\prebuilt\windows-x86_64/lib/clang/18/include/hresetintrin.h:42:27: error: invalid input constraint 'a' in asm
+   42 |   __asm__ ("hreset $0" :: "a"(__eax));
+      |                           ^
+In file included from C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/CMakeTmp/CheckIncludeFile.c:1:
+In file included from C:\Users\mocri\Downloads\App\android-ndk-r27\toolchains\llvm\prebuilt\windows-x86_64/lib/clang/18/include/immintrin.h:21:
+C:\Users\mocri\Downloads\App\android-ndk-r27\toolchains\llvm\prebuilt\windows-x86_64/lib/clang/18/include/mmintrin.h:14:2: error: "This header is only meant to be used on x86 and x64 architecture"
+   14 | #error "This header is only meant to be used on x86 and x64 architecture"
+      |  ^
+C:\Users\mocri\Downloads\App\android-ndk-r27\toolchains\llvm\prebuilt\windows-x86_64/lib/clang/18/include/mmintrin.h:56:12: error: invalid conversion between vector type '__m64' (vector of 1 'long long' value) and integer type 'int' of different size
+   56 |     return (__m64)__builtin_ia32_vec_init_v2si(__i, 0);
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\mocri\Downloads\App\android-ndk-r27\toolchains\llvm\prebuilt\windows-x86_64/lib/clang/18/include/mmintrin.h:135:12: error: invalid conversion between vector type '__m64' (vector of 1 'long long' value) and integer type 'int' of different size
+  135 |     return (__m64)__builtin_ia32_packsswb((__v4hi)__m1, (__v4hi)__m2);
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\mocri\Downloads\App\android-ndk-r27\toolchains\llvm\prebuilt\windows-x86_64/lib/clang/18/include/mmintrin.h:165:12: error: invalid conversion between vector type '__m64' (vector of 1 'long long' value) and integer type 'int' of different size
+  165 |     return (__m64)__builtin_ia32_packssdw((__v2si)__m1, (__v2si)__m2);
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\mocri\Downloads\App\android-ndk-r27\toolchains\llvm\prebuilt\windows-x86_64/lib/clang/18/include/mmintrin.h:195:12: error: invalid conversion between vector type '__m64' (vector of 1 'long long' value) and integer type 'int' of different size
+  195 |     return (__m64)__builtin_ia32_packuswb((__v4hi)__m1, (__v4hi)__m2);
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\mocri\Downloads\App\android-ndk-r27\toolchains\llvm\prebuilt\windows-x86_64/lib/clang/18/include/mmintrin.h:222:12: error: invalid conversion between vector type '__m64' (vector of 1 'long long' value) and integer type 'int' of different size
+  222 |     return (__m64)__builtin_ia32_punpckhbw((__v8qi)__m1, (__v8qi)__m2);
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\mocri\Downloads\App\android-ndk-r27\toolchains\llvm\prebuilt\windows-x86_64/lib/clang/18/include/mmintrin.h:245:12: error: invalid conversion between vector type '__m64' (vector of 1 'long long' value) and integer type 'int' of different size
+  245 |     return (__m64)__builtin_ia32_punpckhwd((__v4hi)__m1, (__v4hi)__m2);
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\mocri\Downloads\App\android-ndk-r27\toolchains\llvm\prebuilt\windows-x86_64/lib/clang/18/include/mmintrin.h:266:12: error: invalid conversion between vector type '__m64' (vector of 1 'long long' value) and integer type 'int' of different size
+  266 |     return (__m64)__builtin_ia32_punpckhdq((__v2si)__m1, (__v2si)__m2);
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\mocri\Downloads\App\android-ndk-r27\toolchains\llvm\prebuilt\windows-x86_64/lib/clang/18/include/mmintrin.h:293:12: error: invalid conversion between vector type '__m64' (vector of 1 'long long' value) and integer type 'int' of different size
+  293 |     return (__m64)__builtin_ia32_punpcklbw((__v8qi)__m1, (__v8qi)__m2);
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\mocri\Downloads\App\android-ndk-r27\toolchains\llvm\prebuilt\windows-x86_64/lib/clang/18/include/mmintrin.h:316:12: error: invalid conversion between vector type '__m64' (vector of 1 'long long' value) and integer type 'int' of different size
+  316 |     return (__m64)__builtin_ia32_punpcklwd((__v4hi)__m1, (__v4hi)__m2);
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\mocri\Downloads\App\android-ndk-r27\toolchains\llvm\prebuilt\windows-x86_64/lib/clang/18/include/mmintrin.h:337:12: error: invalid conversion between vector type '__m64' (vector of 1 'long long' value) and integer type 'int' of different size
+  337 |     return (__m64)__builtin_ia32_punpckldq((__v2si)__m1, (__v2si)__m2);
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\mocri\Downloads\App\android-ndk-r27\toolchains\llvm\prebuilt\windows-x86_64/lib/clang/18/include/mmintrin.h:358:12: error: invalid conversion between vector type '__m64' (vector of 1 'long long' value) and integer type 'int' of different size
+  358 |     return (__m64)__builtin_ia32_paddb((__v8qi)__m1, (__v8qi)__m2);
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\mocri\Downloads\App\android-ndk-r27\toolchains\llvm\prebuilt\windows-x86_64/lib/clang/18/include/mmintrin.h:379:12: error: invalid conversion between vector type '__m64' (vector of 1 'long long' value) and integer type 'int' of different size
+  379 |     return (__m64)__builtin_ia32_paddw((__v4hi)__m1, (__v4hi)__m2);
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\mocri\Downloads\App\android-ndk-r27\toolchains\llvm\prebuilt\windows-x86_64/lib/clang/18/include/mmintrin.h:400:12: error: invalid conversion between vector type '__m64' (vector of 1 'long long' value) and integer type 'int' of different size
+  400 |     return (__m64)__builtin_ia32_paddd((__v2si)__m1, (__v2si)__m2);
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\mocri\Downloads\App\android-ndk-r27\toolchains\llvm\prebuilt\windows-x86_64/lib/clang/18/include/mmintrin.h:422:12: error: invalid conversion between vector type '__m64' (vector of 1 'long long' value) and integer type 'int' of different size
+  422 |     return (__m64)__builtin_ia32_paddsb((__v8qi)__m1, (__v8qi)__m2);
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\mocri\Downloads\App\android-ndk-r27\toolchains\llvm\prebuilt\windows-x86_64/lib/clang/18/include/mmintrin.h:445:12: error: invalid conversion between vector type '__m64' (vector of 1 'long long' value) and integer type 'int' of different size
+  445 |     return (__m64)__builtin_ia32_paddsw((__v4hi)__m1, (__v4hi)__m2);
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\mocri\Downloads\App\android-ndk-r27\toolchains\llvm\prebuilt\windows-x86_64/lib/clang/18/include/mmintrin.h:467:12: error: invalid conversion between vector type '__m64' (vector of 1 'long long' value) and integer type 'int' of different size
+  467 |     return (__m64)__builtin_ia32_paddusb((__v8qi)__m1, (__v8qi)__m2);
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+fatal error: too many errors emitted, stopping now [-ferror-limit=]
+20 errors generated.
+ninja: build stopped: subcommand failed.
+
+
+
+Determining if the function sqlite3_close exists in the sqlite3 failed with the following output:
+Change Dir: C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/CMakeTmp
+
+Run Build Command(s):C:/Users/mocri/Downloads/App/android-sdk/cmake/3.22.1/bin/ninja.exe cmTC_1b703 && [1/2] Building C object CMakeFiles/cmTC_1b703.dir/CheckFunctionExists.c.o
+[2/2] Linking C executable cmTC_1b703
+FAILED: cmTC_1b703 
+cmd.exe /C "cd . && C:\Users\mocri\Downloads\App\android-ndk-r27\toolchains\llvm\prebuilt\windows-x86_64\bin\clang.exe --target=aarch64-none-linux-android26 --sysroot=C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D__BIONIC_NO_PAGE_SIZE_MACRO -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security -O3 -march=armv8-a+simd -ffunction-sections -fdata-sections -D_FILE_OFFSET_BITS=64 -IC:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/include -DCHECK_FUNCTION_EXISTS=sqlite3_close -static-libstdc++ -Wl,--build-id=sha1 -Wl,--no-rosegment -Wl,--no-undefined-version -Wl,--fatal-warnings -Wl,--no-undefined -Qunused-arguments CMakeFiles/cmTC_1b703.dir/CheckFunctionExists.c.o -o cmTC_1b703  -lsqlite3  -lm  -latomic -lm && cd ."
+ld.lld: error: unable to find library -lsqlite3
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
+ninja: build stopped: subcommand failed.
+
+
+

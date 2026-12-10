@@ -3,6 +3,7 @@
 
 #include <config.h>
 #include <utilities.h>
+#include <smooth/io/drivers/driver_fd.h>
 
 #include <jobs/joblist/addfiles.h>
 #include <jobs/joblist/addfolders.h>
@@ -264,7 +265,11 @@ Bool freac::AndroidJobList::AddTracksByFileNames(const Array<String> &files)
 
 		BoCA::I18n	*i18n = BoCA::I18n::Get();
 
-		if	(File(file).Exists())	   filesToAdd.Add(file);
+		/* fd://<num> URIs come from SAF content providers via JNI and may refer to pipes
+		 * that are not seekable; accept them unconditionally and let the decoder probe.
+		 */
+		if	(S::IO::DriverFD::IsFDURI(file)) filesToAdd.Add(file);
+		else if (File(file).Exists())	   filesToAdd.Add(file);
 		else if (Directory(file).Exists()) foldersToAdd.Add(file);
 		else				   BoCA::Utilities::ErrorMessage("Unable to open file: %1\n\nError: %2", File(file).GetFileName(), i18n->TranslateString("File not found", "Errors"));
 	}

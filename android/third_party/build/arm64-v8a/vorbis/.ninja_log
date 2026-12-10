@@ -1,0 +1,26 @@
+# ninja log v5
+28	185	8186366975831038	lib/CMakeFiles/vorbis.dir/window.c.o	93d8bb4da57c86e5
+60	210	8186366975941943	lib/CMakeFiles/vorbis.dir/analysis.c.o	1918be9f8d7f10e6
+43	225	8186366976037995	lib/CMakeFiles/vorbis.dir/synthesis.c.o	651a25bf88948168
+51	273	8186366976397403	lib/CMakeFiles/vorbis.dir/lpc.c.o	8ab2bda563697ba4
+20	297	8186366976683140	lib/CMakeFiles/vorbis.dir/lsp.c.o	fa012a034e6e98ce
+34	318	8186366976894102	lib/CMakeFiles/vorbis.dir/envelope.c.o	d6a7685eeb0ba87c
+1	381	8186366977765831	lib/CMakeFiles/vorbis.dir/mdct.c.o	a7b926f1b00eca4c
+211	440	8186366978384849	lib/CMakeFiles/vorbis.dir/floor0.c.o	d47cafe5a4e54c2a
+8	462	8186366978415121	lib/CMakeFiles/vorbis.dir/block.c.o	7c5525a348f6676a
+80	484	8186366978441101	lib/CMakeFiles/vorbis.dir/info.c.o	33e4c855a0de74cd
+381	501	8186366978809289	lib/CMakeFiles/vorbis.dir/lookup.c.o	769404bcfa78c8fd
+297	504	8186366979016640	lib/CMakeFiles/vorbis.dir/registry.c.o	36fe2acc8990b60c
+226	545	8186366979338148	lib/CMakeFiles/vorbis.dir/codebook.c.o	3e4838ebd7a2afcb
+441	619	8186366980153618	lib/CMakeFiles/vorbis.dir/bitrate.c.o	a7510008caeb1725
+92	630	8186366980183886	lib/CMakeFiles/vorbis.dir/floor1.c.o	329ddaca004cc11b
+319	643	8186366980417191	lib/CMakeFiles/vorbis.dir/sharedbook.c.o	870204c76bf9e13
+274	655	8186366980437330	lib/CMakeFiles/vorbis.dir/mapping0.c.o	f3495fb8e23fd898
+187	708	8186366981095117	lib/CMakeFiles/vorbis.dir/res0.c.o	17f0c2fd659a7793
+14	918	8186366983244892	lib/CMakeFiles/vorbis.dir/smallft.c.o	e0fd9df0a4f1fa67
+463	971	8186366983715558	lib/CMakeFiles/vorbisfile.dir/vorbisfile.c.o	dbe8304d07562806
+69	979	8186366983776454	lib/CMakeFiles/vorbis.dir/psy.c.o	2ed9f5ef7c49e0cd
+979	1212	8186366986182615	lib/libvorbis.so	8938912a4a3d23d4
+485	1285	8186366986853461	lib/CMakeFiles/vorbisenc.dir/vorbisenc.c.o	ebc49bffb116dac4
+1212	1354	8186366987609619	lib/libvorbisfile.so	fc65f04b9cc6cc70
+1286	1432	8186366988332052	lib/libvorbisenc.so	5cf6d9041b26e8c3

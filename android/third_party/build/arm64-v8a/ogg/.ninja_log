@@ -1,0 +1,4 @@
+# ninja log v5
+0	141	8186366952037836	CMakeFiles/ogg.dir/src/bitwise.c.o	2e851b2466a5b71
+7	224	8186366952862450	CMakeFiles/ogg.dir/src/framing.c.o	75ba09afb3d5d2f5
+224	367	8186366954300687	libogg.so	4831676ad7a4495a

@@ -1,0 +1,31 @@
+@echo off
+"C:\\Users\\mocri\\Downloads\\App\\android-sdk\\cmake\\3.22.1\\bin\\ninja.exe" ^
+  -C ^
+  "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\.cxx\\Debug\\5636o6x6\\arm64-v8a" ^
+  boca_decoder_faad2 ^
+  boca_decoder_fdkaac ^
+  boca_decoder_flac ^
+  boca_decoder_lame ^
+  boca_decoder_mad ^
+  boca_decoder_mpg123 ^
+  boca_decoder_opus ^
+  boca_decoder_sndfile ^
+  boca_decoder_vorbis ^
+  boca_dsp_resample ^
+  boca_dsp_rubberband ^
+  boca_encoder_faac ^
+  boca_encoder_fdkaac ^
+  boca_encoder_flac ^
+  boca_encoder_lame ^
+  boca_encoder_meh ^
+  boca_encoder_opus ^
+  boca_encoder_sndfile ^
+  boca_encoder_sndfile_wave ^
+  boca_encoder_voaacenc ^
+  boca_encoder_vorbis ^
+  boca_muxer_mp4 ^
+  boca_muxer_ogg ^
+  boca_tagger_flac ^
+  boca_tagger_mp4 ^
+  boca_tagger_vorbis ^
+  freac_jni

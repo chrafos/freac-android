@@ -1,0 +1,10 @@
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/sndfile.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/GENFILES.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/package.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/package_source.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/edit_cache.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/rebuild_cache.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/list_install_components.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/install.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/install/local.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/install/strip.dir

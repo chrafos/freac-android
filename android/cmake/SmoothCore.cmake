@@ -40,7 +40,7 @@ add_library(smooth_libiconv STATIC
     ${SMOOTH_ROOT}/libraries/libiconv/iconv.c
     ${SMOOTH_ROOT}/libraries/libiconv/localcharset.c
 )
-target_include_directories(smooth_libiconv PUBLIC ${SMOOTH_SUPPORT_DIR}/libiconv PRIVATE ${SMOOTH_ROOT}/libraries/libiconv)
+target_include_directories(smooth_libiconv PRIVATE ${SMOOTH_SUPPORT_DIR}/libiconv ${SMOOTH_ROOT}/libraries/libiconv)
 target_compile_definitions(smooth_libiconv PRIVATE BUILDING_LIBICONV=1)
 target_compile_options(smooth_libiconv PRIVATE -Wno-pointer-to-int-cast -Wno-unused-variable -Wno-unused-function -Wno-incompatible-pointer-types)
 freac_apply_size_flags(smooth_libiconv)
@@ -70,7 +70,7 @@ add_library(smooth_libxml2 STATIC
     ${SMOOTH_ROOT}/libraries/libxml2/xmlstring.c
     ${SMOOTH_ROOT}/libraries/libxml2/xmlwriter.c
 )
-target_include_directories(smooth_libxml2 PUBLIC ${SMOOTH_SUPPORT_DIR}/libxml2 PRIVATE ${SMOOTH_ROOT}/libraries/libxml2/include)
+target_include_directories(smooth_libxml2 PUBLIC ${SMOOTH_SUPPORT_DIR}/libxml2 PRIVATE ${SMOOTH_ROOT}/libraries/libxml2/include ${SMOOTH_SUPPORT_DIR}/libiconv/libiconv)
 target_compile_definitions(smooth_libxml2 PUBLIC LIBXML_STATIC=1 PRIVATE NOLIBTOOL=1 HAVE_STDINT_H=1)
 target_link_libraries(smooth_libxml2 PUBLIC smooth_libiconv)
 freac_apply_size_flags(smooth_libxml2)
@@ -325,7 +325,7 @@ target_include_directories(smooth_core
     PUBLIC
         ${SMOOTH_INCLUDE_DIR}
         ${SMOOTH_SUPPORT_DIR}
-        ${SMOOTH_SUPPORT_DIR}/libiconv
+        ${SMOOTH_SUPPORT_DIR}/libiconv/libiconv
         ${SMOOTH_SUPPORT_DIR}/libxml2
         ${SMOOTH_SUPPORT_DIR}/libbz2
         ${SMOOTH_SUPPORT_DIR}/zlib
@@ -334,6 +334,7 @@ target_include_directories(smooth_core
 target_compile_definitions(smooth_core
     PRIVATE
         SMOOTH_DLL=1
+        BUILDING_LIBICONV=1
     PUBLIC
         SMOOTH_HEADLESS=1
         _FILE_OFFSET_BITS=64

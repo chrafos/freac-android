@@ -1,0 +1,13 @@
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/lib/cmake/mpg123/targets.cmake
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/lib/cmake/mpg123/targets-release.cmake
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/lib/cmake/mpg123/mpg123-config.cmake
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/lib/cmake/mpg123/mpg123-config-version.cmake
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/lib/pkgconfig/libmpg123.pc
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/lib/pkgconfig/libsyn123.pc
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/bin/mpg123-id3dump
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/bin/mpg123-strip
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/lib/libmpg123.so
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/include/mpg123.h
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/include/fmt123.h
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/lib/libsyn123.so
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/include/syn123.h

@@ -15,6 +15,12 @@
 
 #include <smooth.h>
 #include <boca.h>
+#include "boca/common/configlayer.h"
+
+/* Headless component translation units are compiled outside namespace BoCA and rely on
+ * unqualified ConfigLayer / Engine / component type names in out-of-line member definitions.
+ */
+using namespace BoCA;
 
 /* Provides ConfigID / Config* constants for BoCA components and returns NIL from
  * GetConfigurationLayer() in headless Android builds so desktop GUI widgets

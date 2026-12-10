@@ -1,0 +1,497 @@
+{
+  "buildFiles": [
+    "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\cmake\\BocaComponents.cmake",
+    "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\cmake\\BocaCore.cmake",
+    "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\cmake\\FreacCore.cmake",
+    "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\cmake\\FreacJni.cmake",
+    "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\cmake\\OptimizationFlags.cmake",
+    "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\cmake\\SmoothCore.cmake",
+    "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\cmake\\ThirdPartyCodecs.cmake",
+    "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\CMakeLists.txt"
+  ],
+  "cleanCommandsComponents": [
+    [
+      "C:\\Users\\mocri\\Downloads\\App\\android-sdk\\cmake\\3.22.1\\bin\\ninja.exe",
+      "-C",
+      "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\.cxx\\Debug\\5636o6x6\\arm64-v8a",
+      "clean"
+    ]
+  ],
+  "buildTargetsCommandComponents": [
+    "C:\\Users\\mocri\\Downloads\\App\\android-sdk\\cmake\\3.22.1\\bin\\ninja.exe",
+    "-C",
+    "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\.cxx\\Debug\\5636o6x6\\arm64-v8a",
+    "{LIST_OF_TARGETS_TO_BUILD}"
+  ],
+  "libraries": {
+    "boca_encoder_voaacenc::@6890427a1f51a3e7e1df": {
+      "artifactName": "boca_encoder_voaacenc",
+      "abi": "arm64-v8a",
+      "output": "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca_encoder_voaacenc.so",
+      "runtimeFiles": [
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca-1.0.so",
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libsmooth-0.9.so"
+      ]
+    },
+    "boca_hdcd_codec::@6890427a1f51a3e7e1df": {
+      "artifactName": "boca_hdcd_codec",
+      "abi": "arm64-v8a",
+      "output": "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\.cxx\\Debug\\5636o6x6\\arm64-v8a\\libboca_hdcd_codec.a",
+      "runtimeFiles": []
+    },
+    "stage_codec_mp3lame::@6890427a1f51a3e7e1df": {
+      "artifactName": "stage_codec_mp3lame",
+      "abi": "arm64-v8a",
+      "runtimeFiles": []
+    },
+    "smooth_libxml2::@6890427a1f51a3e7e1df": {
+      "artifactName": "smooth_libxml2",
+      "abi": "arm64-v8a",
+      "output": "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\.cxx\\Debug\\5636o6x6\\arm64-v8a\\libsmooth_libxml2.a",
+      "runtimeFiles": []
+    },
+    "boca_dsp_rubberband::@6890427a1f51a3e7e1df": {
+      "artifactName": "boca_dsp_rubberband",
+      "abi": "arm64-v8a",
+      "output": "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca_dsp_rubberband.so",
+      "runtimeFiles": [
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca-1.0.so",
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libsmooth-0.9.so"
+      ]
+    },
+    "boca_xspf_deps::@6890427a1f51a3e7e1df": {
+      "artifactName": "boca_xspf_deps",
+      "abi": "arm64-v8a",
+      "output": "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\.cxx\\Debug\\5636o6x6\\arm64-v8a\\libboca_xspf_deps.a",
+      "runtimeFiles": []
+    },
+    "stage_codec_opus::@6890427a1f51a3e7e1df": {
+      "artifactName": "stage_codec_opus",
+      "abi": "arm64-v8a",
+      "runtimeFiles": []
+    },
+    "stage_codec_samplerate::@6890427a1f51a3e7e1df": {
+      "artifactName": "stage_codec_samplerate",
+      "abi": "arm64-v8a",
+      "runtimeFiles": []
+    },
+    "boca::@6890427a1f51a3e7e1df": {
+      "artifactName": "boca",
+      "abi": "arm64-v8a",
+      "output": "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca-1.0.so",
+      "runtimeFiles": [
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libsmooth-0.9.so"
+      ]
+    },
+    "boca_freesurround_codec::@6890427a1f51a3e7e1df": {
+      "artifactName": "boca_freesurround_codec",
+      "abi": "arm64-v8a",
+      "output": "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\.cxx\\Debug\\5636o6x6\\arm64-v8a\\libboca_freesurround_codec.a",
+      "runtimeFiles": []
+    },
+    "boca_id3lib::@6890427a1f51a3e7e1df": {
+      "artifactName": "boca_id3lib",
+      "abi": "arm64-v8a",
+      "output": "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\.cxx\\Debug\\5636o6x6\\arm64-v8a\\libboca_id3lib.a",
+      "runtimeFiles": []
+    },
+    "boca_encoder_faac::@6890427a1f51a3e7e1df": {
+      "artifactName": "boca_encoder_faac",
+      "abi": "arm64-v8a",
+      "output": "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca_encoder_faac.so",
+      "runtimeFiles": [
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca-1.0.so",
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libsmooth-0.9.so"
+      ]
+    },
+    "stage_codec_mp4v2::@6890427a1f51a3e7e1df": {
+      "artifactName": "stage_codec_mp4v2",
+      "abi": "arm64-v8a",
+      "runtimeFiles": []
+    },
+    "boca_muxer_ogg::@6890427a1f51a3e7e1df": {
+      "artifactName": "boca_muxer_ogg",
+      "abi": "arm64-v8a",
+      "output": "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca_muxer_ogg.so",
+      "runtimeFiles": [
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca-1.0.so",
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libsmooth-0.9.so"
+      ]
+    },
+    "stage_codec_rubberband::@6890427a1f51a3e7e1df": {
+      "artifactName": "stage_codec_rubberband",
+      "abi": "arm64-v8a",
+      "runtimeFiles": []
+    },
+    "boca_encoder_vorbis::@6890427a1f51a3e7e1df": {
+      "artifactName": "boca_encoder_vorbis",
+      "abi": "arm64-v8a",
+      "output": "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca_encoder_vorbis.so",
+      "runtimeFiles": [
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca-1.0.so",
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libsmooth-0.9.so"
+      ]
+    },
+    "smooth_libjpeg::@6890427a1f51a3e7e1df": {
+      "artifactName": "smooth_libjpeg",
+      "abi": "arm64-v8a",
+      "output": "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\.cxx\\Debug\\5636o6x6\\arm64-v8a\\libsmooth_libjpeg.a",
+      "runtimeFiles": []
+    },
+    "stage_codec_FLAC::@6890427a1f51a3e7e1df": {
+      "artifactName": "stage_codec_FLAC",
+      "abi": "arm64-v8a",
+      "runtimeFiles": []
+    },
+    "boca_encoder_sndfile::@6890427a1f51a3e7e1df": {
+      "artifactName": "boca_encoder_sndfile",
+      "abi": "arm64-v8a",
+      "output": "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca_encoder_sndfile.so",
+      "runtimeFiles": [
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca-1.0.so",
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libsmooth-0.9.so"
+      ]
+    },
+    "boca_muxer_mp4::@6890427a1f51a3e7e1df": {
+      "artifactName": "boca_muxer_mp4",
+      "abi": "arm64-v8a",
+      "output": "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca_muxer_mp4.so",
+      "runtimeFiles": [
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca-1.0.so",
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libsmooth-0.9.so"
+      ]
+    },
+    "boca_dsp_rnnoise::@6890427a1f51a3e7e1df": {
+      "artifactName": "boca_dsp_rnnoise",
+      "abi": "arm64-v8a",
+      "output": "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca_dsp_rnnoise.so",
+      "runtimeFiles": [
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca-1.0.so",
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libsmooth-0.9.so"
+      ]
+    },
+    "smooth_core::@6890427a1f51a3e7e1df": {
+      "artifactName": "smooth_core",
+      "abi": "arm64-v8a",
+      "output": "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libsmooth-0.9.so",
+      "runtimeFiles": []
+    },
+    "stage_codec_vorbis::@6890427a1f51a3e7e1df": {
+      "artifactName": "stage_codec_vorbis",
+      "abi": "arm64-v8a",
+      "runtimeFiles": []
+    },
+    "boca_decoder_mac::@6890427a1f51a3e7e1df": {
+      "artifactName": "boca_decoder_mac",
+      "abi": "arm64-v8a",
+      "output": "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca_decoder_mac.so",
+      "runtimeFiles": [
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca-1.0.so",
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libsmooth-0.9.so"
+      ]
+    },
+    "freac_components_builtin::@6890427a1f51a3e7e1df": {
+      "artifactName": "freac_components_builtin",
+      "abi": "arm64-v8a",
+      "runtimeFiles": []
+    },
+    "boca_decoder_vorbis::@6890427a1f51a3e7e1df": {
+      "artifactName": "boca_decoder_vorbis",
+      "abi": "arm64-v8a",
+      "output": "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca_decoder_vorbis.so",
+      "runtimeFiles": [
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca-1.0.so",
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libsmooth-0.9.so"
+      ]
+    },
+    "boca_encoder_lame::@6890427a1f51a3e7e1df": {
+      "artifactName": "boca_encoder_lame",
+      "abi": "arm64-v8a",
+      "output": "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca_encoder_lame.so",
+      "runtimeFiles": [
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca-1.0.so",
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libsmooth-0.9.so"
+      ]
+    },
+    "smooth_libbz2::@6890427a1f51a3e7e1df": {
+      "artifactName": "smooth_libbz2",
+      "abi": "arm64-v8a",
+      "output": "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\.cxx\\Debug\\5636o6x6\\arm64-v8a\\libsmooth_libbz2.a",
+      "runtimeFiles": []
+    },
+    "boca_encoder_meh::@6890427a1f51a3e7e1df": {
+      "artifactName": "boca_encoder_meh",
+      "abi": "arm64-v8a",
+      "output": "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca_encoder_meh.so",
+      "runtimeFiles": [
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca-1.0.so",
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libsmooth-0.9.so"
+      ]
+    },
+    "boca_decoder_bonk::@6890427a1f51a3e7e1df": {
+      "artifactName": "boca_decoder_bonk",
+      "abi": "arm64-v8a",
+      "output": "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca_decoder_bonk.so",
+      "runtimeFiles": [
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca-1.0.so",
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libsmooth-0.9.so"
+      ]
+    },
+    "boca_alac_codec::@6890427a1f51a3e7e1df": {
+      "artifactName": "boca_alac_codec",
+      "abi": "arm64-v8a",
+      "output": "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\.cxx\\Debug\\5636o6x6\\arm64-v8a\\libboca_alac_codec.a",
+      "runtimeFiles": []
+    },
+    "boca_decoder_flac::@6890427a1f51a3e7e1df": {
+      "artifactName": "boca_decoder_flac",
+      "abi": "arm64-v8a",
+      "output": "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca_decoder_flac.so",
+      "runtimeFiles": [
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca-1.0.so",
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libsmooth-0.9.so"
+      ]
+    },
+    "boca_encoder_fdkaac::@6890427a1f51a3e7e1df": {
+      "artifactName": "boca_encoder_fdkaac",
+      "abi": "arm64-v8a",
+      "output": "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca_encoder_fdkaac.so",
+      "runtimeFiles": [
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca-1.0.so",
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libsmooth-0.9.so"
+      ]
+    },
+    "boca_decoder_mpg123::@6890427a1f51a3e7e1df": {
+      "artifactName": "boca_decoder_mpg123",
+      "abi": "arm64-v8a",
+      "output": "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca_decoder_mpg123.so",
+      "runtimeFiles": [
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca-1.0.so",
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libsmooth-0.9.so"
+      ]
+    },
+    "boca_encoder_mac::@6890427a1f51a3e7e1df": {
+      "artifactName": "boca_encoder_mac",
+      "abi": "arm64-v8a",
+      "output": "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca_encoder_mac.so",
+      "runtimeFiles": [
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca-1.0.so",
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libsmooth-0.9.so"
+      ]
+    },
+    "smooth_libwebp::@6890427a1f51a3e7e1df": {
+      "artifactName": "smooth_libwebp",
+      "abi": "arm64-v8a",
+      "output": "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\.cxx\\Debug\\5636o6x6\\arm64-v8a\\libsmooth_libwebp.a",
+      "runtimeFiles": []
+    },
+    "boca_encoder_bonk::@6890427a1f51a3e7e1df": {
+      "artifactName": "boca_encoder_bonk",
+      "abi": "arm64-v8a",
+      "output": "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca_encoder_bonk.so",
+      "runtimeFiles": [
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca-1.0.so",
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libsmooth-0.9.so"
+      ]
+    },
+    "smooth_zlib::@6890427a1f51a3e7e1df": {
+      "artifactName": "smooth_zlib",
+      "abi": "arm64-v8a",
+      "output": "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\.cxx\\Debug\\5636o6x6\\arm64-v8a\\libsmooth_zlib.a",
+      "runtimeFiles": []
+    },
+    "boca_headless_config::@6890427a1f51a3e7e1df": {
+      "artifactName": "boca_headless_config",
+      "abi": "arm64-v8a",
+      "output": "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\.cxx\\Debug\\5636o6x6\\arm64-v8a\\libboca_headless_config.a",
+      "runtimeFiles": []
+    },
+    "boca_decoder_fdkaac::@6890427a1f51a3e7e1df": {
+      "artifactName": "boca_decoder_fdkaac",
+      "abi": "arm64-v8a",
+      "output": "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca_decoder_fdkaac.so",
+      "runtimeFiles": [
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca-1.0.so",
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libsmooth-0.9.so"
+      ]
+    },
+    "boca_tagger_flac::@6890427a1f51a3e7e1df": {
+      "artifactName": "boca_tagger_flac",
+      "abi": "arm64-v8a",
+      "output": "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca_tagger_flac.so",
+      "runtimeFiles": [
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca-1.0.so",
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libsmooth-0.9.so"
+      ]
+    },
+    "boca_dsp_resample::@6890427a1f51a3e7e1df": {
+      "artifactName": "boca_dsp_resample",
+      "abi": "arm64-v8a",
+      "output": "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca_dsp_resample.so",
+      "runtimeFiles": [
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca-1.0.so",
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libsmooth-0.9.so"
+      ]
+    },
+    "boca_tagger_vorbis::@6890427a1f51a3e7e1df": {
+      "artifactName": "boca_tagger_vorbis",
+      "abi": "arm64-v8a",
+      "output": "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca_tagger_vorbis.so",
+      "runtimeFiles": [
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca-1.0.so",
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libsmooth-0.9.so"
+      ]
+    },
+    "stage_codec_mpg123::@6890427a1f51a3e7e1df": {
+      "artifactName": "stage_codec_mpg123",
+      "abi": "arm64-v8a",
+      "runtimeFiles": []
+    },
+    "stage_codec_sndfile::@6890427a1f51a3e7e1df": {
+      "artifactName": "stage_codec_sndfile",
+      "abi": "arm64-v8a",
+      "runtimeFiles": []
+    },
+    "boca_decoder_sndfile::@6890427a1f51a3e7e1df": {
+      "artifactName": "boca_decoder_sndfile",
+      "abi": "arm64-v8a",
+      "output": "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca_decoder_sndfile.so",
+      "runtimeFiles": [
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca-1.0.so",
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libsmooth-0.9.so"
+      ]
+    },
+    "boca_encoder_opus::@6890427a1f51a3e7e1df": {
+      "artifactName": "boca_encoder_opus",
+      "abi": "arm64-v8a",
+      "output": "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca_encoder_opus.so",
+      "runtimeFiles": [
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca-1.0.so",
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libsmooth-0.9.so"
+      ]
+    },
+    "smooth_libiconv::@6890427a1f51a3e7e1df": {
+      "artifactName": "smooth_libiconv",
+      "abi": "arm64-v8a",
+      "output": "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\.cxx\\Debug\\5636o6x6\\arm64-v8a\\libsmooth_libiconv.a",
+      "runtimeFiles": []
+    },
+    "boca_encoder_sndfile_wave::@6890427a1f51a3e7e1df": {
+      "artifactName": "boca_encoder_sndfile_wave",
+      "abi": "arm64-v8a",
+      "output": "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca_encoder_sndfile_wave.so",
+      "runtimeFiles": [
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca-1.0.so",
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libsmooth-0.9.so"
+      ]
+    },
+    "smooth_libpng::@6890427a1f51a3e7e1df": {
+      "artifactName": "smooth_libpng",
+      "abi": "arm64-v8a",
+      "output": "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\.cxx\\Debug\\5636o6x6\\arm64-v8a\\libsmooth_libpng.a",
+      "runtimeFiles": []
+    },
+    "boca_decoder_mad::@6890427a1f51a3e7e1df": {
+      "artifactName": "boca_decoder_mad",
+      "abi": "arm64-v8a",
+      "output": "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca_decoder_mad.so",
+      "runtimeFiles": [
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca-1.0.so",
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libsmooth-0.9.so"
+      ]
+    },
+    "boca_tagger_mp4::@6890427a1f51a3e7e1df": {
+      "artifactName": "boca_tagger_mp4",
+      "abi": "arm64-v8a",
+      "output": "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca_tagger_mp4.so",
+      "runtimeFiles": [
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca-1.0.so",
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libsmooth-0.9.so"
+      ]
+    },
+    "boca_decoder_opus::@6890427a1f51a3e7e1df": {
+      "artifactName": "boca_decoder_opus",
+      "abi": "arm64-v8a",
+      "output": "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca_decoder_opus.so",
+      "runtimeFiles": [
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca-1.0.so",
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libsmooth-0.9.so"
+      ]
+    },
+    "freac_jni::@6890427a1f51a3e7e1df": {
+      "artifactName": "freac_jni",
+      "abi": "arm64-v8a",
+      "output": "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libfreac_jni.so",
+      "runtimeFiles": [
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca-1.0.so",
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libsmooth-0.9.so"
+      ]
+    },
+    "stage_codec_fdk-aac::@6890427a1f51a3e7e1df": {
+      "artifactName": "stage_codec_fdk-aac",
+      "abi": "arm64-v8a",
+      "runtimeFiles": []
+    },
+    "stage_codec_vorbisenc::@6890427a1f51a3e7e1df": {
+      "artifactName": "stage_codec_vorbisenc",
+      "abi": "arm64-v8a",
+      "runtimeFiles": []
+    },
+    "boca_encoder_flac::@6890427a1f51a3e7e1df": {
+      "artifactName": "boca_encoder_flac",
+      "abi": "arm64-v8a",
+      "output": "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca_encoder_flac.so",
+      "runtimeFiles": [
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca-1.0.so",
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libsmooth-0.9.so"
+      ]
+    },
+    "boca_decoder_speex::@6890427a1f51a3e7e1df": {
+      "artifactName": "boca_decoder_speex",
+      "abi": "arm64-v8a",
+      "output": "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca_decoder_speex.so",
+      "runtimeFiles": [
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca-1.0.so",
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libsmooth-0.9.so"
+      ]
+    },
+    "freac_core::@6890427a1f51a3e7e1df": {
+      "artifactName": "freac_core",
+      "abi": "arm64-v8a",
+      "output": "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\.cxx\\Debug\\5636o6x6\\arm64-v8a\\libfreac_core.a",
+      "runtimeFiles": []
+    },
+    "stage_codec_ogg::@6890427a1f51a3e7e1df": {
+      "artifactName": "stage_codec_ogg",
+      "abi": "arm64-v8a",
+      "runtimeFiles": []
+    },
+    "boca_decoder_lame::@6890427a1f51a3e7e1df": {
+      "artifactName": "boca_decoder_lame",
+      "abi": "arm64-v8a",
+      "output": "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca_decoder_lame.so",
+      "runtimeFiles": [
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca-1.0.so",
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libsmooth-0.9.so"
+      ]
+    },
+    "boca_encoder_speex::@6890427a1f51a3e7e1df": {
+      "artifactName": "boca_encoder_speex",
+      "abi": "arm64-v8a",
+      "output": "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca_encoder_speex.so",
+      "runtimeFiles": [
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca-1.0.so",
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libsmooth-0.9.so"
+      ]
+    },
+    "boca_decoder_faad2::@6890427a1f51a3e7e1df": {
+      "artifactName": "boca_decoder_faad2",
+      "abi": "arm64-v8a",
+      "output": "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca_decoder_faad2.so",
+      "runtimeFiles": [
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libboca-1.0.so",
+        "C:\\Users\\mocri\\Downloads\\Project\\freac-android\\android\\app\\build\\intermediates\\cxx\\Debug\\5636o6x6\\obj\\arm64-v8a\\libsmooth-0.9.so"
+      ]
+    }
+  }
+}

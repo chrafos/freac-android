@@ -1,0 +1,13 @@
+prefix=C:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a
+exec_prefix=${prefix}
+libdir=C:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/lib
+includedir=C:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/include
+
+Name: sndfile
+Description: A library for reading and writing audio files
+Requires:
+Requires.private: flac ogg vorbis vorbisenc opus libmpg123
+Version: 1.2.2
+Libs: -L${libdir} -lsndfile
+Libs.private: -lmp3lame
+Cflags: -I${includedir}

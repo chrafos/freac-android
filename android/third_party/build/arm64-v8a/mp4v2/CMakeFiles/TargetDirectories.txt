@@ -1,0 +1,17 @@
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/mp4v2/CMakeFiles/mp4v2.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/mp4v2/CMakeFiles/util.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/mp4v2/CMakeFiles/mp4art.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/mp4v2/CMakeFiles/mp4chaps.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/mp4v2/CMakeFiles/mp4extract.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/mp4v2/CMakeFiles/mp4file.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/mp4v2/CMakeFiles/mp4info.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/mp4v2/CMakeFiles/mp4subtitle.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/mp4v2/CMakeFiles/mp4tags.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/mp4v2/CMakeFiles/mp4track.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/mp4v2/CMakeFiles/mp4trackdump.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/mp4v2/CMakeFiles/edit_cache.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/mp4v2/CMakeFiles/rebuild_cache.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/mp4v2/CMakeFiles/list_install_components.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/mp4v2/CMakeFiles/install.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/mp4v2/CMakeFiles/install/local.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/mp4v2/CMakeFiles/install/strip.dir

@@ -1,0 +1,13 @@
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/include/vorbis/codec.h
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/include/vorbis/vorbisenc.h
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/include/vorbis/vorbisfile.h
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/lib/libvorbis.so
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/lib/libvorbisenc.so
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/lib/libvorbisfile.so
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/lib/cmake/Vorbis/VorbisTargets.cmake
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/lib/cmake/Vorbis/VorbisTargets-release.cmake
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/lib/cmake/Vorbis/VorbisConfig.cmake
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/lib/cmake/Vorbis/VorbisConfigVersion.cmake
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/lib/pkgconfig/vorbis.pc
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/lib/pkgconfig/vorbisenc.pc
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/lib/pkgconfig/vorbisfile.pc

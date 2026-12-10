@@ -1,0 +1,9 @@
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/fdk-aac/CMakeFiles/fdk-aac.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/fdk-aac/CMakeFiles/package.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/fdk-aac/CMakeFiles/package_source.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/fdk-aac/CMakeFiles/edit_cache.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/fdk-aac/CMakeFiles/rebuild_cache.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/fdk-aac/CMakeFiles/list_install_components.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/fdk-aac/CMakeFiles/install.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/fdk-aac/CMakeFiles/install/local.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/fdk-aac/CMakeFiles/install/strip.dir

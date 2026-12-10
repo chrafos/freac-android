@@ -1,0 +1,4 @@
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/lib/libogg.so
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/include/ogg/config_types.h
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/include/ogg/ogg.h
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/include/ogg/os_types.h

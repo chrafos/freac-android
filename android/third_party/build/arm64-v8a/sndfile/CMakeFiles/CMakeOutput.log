@@ -1,0 +1,582 @@
+The target system is: Android - 1 - aarch64
+The host system is: Windows - 10.0.26300 - AMD64
+Compiling the C compiler identification source file "CMakeCCompilerId.c" succeeded.
+Compiler: C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/bin/clang.exe 
+Build flags: -g;-DANDROID;-fdata-sections;-ffunction-sections;-funwind-tables;-fstack-protector-strong;-no-canonical-prefixes;-D__BIONIC_NO_PAGE_SIZE_MACRO;-D_FORTIFY_SOURCE=2;-Wformat;-Werror=format-security;-O3;-march=armv8-a+simd;-ffunction-sections;-fdata-sections;-D_FILE_OFFSET_BITS=64;-IC:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/include
+Id flags: -c;--target=aarch64-none-linux-android26 
+
+The output was:
+0
+
+
+Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CMakeCCompilerId.o"
+
+The C compiler identification is Clang, found in "C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/3.22.1-g37088a8-dirty/CompilerIdC/CMakeCCompilerId.o"
+
+Compiling the CXX compiler identification source file "CMakeCXXCompilerId.cpp" succeeded.
+Compiler: C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/bin/clang++.exe 
+Build flags: -g;-DANDROID;-fdata-sections;-ffunction-sections;-funwind-tables;-fstack-protector-strong;-no-canonical-prefixes;-D__BIONIC_NO_PAGE_SIZE_MACRO;-D_FORTIFY_SOURCE=2;-Wformat;-Werror=format-security;;-O3;-march=armv8-a+simd;-ffunction-sections;-fdata-sections;-D_FILE_OFFSET_BITS=64;-IC:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/include
+Id flags: -c;--target=aarch64-none-linux-android26 
+
+The output was:
+0
+
+
+Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "CMakeCXXCompilerId.o"
+
+The CXX compiler identification is Clang, found in "C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/3.22.1-g37088a8-dirty/CompilerIdCXX/CMakeCXXCompilerId.o"
+
+Detecting C compiler ABI info compiled with the following output:
+Change Dir: C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/CMakeTmp
+
+Run Build Command(s):C:/Users/mocri/Downloads/App/android-sdk/cmake/3.22.1/bin/ninja.exe cmTC_ad978 && [1/2] Building C object CMakeFiles/cmTC_ad978.dir/CMakeCCompilerABI.c.o
+Android (12027248, based on r522817) clang version 18.0.1 (https://android.googlesource.com/toolchain/llvm-project d8003a456d14a3deb8054cdaa529ffbf02d9b262)
+Target: aarch64-none-linux-android26
+Thread model: posix
+InstalledDir: C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/bin
+ (in-process)
+ "C:\\Users\\mocri\\Downloads\\App\\android-ndk-r27\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang.exe" -cc1 -triple aarch64-none-linux-android26 -emit-obj -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name CMakeCCompilerABI.c -mrelocation-model pic -pic-level 2 -pic-is-pie -mframe-pointer=non-leaf -ffp-contract=on -fno-rounding-math -mconstructor-aliases -funwind-tables=2 -target-cpu generic -target-feature +v8a -target-feature +neon -target-feature +fix-cortex-a53-835769 -target-abi aapcs -debug-info-kind=constructor -dwarf-version=4 -debugger-tuning=gdb -fdebug-compilation-dir=C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/CMakeTmp -v -ffunction-sections -fdata-sections -fcoverage-compilation-dir=C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/CMakeTmp -resource-dir "C:\\Users\\mocri\\Downloads\\App\\android-ndk-r27\\toolchains\\llvm\\prebuilt\\windows-x86_64/lib/clang/18" -dependency-file "CMakeFiles\\cmTC_ad978.dir\\CMakeCCompilerABI.c.o.d" -MT CMakeFiles/cmTC_ad978.dir/CMakeCCompilerABI.c.o -sys-header-deps -D ANDROID -D __BIONIC_NO_PAGE_SIZE_MACRO -D _FORTIFY_SOURCE=2 -D _FILE_OFFSET_BITS=64 -I C:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/include -isysroot C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot -internal-isystem "C:\\Users\\mocri\\Downloads\\App\\android-ndk-r27\\toolchains\\llvm\\prebuilt\\windows-x86_64/lib/clang/18/include" -internal-isystem C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/local/include -internal-externc-isystem C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/aarch64-linux-android -internal-externc-isystem C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/include -internal-externc-isystem C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include -O3 -Wformat -ferror-limit 19 -femulated-tls -stack-protector 2 -fno-signed-char -fgnuc-version=4.2.1 -vectorize-loops -vectorize-slp -target-feature +outline-atomics -D__GCC_HAVE_DWARF2_CFI_ASM=1 -o CMakeFiles/cmTC_ad978.dir/CMakeCCompilerABI.c.o -x c C:/Users/mocri/Downloads/App/android-sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeCCompilerABI.c
+clang -cc1 version 18.0.1 based upon LLVM 18.0.1 default target x86_64-w64-windows-gnu
+ignoring nonexistent directory "C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/local/include"
+ignoring nonexistent directory "C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/include"
+#include "..." search starts here:
+#include <...> search starts here:
+ C:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/include
+ C:\Users\mocri\Downloads\App\android-ndk-r27\toolchains\llvm\prebuilt\windows-x86_64/lib/clang/18/include
+ C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/aarch64-linux-android
+ C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include
+End of search list.
+[2/2] Linking C executable cmTC_ad978
+Android (12027248, based on r522817) clang version 18.0.1 (https://android.googlesource.com/toolchain/llvm-project d8003a456d14a3deb8054cdaa529ffbf02d9b262)
+Target: aarch64-none-linux-android26
+Thread model: posix
+InstalledDir: C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/bin
+ "C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/bin/ld.lld" --sysroot=C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot -EL --fix-cortex-a53-843419 -z now -z relro -z max-page-size=4096 --hash-style=gnu --eh-frame-hdr -m aarch64linux -pie -dynamic-linker /system/bin/linker64 -o cmTC_ad978 C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android/26/crtbegin_dynamic.o "-LC:\\Users\\mocri\\Downloads\\App\\android-ndk-r27\\toolchains\\llvm\\prebuilt\\windows-x86_64/lib/clang/18/lib/linux/aarch64" -LC:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android/26 -LC:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android -LC:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib --build-id=sha1 --no-rosegment --no-undefined-version --fatal-warnings --no-undefined CMakeFiles/cmTC_ad978.dir/CMakeCCompilerABI.c.o "C:\\Users\\mocri\\Downloads\\App\\android-ndk-r27\\toolchains\\llvm\\prebuilt\\windows-x86_64/lib/clang/18/lib/linux/libclang_rt.builtins-aarch64-android.a" -l:libunwind.a -ldl -lc "C:\\Users\\mocri\\Downloads\\App\\android-ndk-r27\\toolchains\\llvm\\prebuilt\\windows-x86_64/lib/clang/18/lib/linux/libclang_rt.builtins-aarch64-android.a" -l:libunwind.a -ldl C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android/26/crtend_android.o
+
+
+
+Parsed C implicit include dir info from above output: rv=done
+  found start of include info
+  found start of implicit include info
+    add: [C:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/include]
+    add: [C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include]
+    add: [C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/aarch64-linux-android]
+    add: [C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include]
+  end of search list found
+  collapse include dir [C:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/include] ==> [C:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/include]
+  collapse include dir [C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include] ==> [C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include]
+  collapse include dir [C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/aarch64-linux-android] ==> [C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/aarch64-linux-android]
+  collapse include dir [C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include] ==> [C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include]
+  implicit include dirs: [C:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/include;C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include;C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/aarch64-linux-android;C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include]
+
+
+Parsed C implicit link information from above output:
+  link line regex: [^( *|.*[/\])(ld\.lld\.exe|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\]+-)?ld|collect2)[^/\]*( |$)]
+  ignore line: [Change Dir: C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/CMakeTmp]
+  ignore line: []
+  ignore line: [Run Build Command(s):C:/Users/mocri/Downloads/App/android-sdk/cmake/3.22.1/bin/ninja.exe cmTC_ad978 && [1/2] Building C object CMakeFiles/cmTC_ad978.dir/CMakeCCompilerABI.c.o]
+  ignore line: [Android (12027248  based on r522817) clang version 18.0.1 (https://android.googlesource.com/toolchain/llvm-project d8003a456d14a3deb8054cdaa529ffbf02d9b262)]
+  ignore line: [Target: aarch64-none-linux-android26]
+  ignore line: [Thread model: posix]
+  ignore line: [InstalledDir: C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/bin]
+  ignore line: [ (in-process)]
+  ignore line: [ "C:\\Users\\mocri\\Downloads\\App\\android-ndk-r27\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang.exe" -cc1 -triple aarch64-none-linux-android26 -emit-obj -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name CMakeCCompilerABI.c -mrelocation-model pic -pic-level 2 -pic-is-pie -mframe-pointer=non-leaf -ffp-contract=on -fno-rounding-math -mconstructor-aliases -funwind-tables=2 -target-cpu generic -target-feature +v8a -target-feature +neon -target-feature +fix-cortex-a53-835769 -target-abi aapcs -debug-info-kind=constructor -dwarf-version=4 -debugger-tuning=gdb -fdebug-compilation-dir=C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/CMakeTmp -v -ffunction-sections -fdata-sections -fcoverage-compilation-dir=C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/CMakeTmp -resource-dir "C:\\Users\\mocri\\Downloads\\App\\android-ndk-r27\\toolchains\\llvm\\prebuilt\\windows-x86_64/lib/clang/18" -dependency-file "CMakeFiles\\cmTC_ad978.dir\\CMakeCCompilerABI.c.o.d" -MT CMakeFiles/cmTC_ad978.dir/CMakeCCompilerABI.c.o -sys-header-deps -D ANDROID -D __BIONIC_NO_PAGE_SIZE_MACRO -D _FORTIFY_SOURCE=2 -D _FILE_OFFSET_BITS=64 -I C:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/include -isysroot C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot -internal-isystem "C:\\Users\\mocri\\Downloads\\App\\android-ndk-r27\\toolchains\\llvm\\prebuilt\\windows-x86_64/lib/clang/18/include" -internal-isystem C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/local/include -internal-externc-isystem C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/aarch64-linux-android -internal-externc-isystem C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/include -internal-externc-isystem C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include -O3 -Wformat -ferror-limit 19 -femulated-tls -stack-protector 2 -fno-signed-char -fgnuc-version=4.2.1 -vectorize-loops -vectorize-slp -target-feature +outline-atomics -D__GCC_HAVE_DWARF2_CFI_ASM=1 -o CMakeFiles/cmTC_ad978.dir/CMakeCCompilerABI.c.o -x c C:/Users/mocri/Downloads/App/android-sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeCCompilerABI.c]
+  ignore line: [clang -cc1 version 18.0.1 based upon LLVM 18.0.1 default target x86_64-w64-windows-gnu]
+  ignore line: [ignoring nonexistent directory "C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/local/include"]
+  ignore line: [ignoring nonexistent directory "C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/include"]
+  ignore line: [#include "..." search starts here:]
+  ignore line: [#include <...> search starts here:]
+  ignore line: [ C:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/include]
+  ignore line: [ C:\Users\mocri\Downloads\App\android-ndk-r27\toolchains\llvm\prebuilt\windows-x86_64/lib/clang/18/include]
+  ignore line: [ C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/aarch64-linux-android]
+  ignore line: [ C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include]
+  ignore line: [End of search list.]
+  ignore line: [[2/2] Linking C executable cmTC_ad978]
+  ignore line: [Android (12027248  based on r522817) clang version 18.0.1 (https://android.googlesource.com/toolchain/llvm-project d8003a456d14a3deb8054cdaa529ffbf02d9b262)]
+  ignore line: [Target: aarch64-none-linux-android26]
+  ignore line: [Thread model: posix]
+  ignore line: [InstalledDir: C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/bin]
+  link line: [ "C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/bin/ld.lld" --sysroot=C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot -EL --fix-cortex-a53-843419 -z now -z relro -z max-page-size=4096 --hash-style=gnu --eh-frame-hdr -m aarch64linux -pie -dynamic-linker /system/bin/linker64 -o cmTC_ad978 C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android/26/crtbegin_dynamic.o "-LC:\\Users\\mocri\\Downloads\\App\\android-ndk-r27\\toolchains\\llvm\\prebuilt\\windows-x86_64/lib/clang/18/lib/linux/aarch64" -LC:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android/26 -LC:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android -LC:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib --build-id=sha1 --no-rosegment --no-undefined-version --fatal-warnings --no-undefined CMakeFiles/cmTC_ad978.dir/CMakeCCompilerABI.c.o "C:\\Users\\mocri\\Downloads\\App\\android-ndk-r27\\toolchains\\llvm\\prebuilt\\windows-x86_64/lib/clang/18/lib/linux/libclang_rt.builtins-aarch64-android.a" -l:libunwind.a -ldl -lc "C:\\Users\\mocri\\Downloads\\App\\android-ndk-r27\\toolchains\\llvm\\prebuilt\\windows-x86_64/lib/clang/18/lib/linux/libclang_rt.builtins-aarch64-android.a" -l:libunwind.a -ldl C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android/26/crtend_android.o]
+    arg [C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/bin/ld.lld] ==> ignore
+    arg [--sysroot=C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot] ==> ignore
+    arg [-EL] ==> ignore
+    arg [--fix-cortex-a53-843419] ==> ignore
+    arg [-znow] ==> ignore
+    arg [-zrelro] ==> ignore
+    arg [-zmax-page-size=4096] ==> ignore
+    arg [--hash-style=gnu] ==> ignore
+    arg [--eh-frame-hdr] ==> ignore
+    arg [-m] ==> ignore
+    arg [aarch64linux] ==> ignore
+    arg [-pie] ==> ignore
+    arg [-dynamic-linker] ==> ignore
+    arg [/system/bin/linker64] ==> ignore
+    arg [-o] ==> ignore
+    arg [cmTC_ad978] ==> ignore
+    arg [C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android/26/crtbegin_dynamic.o] ==> obj [C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android/26/crtbegin_dynamic.o]
+    arg [-LC:\\Users\\mocri\\Downloads\\App\\android-ndk-r27\\toolchains\\llvm\\prebuilt\\windows-x86_64/lib/clang/18/lib/linux/aarch64] ==> dir [C:\\Users\\mocri\\Downloads\\App\\android-ndk-r27\\toolchains\\llvm\\prebuilt\\windows-x86_64/lib/clang/18/lib/linux/aarch64]
+    arg [-LC:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android/26] ==> dir [C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android/26]
+    arg [-LC:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android] ==> dir [C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android]
+    arg [-LC:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib] ==> dir [C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib]
+    arg [--build-id=sha1] ==> ignore
+    arg [--no-rosegment] ==> ignore
+    arg [--no-undefined-version] ==> ignore
+    arg [--fatal-warnings] ==> ignore
+    arg [--no-undefined] ==> ignore
+    arg [CMakeFiles/cmTC_ad978.dir/CMakeCCompilerABI.c.o] ==> ignore
+    arg [C:\\Users\\mocri\\Downloads\\App\\android-ndk-r27\\toolchains\\llvm\\prebuilt\\windows-x86_64/lib/clang/18/lib/linux/libclang_rt.builtins-aarch64-android.a] ==> lib [C:\\Users\\mocri\\Downloads\\App\\android-ndk-r27\\toolchains\\llvm\\prebuilt\\windows-x86_64/lib/clang/18/lib/linux/libclang_rt.builtins-aarch64-android.a]
+    arg [-l:libunwind.a] ==> lib [-l:libunwind.a]
+    arg [-ldl] ==> lib [dl]
+    arg [-lc] ==> lib [c]
+    arg [C:\\Users\\mocri\\Downloads\\App\\android-ndk-r27\\toolchains\\llvm\\prebuilt\\windows-x86_64/lib/clang/18/lib/linux/libclang_rt.builtins-aarch64-android.a] ==> lib [C:\\Users\\mocri\\Downloads\\App\\android-ndk-r27\\toolchains\\llvm\\prebuilt\\windows-x86_64/lib/clang/18/lib/linux/libclang_rt.builtins-aarch64-android.a]
+    arg [-l:libunwind.a] ==> lib [-l:libunwind.a]
+    arg [-ldl] ==> lib [dl]
+    arg [C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android/26/crtend_android.o] ==> obj [C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android/26/crtend_android.o]
+  remove lib [C:\\Users\\mocri\\Downloads\\App\\android-ndk-r27\\toolchains\\llvm\\prebuilt\\windows-x86_64/lib/clang/18/lib/linux/libclang_rt.builtins-aarch64-android.a]
+  remove lib [C:\\Users\\mocri\\Downloads\\App\\android-ndk-r27\\toolchains\\llvm\\prebuilt\\windows-x86_64/lib/clang/18/lib/linux/libclang_rt.builtins-aarch64-android.a]
+  collapse library dir [C:\\Users\\mocri\\Downloads\\App\\android-ndk-r27\\toolchains\\llvm\\prebuilt\\windows-x86_64/lib/clang/18/lib/linux/aarch64] ==> [C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/lib/linux/aarch64]
+  collapse library dir [C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android/26] ==> [C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android/26]
+  collapse library dir [C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android] ==> [C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android]
+  collapse library dir [C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib] ==> [C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib]
+  implicit libs: [-l:libunwind.a;dl;c;-l:libunwind.a;dl]
+  implicit objs: [C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android/26/crtbegin_dynamic.o;C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android/26/crtend_android.o]
+  implicit dirs: [C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/lib/linux/aarch64;C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android/26;C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android;C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib]
+  implicit fwks: []
+
+
+Detecting CXX compiler ABI info compiled with the following output:
+Change Dir: C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/CMakeTmp
+
+Run Build Command(s):C:/Users/mocri/Downloads/App/android-sdk/cmake/3.22.1/bin/ninja.exe cmTC_a189f && [1/2] Building CXX object CMakeFiles/cmTC_a189f.dir/CMakeCXXCompilerABI.cpp.o
+Android (12027248, based on r522817) clang version 18.0.1 (https://android.googlesource.com/toolchain/llvm-project d8003a456d14a3deb8054cdaa529ffbf02d9b262)
+Target: aarch64-none-linux-android26
+Thread model: posix
+InstalledDir: C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/bin
+ (in-process)
+ "C:\\Users\\mocri\\Downloads\\App\\android-ndk-r27\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang++.exe" -cc1 -triple aarch64-none-linux-android26 -emit-obj -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name CMakeCXXCompilerABI.cpp -mrelocation-model pic -pic-level 2 -pic-is-pie -mframe-pointer=non-leaf -ffp-contract=on -fno-rounding-math -mconstructor-aliases -funwind-tables=2 -target-cpu generic -target-feature +v8a -target-feature +neon -target-feature +fix-cortex-a53-835769 -target-abi aapcs -debug-info-kind=constructor -dwarf-version=4 -debugger-tuning=gdb -fdebug-compilation-dir=C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/CMakeTmp -v -ffunction-sections -fdata-sections -fcoverage-compilation-dir=C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/CMakeTmp -resource-dir "C:\\Users\\mocri\\Downloads\\App\\android-ndk-r27\\toolchains\\llvm\\prebuilt\\windows-x86_64/lib/clang/18" -dependency-file "CMakeFiles\\cmTC_a189f.dir\\CMakeCXXCompilerABI.cpp.o.d" -MT CMakeFiles/cmTC_a189f.dir/CMakeCXXCompilerABI.cpp.o -sys-header-deps -D ANDROID -D __BIONIC_NO_PAGE_SIZE_MACRO -D _FORTIFY_SOURCE=2 -D _FILE_OFFSET_BITS=64 -I C:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/include -isysroot C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot -internal-isystem C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1 -internal-isystem "C:\\Users\\mocri\\Downloads\\App\\android-ndk-r27\\toolchains\\llvm\\prebuilt\\windows-x86_64/lib/clang/18/include" -internal-isystem C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/local/include -internal-externc-isystem C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/aarch64-linux-android -internal-externc-isystem C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/include -internal-externc-isystem C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include -O3 -Wformat -fdeprecated-macro -ferror-limit 19 -femulated-tls -stack-protector 2 -fno-signed-char -fgnuc-version=4.2.1 -fcxx-exceptions -fexceptions -vectorize-loops -vectorize-slp -target-feature +outline-atomics -D__GCC_HAVE_DWARF2_CFI_ASM=1 -o CMakeFiles/cmTC_a189f.dir/CMakeCXXCompilerABI.cpp.o -x c++ C:/Users/mocri/Downloads/App/android-sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeCXXCompilerABI.cpp
+clang -cc1 version 18.0.1 based upon LLVM 18.0.1 default target x86_64-w64-windows-gnu
+ignoring nonexistent directory "C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/local/include"
+ignoring nonexistent directory "C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/include"
+#include "..." search starts here:
+#include <...> search starts here:
+ C:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/include
+ C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1
+ C:\Users\mocri\Downloads\App\android-ndk-r27\toolchains\llvm\prebuilt\windows-x86_64/lib/clang/18/include
+ C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/aarch64-linux-android
+ C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include
+End of search list.
+[2/2] Linking CXX executable cmTC_a189f
+Android (12027248, based on r522817) clang version 18.0.1 (https://android.googlesource.com/toolchain/llvm-project d8003a456d14a3deb8054cdaa529ffbf02d9b262)
+Target: aarch64-none-linux-android26
+Thread model: posix
+InstalledDir: C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/bin
+ "C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/bin/ld.lld" --sysroot=C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot -EL --fix-cortex-a53-843419 -z now -z relro -z max-page-size=4096 --hash-style=gnu --eh-frame-hdr -m aarch64linux -pie -dynamic-linker /system/bin/linker64 -o cmTC_a189f C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android/26/crtbegin_dynamic.o "-LC:\\Users\\mocri\\Downloads\\App\\android-ndk-r27\\toolchains\\llvm\\prebuilt\\windows-x86_64/lib/clang/18/lib/linux/aarch64" -LC:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android/26 -LC:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android -LC:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib --build-id=sha1 --no-rosegment --no-undefined-version --fatal-warnings --no-undefined CMakeFiles/cmTC_a189f.dir/CMakeCXXCompilerABI.cpp.o -Bstatic -lc++ -Bdynamic -lm "C:\\Users\\mocri\\Downloads\\App\\android-ndk-r27\\toolchains\\llvm\\prebuilt\\windows-x86_64/lib/clang/18/lib/linux/libclang_rt.builtins-aarch64-android.a" -l:libunwind.a -ldl -lc "C:\\Users\\mocri\\Downloads\\App\\android-ndk-r27\\toolchains\\llvm\\prebuilt\\windows-x86_64/lib/clang/18/lib/linux/libclang_rt.builtins-aarch64-android.a" -l:libunwind.a -ldl C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android/26/crtend_android.o
+
+
+
+Parsed CXX implicit include dir info from above output: rv=done
+  found start of include info
+  found start of implicit include info
+    add: [C:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/include]
+    add: [C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1]
+    add: [C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include]
+    add: [C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/aarch64-linux-android]
+    add: [C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include]
+  end of search list found
+  collapse include dir [C:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/include] ==> [C:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/include]
+  collapse include dir [C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1] ==> [C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1]
+  collapse include dir [C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include] ==> [C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include]
+  collapse include dir [C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/aarch64-linux-android] ==> [C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/aarch64-linux-android]
+  collapse include dir [C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include] ==> [C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include]
+  implicit include dirs: [C:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/include;C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1;C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include;C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/aarch64-linux-android;C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include]
+
+
+Parsed CXX implicit link information from above output:
+  link line regex: [^( *|.*[/\])(ld\.lld\.exe|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\]+-)?ld|collect2)[^/\]*( |$)]
+  ignore line: [Change Dir: C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/CMakeTmp]
+  ignore line: []
+  ignore line: [Run Build Command(s):C:/Users/mocri/Downloads/App/android-sdk/cmake/3.22.1/bin/ninja.exe cmTC_a189f && [1/2] Building CXX object CMakeFiles/cmTC_a189f.dir/CMakeCXXCompilerABI.cpp.o]
+  ignore line: [Android (12027248  based on r522817) clang version 18.0.1 (https://android.googlesource.com/toolchain/llvm-project d8003a456d14a3deb8054cdaa529ffbf02d9b262)]
+  ignore line: [Target: aarch64-none-linux-android26]
+  ignore line: [Thread model: posix]
+  ignore line: [InstalledDir: C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/bin]
+  ignore line: [ (in-process)]
+  ignore line: [ "C:\\Users\\mocri\\Downloads\\App\\android-ndk-r27\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang++.exe" -cc1 -triple aarch64-none-linux-android26 -emit-obj -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name CMakeCXXCompilerABI.cpp -mrelocation-model pic -pic-level 2 -pic-is-pie -mframe-pointer=non-leaf -ffp-contract=on -fno-rounding-math -mconstructor-aliases -funwind-tables=2 -target-cpu generic -target-feature +v8a -target-feature +neon -target-feature +fix-cortex-a53-835769 -target-abi aapcs -debug-info-kind=constructor -dwarf-version=4 -debugger-tuning=gdb -fdebug-compilation-dir=C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/CMakeTmp -v -ffunction-sections -fdata-sections -fcoverage-compilation-dir=C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/CMakeTmp -resource-dir "C:\\Users\\mocri\\Downloads\\App\\android-ndk-r27\\toolchains\\llvm\\prebuilt\\windows-x86_64/lib/clang/18" -dependency-file "CMakeFiles\\cmTC_a189f.dir\\CMakeCXXCompilerABI.cpp.o.d" -MT CMakeFiles/cmTC_a189f.dir/CMakeCXXCompilerABI.cpp.o -sys-header-deps -D ANDROID -D __BIONIC_NO_PAGE_SIZE_MACRO -D _FORTIFY_SOURCE=2 -D _FILE_OFFSET_BITS=64 -I C:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/include -isysroot C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot -internal-isystem C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1 -internal-isystem "C:\\Users\\mocri\\Downloads\\App\\android-ndk-r27\\toolchains\\llvm\\prebuilt\\windows-x86_64/lib/clang/18/include" -internal-isystem C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/local/include -internal-externc-isystem C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/aarch64-linux-android -internal-externc-isystem C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/include -internal-externc-isystem C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include -O3 -Wformat -fdeprecated-macro -ferror-limit 19 -femulated-tls -stack-protector 2 -fno-signed-char -fgnuc-version=4.2.1 -fcxx-exceptions -fexceptions -vectorize-loops -vectorize-slp -target-feature +outline-atomics -D__GCC_HAVE_DWARF2_CFI_ASM=1 -o CMakeFiles/cmTC_a189f.dir/CMakeCXXCompilerABI.cpp.o -x c++ C:/Users/mocri/Downloads/App/android-sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeCXXCompilerABI.cpp]
+  ignore line: [clang -cc1 version 18.0.1 based upon LLVM 18.0.1 default target x86_64-w64-windows-gnu]
+  ignore line: [ignoring nonexistent directory "C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/local/include"]
+  ignore line: [ignoring nonexistent directory "C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/include"]
+  ignore line: [#include "..." search starts here:]
+  ignore line: [#include <...> search starts here:]
+  ignore line: [ C:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/include]
+  ignore line: [ C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1]
+  ignore line: [ C:\Users\mocri\Downloads\App\android-ndk-r27\toolchains\llvm\prebuilt\windows-x86_64/lib/clang/18/include]
+  ignore line: [ C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/aarch64-linux-android]
+  ignore line: [ C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include]
+  ignore line: [End of search list.]
+  ignore line: [[2/2] Linking CXX executable cmTC_a189f]
+  ignore line: [Android (12027248  based on r522817) clang version 18.0.1 (https://android.googlesource.com/toolchain/llvm-project d8003a456d14a3deb8054cdaa529ffbf02d9b262)]
+  ignore line: [Target: aarch64-none-linux-android26]
+  ignore line: [Thread model: posix]
+  ignore line: [InstalledDir: C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/bin]
+  link line: [ "C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/bin/ld.lld" --sysroot=C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot -EL --fix-cortex-a53-843419 -z now -z relro -z max-page-size=4096 --hash-style=gnu --eh-frame-hdr -m aarch64linux -pie -dynamic-linker /system/bin/linker64 -o cmTC_a189f C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android/26/crtbegin_dynamic.o "-LC:\\Users\\mocri\\Downloads\\App\\android-ndk-r27\\toolchains\\llvm\\prebuilt\\windows-x86_64/lib/clang/18/lib/linux/aarch64" -LC:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android/26 -LC:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android -LC:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib --build-id=sha1 --no-rosegment --no-undefined-version --fatal-warnings --no-undefined CMakeFiles/cmTC_a189f.dir/CMakeCXXCompilerABI.cpp.o -Bstatic -lc++ -Bdynamic -lm "C:\\Users\\mocri\\Downloads\\App\\android-ndk-r27\\toolchains\\llvm\\prebuilt\\windows-x86_64/lib/clang/18/lib/linux/libclang_rt.builtins-aarch64-android.a" -l:libunwind.a -ldl -lc "C:\\Users\\mocri\\Downloads\\App\\android-ndk-r27\\toolchains\\llvm\\prebuilt\\windows-x86_64/lib/clang/18/lib/linux/libclang_rt.builtins-aarch64-android.a" -l:libunwind.a -ldl C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android/26/crtend_android.o]
+    arg [C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/bin/ld.lld] ==> ignore
+    arg [--sysroot=C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot] ==> ignore
+    arg [-EL] ==> ignore
+    arg [--fix-cortex-a53-843419] ==> ignore
+    arg [-znow] ==> ignore
+    arg [-zrelro] ==> ignore
+    arg [-zmax-page-size=4096] ==> ignore
+    arg [--hash-style=gnu] ==> ignore
+    arg [--eh-frame-hdr] ==> ignore
+    arg [-m] ==> ignore
+    arg [aarch64linux] ==> ignore
+    arg [-pie] ==> ignore
+    arg [-dynamic-linker] ==> ignore
+    arg [/system/bin/linker64] ==> ignore
+    arg [-o] ==> ignore
+    arg [cmTC_a189f] ==> ignore
+    arg [C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android/26/crtbegin_dynamic.o] ==> obj [C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android/26/crtbegin_dynamic.o]
+    arg [-LC:\\Users\\mocri\\Downloads\\App\\android-ndk-r27\\toolchains\\llvm\\prebuilt\\windows-x86_64/lib/clang/18/lib/linux/aarch64] ==> dir [C:\\Users\\mocri\\Downloads\\App\\android-ndk-r27\\toolchains\\llvm\\prebuilt\\windows-x86_64/lib/clang/18/lib/linux/aarch64]
+    arg [-LC:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android/26] ==> dir [C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android/26]
+    arg [-LC:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android] ==> dir [C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android]
+    arg [-LC:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib] ==> dir [C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib]
+    arg [--build-id=sha1] ==> ignore
+    arg [--no-rosegment] ==> ignore
+    arg [--no-undefined-version] ==> ignore
+    arg [--fatal-warnings] ==> ignore
+    arg [--no-undefined] ==> ignore
+    arg [CMakeFiles/cmTC_a189f.dir/CMakeCXXCompilerABI.cpp.o] ==> ignore
+    arg [-Bstatic] ==> search static
+    arg [-lc++] ==> lib [c++]
+    arg [-Bdynamic] ==> search dynamic
+    arg [-lm] ==> lib [m]
+    arg [C:\\Users\\mocri\\Downloads\\App\\android-ndk-r27\\toolchains\\llvm\\prebuilt\\windows-x86_64/lib/clang/18/lib/linux/libclang_rt.builtins-aarch64-android.a] ==> lib [C:\\Users\\mocri\\Downloads\\App\\android-ndk-r27\\toolchains\\llvm\\prebuilt\\windows-x86_64/lib/clang/18/lib/linux/libclang_rt.builtins-aarch64-android.a]
+    arg [-l:libunwind.a] ==> lib [-l:libunwind.a]
+    arg [-ldl] ==> lib [dl]
+    arg [-lc] ==> lib [c]
+    arg [C:\\Users\\mocri\\Downloads\\App\\android-ndk-r27\\toolchains\\llvm\\prebuilt\\windows-x86_64/lib/clang/18/lib/linux/libclang_rt.builtins-aarch64-android.a] ==> lib [C:\\Users\\mocri\\Downloads\\App\\android-ndk-r27\\toolchains\\llvm\\prebuilt\\windows-x86_64/lib/clang/18/lib/linux/libclang_rt.builtins-aarch64-android.a]
+    arg [-l:libunwind.a] ==> lib [-l:libunwind.a]
+    arg [-ldl] ==> lib [dl]
+    arg [C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android/26/crtend_android.o] ==> obj [C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android/26/crtend_android.o]
+  remove lib [C:\\Users\\mocri\\Downloads\\App\\android-ndk-r27\\toolchains\\llvm\\prebuilt\\windows-x86_64/lib/clang/18/lib/linux/libclang_rt.builtins-aarch64-android.a]
+  remove lib [C:\\Users\\mocri\\Downloads\\App\\android-ndk-r27\\toolchains\\llvm\\prebuilt\\windows-x86_64/lib/clang/18/lib/linux/libclang_rt.builtins-aarch64-android.a]
+  collapse library dir [C:\\Users\\mocri\\Downloads\\App\\android-ndk-r27\\toolchains\\llvm\\prebuilt\\windows-x86_64/lib/clang/18/lib/linux/aarch64] ==> [C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/lib/linux/aarch64]
+  collapse library dir [C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android/26] ==> [C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android/26]
+  collapse library dir [C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android] ==> [C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android]
+  collapse library dir [C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib] ==> [C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib]
+  implicit libs: [c++;m;-l:libunwind.a;dl;c;-l:libunwind.a;dl]
+  implicit objs: [C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android/26/crtbegin_dynamic.o;C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android/26/crtend_android.o]
+  implicit dirs: [C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/lib/linux/aarch64;C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android/26;C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android;C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib]
+  implicit fwks: []
+
+
+Determining if the include file sys/types.h exists passed with the following output:
+Change Dir: C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/CMakeTmp
+
+Run Build Command(s):C:/Users/mocri/Downloads/App/android-sdk/cmake/3.22.1/bin/ninja.exe cmTC_2454c && [1/2] Building C object CMakeFiles/cmTC_2454c.dir/CheckIncludeFile.c.o
+[2/2] Linking C executable cmTC_2454c
+
+
+
+Determining if the include file stdint.h exists passed with the following output:
+Change Dir: C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/CMakeTmp
+
+Run Build Command(s):C:/Users/mocri/Downloads/App/android-sdk/cmake/3.22.1/bin/ninja.exe cmTC_6a54d && [1/2] Building C object CMakeFiles/cmTC_6a54d.dir/CheckIncludeFile.c.o
+[2/2] Linking C executable cmTC_6a54d
+
+
+
+Determining if the include file stddef.h exists passed with the following output:
+Change Dir: C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/CMakeTmp
+
+Run Build Command(s):C:/Users/mocri/Downloads/App/android-sdk/cmake/3.22.1/bin/ninja.exe cmTC_ab0e6 && [1/2] Building C object CMakeFiles/cmTC_ab0e6.dir/CheckIncludeFile.c.o
+[2/2] Linking C executable cmTC_ab0e6
+
+
+
+Determining size of off_t passed with the following output:
+Change Dir: C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/CMakeTmp
+
+Run Build Command(s):C:/Users/mocri/Downloads/App/android-sdk/cmake/3.22.1/bin/ninja.exe cmTC_f120c && [1/2] Building C object CMakeFiles/cmTC_f120c.dir/SIZEOF_OFF_T.c.o
+[2/2] Linking C executable cmTC_f120c
+
+
+
+Determining if the include file byteswap.h exists passed with the following output:
+Change Dir: C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/CMakeTmp
+
+Run Build Command(s):C:/Users/mocri/Downloads/App/android-sdk/cmake/3.22.1/bin/ninja.exe cmTC_ef982 && [1/2] Building C object CMakeFiles/cmTC_ef982.dir/CheckIncludeFile.c.o
+[2/2] Linking C executable cmTC_ef982
+
+
+
+Determining if the include file dlfcn.h exists passed with the following output:
+Change Dir: C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/CMakeTmp
+
+Run Build Command(s):C:/Users/mocri/Downloads/App/android-sdk/cmake/3.22.1/bin/ninja.exe cmTC_63d5c && [1/2] Building C object CMakeFiles/cmTC_63d5c.dir/CheckIncludeFile.c.o
+[2/2] Linking C executable cmTC_63d5c
+
+
+
+Determining if the include file endian.h exists passed with the following output:
+Change Dir: C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/CMakeTmp
+
+Run Build Command(s):C:/Users/mocri/Downloads/App/android-sdk/cmake/3.22.1/bin/ninja.exe cmTC_39ed6 && [1/2] Building C object CMakeFiles/cmTC_39ed6.dir/CheckIncludeFile.c.o
+[2/2] Linking C executable cmTC_39ed6
+
+
+
+Determining if the include file inttypes.h exists passed with the following output:
+Change Dir: C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/CMakeTmp
+
+Run Build Command(s):C:/Users/mocri/Downloads/App/android-sdk/cmake/3.22.1/bin/ninja.exe cmTC_58203 && [1/2] Building C object CMakeFiles/cmTC_58203.dir/CheckIncludeFile.c.o
+[2/2] Linking C executable cmTC_58203
+
+
+
+Determining if the include file sys/time.h exists passed with the following output:
+Change Dir: C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/CMakeTmp
+
+Run Build Command(s):C:/Users/mocri/Downloads/App/android-sdk/cmake/3.22.1/bin/ninja.exe cmTC_91c8b && [1/2] Building C object CMakeFiles/cmTC_91c8b.dir/CheckIncludeFile.c.o
+[2/2] Linking C executable cmTC_91c8b
+
+
+
+Determining if the include file unistd.h exists passed with the following output:
+Change Dir: C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/CMakeTmp
+
+Run Build Command(s):C:/Users/mocri/Downloads/App/android-sdk/cmake/3.22.1/bin/ninja.exe cmTC_3cfc3 && [1/2] Building C object CMakeFiles/cmTC_3cfc3.dir/CheckIncludeFile.c.o
+[2/2] Linking C executable cmTC_3cfc3
+
+
+
+Determining if the include file stdbool.h exists passed with the following output:
+Change Dir: C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/CMakeTmp
+
+Run Build Command(s):C:/Users/mocri/Downloads/App/android-sdk/cmake/3.22.1/bin/ninja.exe cmTC_65a8a && [1/2] Building C object CMakeFiles/cmTC_65a8a.dir/CheckIncludeFile.c.o
+[2/2] Linking C executable cmTC_65a8a
+
+
+
+Determining size of int64_t passed with the following output:
+Change Dir: C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/CMakeTmp
+
+Run Build Command(s):C:/Users/mocri/Downloads/App/android-sdk/cmake/3.22.1/bin/ninja.exe cmTC_9a4ed && [1/2] Building C object CMakeFiles/cmTC_9a4ed.dir/SIZEOF_INT64_T.c.o
+[2/2] Linking C executable cmTC_9a4ed
+
+
+
+Determining size of long passed with the following output:
+Change Dir: C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/CMakeTmp
+
+Run Build Command(s):C:/Users/mocri/Downloads/App/android-sdk/cmake/3.22.1/bin/ninja.exe cmTC_e87f1 && [1/2] Building C object CMakeFiles/cmTC_e87f1.dir/SIZEOF_LONG.c.o
+[2/2] Linking C executable cmTC_e87f1
+
+
+
+Determining size of long long passed with the following output:
+Change Dir: C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/CMakeTmp
+
+Run Build Command(s):C:/Users/mocri/Downloads/App/android-sdk/cmake/3.22.1/bin/ninja.exe cmTC_fa511 && [1/2] Building C object CMakeFiles/cmTC_fa511.dir/SIZEOF_LONG_LONG.c.o
+[2/2] Linking C executable cmTC_fa511
+
+
+
+Determining size of ssize_t passed with the following output:
+Change Dir: C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/CMakeTmp
+
+Run Build Command(s):C:/Users/mocri/Downloads/App/android-sdk/cmake/3.22.1/bin/ninja.exe cmTC_fffc9 && [1/2] Building C object CMakeFiles/cmTC_fffc9.dir/SIZEOF_SSIZE_T.c.o
+[2/2] Linking C executable cmTC_fffc9
+
+
+
+Determining size of wchar_t passed with the following output:
+Change Dir: C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/CMakeTmp
+
+Run Build Command(s):C:/Users/mocri/Downloads/App/android-sdk/cmake/3.22.1/bin/ninja.exe cmTC_9b677 && [1/2] Building C object CMakeFiles/cmTC_9b677.dir/SIZEOF_WCHAR_T.c.o
+[2/2] Linking C executable cmTC_9b677
+
+
+
+Determining if the function floor exists in the m passed with the following output:
+Change Dir: C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/CMakeTmp
+
+Run Build Command(s):C:/Users/mocri/Downloads/App/android-sdk/cmake/3.22.1/bin/ninja.exe cmTC_b202a && [1/2] Building C object CMakeFiles/cmTC_b202a.dir/CheckFunctionExists.c.o
+C:/Users/mocri/Downloads/App/android-sdk/cmake/3.22.1/share/cmake-3.22/Modules/CheckFunctionExists.c:7:3: warning: incompatible redeclaration of library function 'floor' [-Wincompatible-library-redeclaration]
+    7 |   CHECK_FUNCTION_EXISTS(void);
+      |   ^
+<command line>:5:31: note: expanded from macro 'CHECK_FUNCTION_EXISTS'
+    5 | #define CHECK_FUNCTION_EXISTS floor
+      |                               ^
+C:/Users/mocri/Downloads/App/android-sdk/cmake/3.22.1/share/cmake-3.22/Modules/CheckFunctionExists.c:7:3: note: 'floor' is a builtin with type 'double (double)'
+<command line>:5:31: note: expanded from macro 'CHECK_FUNCTION_EXISTS'
+    5 | #define CHECK_FUNCTION_EXISTS floor
+      |                               ^
+1 warning generated.
+[2/2] Linking C executable cmTC_b202a
+
+
+
+Determining if the function fstat exists passed with the following output:
+Change Dir: C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/CMakeTmp
+
+Run Build Command(s):C:/Users/mocri/Downloads/App/android-sdk/cmake/3.22.1/bin/ninja.exe cmTC_505b1 && [1/2] Building C object CMakeFiles/cmTC_505b1.dir/CheckFunctionExists.c.o
+[2/2] Linking C executable cmTC_505b1
+
+
+
+Determining if the function fstat64 exists passed with the following output:
+Change Dir: C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/CMakeTmp
+
+Run Build Command(s):C:/Users/mocri/Downloads/App/android-sdk/cmake/3.22.1/bin/ninja.exe cmTC_078a0 && [1/2] Building C object CMakeFiles/cmTC_078a0.dir/CheckFunctionExists.c.o
+[2/2] Linking C executable cmTC_078a0
+
+
+
+Determining if the function gettimeofday exists passed with the following output:
+Change Dir: C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/CMakeTmp
+
+Run Build Command(s):C:/Users/mocri/Downloads/App/android-sdk/cmake/3.22.1/bin/ninja.exe cmTC_816df && [1/2] Building C object CMakeFiles/cmTC_816df.dir/CheckFunctionExists.c.o
+[2/2] Linking C executable cmTC_816df
+
+
+
+Determining if the function gmtime exists passed with the following output:
+Change Dir: C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/CMakeTmp
+
+Run Build Command(s):C:/Users/mocri/Downloads/App/android-sdk/cmake/3.22.1/bin/ninja.exe cmTC_627a2 && [1/2] Building C object CMakeFiles/cmTC_627a2.dir/CheckFunctionExists.c.o
+[2/2] Linking C executable cmTC_627a2
+
+
+
+Determining if the function gmtime_r exists passed with the following output:
+Change Dir: C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/CMakeTmp
+
+Run Build Command(s):C:/Users/mocri/Downloads/App/android-sdk/cmake/3.22.1/bin/ninja.exe cmTC_3669e && [1/2] Building C object CMakeFiles/cmTC_3669e.dir/CheckFunctionExists.c.o
+[2/2] Linking C executable cmTC_3669e
+
+
+
+Determining if the function localtime exists passed with the following output:
+Change Dir: C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/CMakeTmp
+
+Run Build Command(s):C:/Users/mocri/Downloads/App/android-sdk/cmake/3.22.1/bin/ninja.exe cmTC_6fdce && [1/2] Building C object CMakeFiles/cmTC_6fdce.dir/CheckFunctionExists.c.o
+[2/2] Linking C executable cmTC_6fdce
+
+
+
+Determining if the function localtime_r exists passed with the following output:
+Change Dir: C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/CMakeTmp
+
+Run Build Command(s):C:/Users/mocri/Downloads/App/android-sdk/cmake/3.22.1/bin/ninja.exe cmTC_578a9 && [1/2] Building C object CMakeFiles/cmTC_578a9.dir/CheckFunctionExists.c.o
+[2/2] Linking C executable cmTC_578a9
+
+
+
+Determining if the function lseek exists passed with the following output:
+Change Dir: C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/CMakeTmp
+
+Run Build Command(s):C:/Users/mocri/Downloads/App/android-sdk/cmake/3.22.1/bin/ninja.exe cmTC_7f502 && [1/2] Building C object CMakeFiles/cmTC_7f502.dir/CheckFunctionExists.c.o
+[2/2] Linking C executable cmTC_7f502
+
+
+
+Determining if the function open exists passed with the following output:
+Change Dir: C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/CMakeTmp
+
+Run Build Command(s):C:/Users/mocri/Downloads/App/android-sdk/cmake/3.22.1/bin/ninja.exe cmTC_d13a4 && [1/2] Building C object CMakeFiles/cmTC_d13a4.dir/CheckFunctionExists.c.o
+[2/2] Linking C executable cmTC_d13a4
+
+
+
+Determining if the function read exists passed with the following output:
+Change Dir: C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/CMakeTmp
+
+Run Build Command(s):C:/Users/mocri/Downloads/App/android-sdk/cmake/3.22.1/bin/ninja.exe cmTC_7004b && [1/2] Building C object CMakeFiles/cmTC_7004b.dir/CheckFunctionExists.c.o
+[2/2] Linking C executable cmTC_7004b
+
+
+
+Determining if the function write exists passed with the following output:
+Change Dir: C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/CMakeTmp
+
+Run Build Command(s):C:/Users/mocri/Downloads/App/android-sdk/cmake/3.22.1/bin/ninja.exe cmTC_a2db0 && [1/2] Building C object CMakeFiles/cmTC_a2db0.dir/CheckFunctionExists.c.o
+[2/2] Linking C executable cmTC_a2db0
+
+
+
+Determining if the function lrint exists passed with the following output:
+Change Dir: C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/CMakeTmp
+
+Run Build Command(s):C:/Users/mocri/Downloads/App/android-sdk/cmake/3.22.1/bin/ninja.exe cmTC_0fda4 && [1/2] Building C object CMakeFiles/cmTC_0fda4.dir/CheckFunctionExists.c.o
+C:/Users/mocri/Downloads/App/android-sdk/cmake/3.22.1/share/cmake-3.22/Modules/CheckFunctionExists.c:7:3: warning: incompatible redeclaration of library function 'lrint' [-Wincompatible-library-redeclaration]
+    7 |   CHECK_FUNCTION_EXISTS(void);
+      |   ^
+<command line>:5:31: note: expanded from macro 'CHECK_FUNCTION_EXISTS'
+    5 | #define CHECK_FUNCTION_EXISTS lrint
+      |                               ^
+C:/Users/mocri/Downloads/App/android-sdk/cmake/3.22.1/share/cmake-3.22/Modules/CheckFunctionExists.c:7:3: note: 'lrint' is a builtin with type 'long (double)'
+<command line>:5:31: note: expanded from macro 'CHECK_FUNCTION_EXISTS'
+    5 | #define CHECK_FUNCTION_EXISTS lrint
+      |                               ^
+1 warning generated.
+[2/2] Linking C executable cmTC_0fda4
+
+
+
+Determining if the function lrintf exists passed with the following output:
+Change Dir: C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/CMakeTmp
+
+Run Build Command(s):C:/Users/mocri/Downloads/App/android-sdk/cmake/3.22.1/bin/ninja.exe cmTC_81d7b && [1/2] Building C object CMakeFiles/cmTC_81d7b.dir/CheckFunctionExists.c.o
+C:/Users/mocri/Downloads/App/android-sdk/cmake/3.22.1/share/cmake-3.22/Modules/CheckFunctionExists.c:7:3: warning: incompatible redeclaration of library function 'lrintf' [-Wincompatible-library-redeclaration]
+    7 |   CHECK_FUNCTION_EXISTS(void);
+      |   ^
+<command line>:5:31: note: expanded from macro 'CHECK_FUNCTION_EXISTS'
+    5 | #define CHECK_FUNCTION_EXISTS lrintf
+      |                               ^
+C:/Users/mocri/Downloads/App/android-sdk/cmake/3.22.1/share/cmake-3.22/Modules/CheckFunctionExists.c:7:3: note: 'lrintf' is a builtin with type 'long (float)'
+<command line>:5:31: note: expanded from macro 'CHECK_FUNCTION_EXISTS'
+    5 | #define CHECK_FUNCTION_EXISTS lrintf
+      |                               ^
+1 warning generated.
+[2/2] Linking C executable cmTC_81d7b
+
+
+
+Determining if the function ftruncate exists passed with the following output:
+Change Dir: C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/CMakeTmp
+
+Run Build Command(s):C:/Users/mocri/Downloads/App/android-sdk/cmake/3.22.1/bin/ninja.exe cmTC_85d28 && [1/2] Building C object CMakeFiles/cmTC_85d28.dir/CheckFunctionExists.c.o
+[2/2] Linking C executable cmTC_85d28
+
+
+
+Determining if the function fsync exists passed with the following output:
+Change Dir: C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/CMakeTmp
+
+Run Build Command(s):C:/Users/mocri/Downloads/App/android-sdk/cmake/3.22.1/bin/ninja.exe cmTC_44cf7 && [1/2] Building C object CMakeFiles/cmTC_44cf7.dir/CheckFunctionExists.c.o
+[2/2] Linking C executable cmTC_44cf7
+
+
+
+Determining if the S_IRGRP exist passed with the following output:
+Change Dir: C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/CMakeTmp
+
+Run Build Command(s):C:/Users/mocri/Downloads/App/android-sdk/cmake/3.22.1/bin/ninja.exe cmTC_e04af && [1/2] Building C object CMakeFiles/cmTC_e04af.dir/CheckSymbolExists.c.o
+[2/2] Linking C executable cmTC_e04af
+
+
+File C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/sndfile/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
+/* */
+#include <sys/stat.h>
+
+int main(int argc, char** argv)
+{
+  (void)argv;
+#ifndef S_IRGRP
+  return ((int*)(&S_IRGRP))[argc];
+#else
+  (void)argc;
+  return 0;
+#endif
+}

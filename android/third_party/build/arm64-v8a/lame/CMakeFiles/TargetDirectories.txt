@@ -1,0 +1,7 @@
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/lame/CMakeFiles/mp3lame.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/lame/CMakeFiles/edit_cache.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/lame/CMakeFiles/rebuild_cache.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/lame/CMakeFiles/list_install_components.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/lame/CMakeFiles/install.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/lame/CMakeFiles/install/local.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/lame/CMakeFiles/install/strip.dir

@@ -1,0 +1,12 @@
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/lib/libfdk-aac.so
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/include/fdk-aac/machine_type.h
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/include/fdk-aac/genericStds.h
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/include/fdk-aac/FDK_audio.h
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/include/fdk-aac/syslib_channelMapDescr.h
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/include/fdk-aac/aacenc_lib.h
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/include/fdk-aac/aacdecoder_lib.h
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/lib/pkgconfig/fdk-aac.pc
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/lib/cmake/fdk-aac/fdk-aac-targets.cmake
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/lib/cmake/fdk-aac/fdk-aac-targets-release.cmake
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/lib/cmake/fdk-aac/fdk-aac-config.cmake
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/lib/cmake/fdk-aac/fdk-aac-config-version.cmake

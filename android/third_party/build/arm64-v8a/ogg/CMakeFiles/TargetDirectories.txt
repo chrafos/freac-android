@@ -1,0 +1,9 @@
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/ogg/CMakeFiles/ogg.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/ogg/CMakeFiles/package.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/ogg/CMakeFiles/package_source.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/ogg/CMakeFiles/edit_cache.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/ogg/CMakeFiles/rebuild_cache.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/ogg/CMakeFiles/list_install_components.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/ogg/CMakeFiles/install.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/ogg/CMakeFiles/install/local.dir
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/ogg/CMakeFiles/install/strip.dir

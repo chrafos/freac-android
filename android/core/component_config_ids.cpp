@@ -36,7 +36,6 @@ namespace BoCA
 	const String ConfigureLAME::ConfigID			= "LAME";
 	const String ConfigureMAC::ConfigID			= "MAC";
 	const String ConfigureMultiEncoderHub::ConfigID		= "meh!";
-	const String ConfigureOpusEnc::ConfigID			= "Opus";
 	const String ConfigureSndFile::ConfigID			= "SndFile";
 	const String ConfigureSpeex::ConfigID			= "Speex";
 	const String ConfigureVOAAC::ConfigID			= "VOAACEnc";

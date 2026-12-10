@@ -1,0 +1,19 @@
+Checking whether the ASM compiler is GNU using "--version" did not match "(GNU assembler)|(GCC)|(Free Software Foundation)":
+Android (12027248, based on r522817) clang version 18.0.1 (https://android.googlesource.com/toolchain/llvm-project d8003a456d14a3deb8054cdaa529ffbf02d9b262)
+Target: x86_64-w64-windows-gnu
+Thread model: posix
+InstalledDir: C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/bin
+Determining if the include file windows.h exists failed with the following output:
+Change Dir: C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/mpg123/CMakeFiles/CMakeTmp
+
+Run Build Command(s):C:/Users/mocri/Downloads/App/android-sdk/cmake/3.22.1/bin/ninja.exe cmTC_2e7ae && [1/2] Building C object CMakeFiles/cmTC_2e7ae.dir/CheckIncludeFile.c.o
+FAILED: CMakeFiles/cmTC_2e7ae.dir/CheckIncludeFile.c.o 
+C:\Users\mocri\Downloads\App\android-ndk-r27\toolchains\llvm\prebuilt\windows-x86_64\bin\clang.exe --target=aarch64-none-linux-android26 --sysroot=C:/Users/mocri/Downloads/App/android-ndk-r27/toolchains/llvm/prebuilt/windows-x86_64/sysroot   -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D__BIONIC_NO_PAGE_SIZE_MACRO -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security -O3 -march=armv8-a+simd -ffunction-sections -fdata-sections -D_FILE_OFFSET_BITS=64 -IC:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a/include  -fPIE -std=gnu99 -MD -MT CMakeFiles/cmTC_2e7ae.dir/CheckIncludeFile.c.o -MF CMakeFiles\cmTC_2e7ae.dir\CheckIncludeFile.c.o.d -o CMakeFiles/cmTC_2e7ae.dir/CheckIncludeFile.c.o -c C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/mpg123/CMakeFiles/CMakeTmp/CheckIncludeFile.c
+C:/Users/mocri/Downloads/Project/freac-android/android/third_party/build/arm64-v8a/mpg123/CMakeFiles/CMakeTmp/CheckIncludeFile.c:1:10: fatal error: 'windows.h' file not found
+    1 | #include <windows.h>
+      |          ^~~~~~~~~~~
+1 error generated.
+ninja: build stopped: subcommand failed.
+
+
+

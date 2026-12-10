@@ -47,7 +47,7 @@ namespace freac
 			Void		*userData;
 		};
 
-		Void			 SetHostCallbacks(const HostCallbacks *callbacks);
+		Void			 SetHostCallbacks(const HostCallbacks *hostCallbacks);
 		const HostCallbacks	*GetHostCallbacks();
 
 		Bool			 ConfirmLossyToLossless(const String &message, Bool *doNotWarnAgain);

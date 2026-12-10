@@ -1,0 +1,6 @@
+# ninja log v5
+8	151	8186368354959796	src/CMakeFiles/samplerate.dir/src_zoh.c.o	7501b8a18d3e6393
+15	159	8186368355015233	src/CMakeFiles/samplerate.dir/src_linear.c.o	2549f43506918dcc
+1	166	8186368355075707	src/CMakeFiles/samplerate.dir/samplerate.c.o	b15d1055d4f6c611
+22	1197	8186368365370261	src/CMakeFiles/samplerate.dir/src_sinc.c.o	2d1edd4f5e4f8a32
+1198	1353	8186368366999358	src/libsamplerate.so	4832233cb5eb86f7

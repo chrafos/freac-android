@@ -1,0 +1,13 @@
+# libmp4v2 pkg-config file
+
+prefix=C:/Users/mocri/Downloads/Project/freac-android/android/third_party/prebuilt/arm64-v8a
+exec_prefix=${prefix}
+libdir=${prefix}/
+includedir=${prefix}/
+
+Name: mp4v2
+Description: A library for manipulating MP4 container files
+Version: 2.1.3
+
+Libs: -L${libdir} -lmp4v2
+Cflags: -I${includedir}

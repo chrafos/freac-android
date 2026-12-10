@@ -24,16 +24,17 @@ data class ComponentInfo(
     val formats: List<FormatSpec>
 ) {
     companion object {
+        // Must mirror BoCA::AS::ComponentType in boca/include/boca/application/componentspecs.h
         const val TYPE_DECODER = 1
-        const val TYPE_DEVICEINFO = 2
-        const val TYPE_DSP = 3
-        const val TYPE_ENCODER = 4
-        const val TYPE_EXTENSION = 5
-        const val TYPE_MUXER = 6
-        const val TYPE_OUTPUT = 7
+        const val TYPE_ENCODER = 2
+        const val TYPE_TAGGER = 3
+        const val TYPE_EXTENSION = 4
+        const val TYPE_DSP = 5
+        const val TYPE_OUTPUT = 6
+        const val TYPE_DEVICEINFO = 7
         const val TYPE_PLAYLIST = 8
-        const val TYPE_TAGGER = 9
-        const val TYPE_VERIFIER = 10
+        const val TYPE_VERIFIER = 9
+        const val TYPE_MUXER = 10
     }
 }
 

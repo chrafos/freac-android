@@ -13,12 +13,12 @@ namespace freac
 	};
 };
 
-Void freac::AndroidHost::SetHostCallbacks(const HostCallbacks *callbacks)
+Void freac::AndroidHost::SetHostCallbacks(const HostCallbacks *hostCallbacks)
 {
 	Threads::Lock	 lock(g_mutex);
 
-	if (callbacks != NIL) g_callbacks = *callbacks;
-	else		      memset(&g_callbacks, 0, sizeof(g_callbacks));
+	if (hostCallbacks != NIL) g_callbacks = *hostCallbacks;
+	else			    memset(&g_callbacks, 0, sizeof(g_callbacks));
 }
 
 const HostCallbacks *freac::AndroidHost::GetHostCallbacks()

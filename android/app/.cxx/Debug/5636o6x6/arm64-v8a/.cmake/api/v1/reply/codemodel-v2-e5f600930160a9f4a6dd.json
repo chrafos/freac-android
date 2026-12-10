@@ -1,0 +1,618 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"jsonFile" : "directory-.-Debug-d0094a50bb2071803777.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.6.0"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						5,
+						6,
+						7,
+						8,
+						9,
+						10,
+						11,
+						12,
+						13,
+						14,
+						15,
+						16,
+						17,
+						18,
+						19,
+						20,
+						21,
+						22,
+						23,
+						24,
+						25,
+						26,
+						27,
+						28,
+						29,
+						30,
+						31,
+						32,
+						33,
+						34,
+						35,
+						36,
+						37,
+						38,
+						39,
+						40,
+						41,
+						42,
+						43,
+						44,
+						45,
+						46,
+						47,
+						48,
+						49,
+						50,
+						51,
+						52,
+						53,
+						54,
+						55,
+						56,
+						57,
+						58,
+						59,
+						60,
+						61,
+						62
+					]
+				}
+			],
+			"name" : "Debug",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "freac_android",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						5,
+						6,
+						7,
+						8,
+						9,
+						10,
+						11,
+						12,
+						13,
+						14,
+						15,
+						16,
+						17,
+						18,
+						19,
+						20,
+						21,
+						22,
+						23,
+						24,
+						25,
+						26,
+						27,
+						28,
+						29,
+						30,
+						31,
+						32,
+						33,
+						34,
+						35,
+						36,
+						37,
+						38,
+						39,
+						40,
+						41,
+						42,
+						43,
+						44,
+						45,
+						46,
+						47,
+						48,
+						49,
+						50,
+						51,
+						52,
+						53,
+						54,
+						55,
+						56,
+						57,
+						58,
+						59,
+						60,
+						61,
+						62
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "boca::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-boca-Debug-cf948a420ed4b28c401c.json",
+					"name" : "boca",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "boca_alac_codec::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-boca_alac_codec-Debug-f586119a99a8381a13b5.json",
+					"name" : "boca_alac_codec",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "boca_decoder_bonk::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-boca_decoder_bonk-Debug-fea21c73576f9d3d03d8.json",
+					"name" : "boca_decoder_bonk",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "boca_decoder_faad2::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-boca_decoder_faad2-Debug-b57e3af066afa41d0025.json",
+					"name" : "boca_decoder_faad2",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "boca_decoder_fdkaac::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-boca_decoder_fdkaac-Debug-0fc079608efc793391af.json",
+					"name" : "boca_decoder_fdkaac",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "boca_decoder_flac::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-boca_decoder_flac-Debug-44c02b9afeca9d8dc620.json",
+					"name" : "boca_decoder_flac",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "boca_decoder_lame::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-boca_decoder_lame-Debug-dead14fdb8a17fddd807.json",
+					"name" : "boca_decoder_lame",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "boca_decoder_mac::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-boca_decoder_mac-Debug-575057d75ddd7a6d9c4a.json",
+					"name" : "boca_decoder_mac",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "boca_decoder_mad::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-boca_decoder_mad-Debug-68ad847a586c9d0303be.json",
+					"name" : "boca_decoder_mad",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "boca_decoder_mpg123::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-boca_decoder_mpg123-Debug-4f1746454fc747b67008.json",
+					"name" : "boca_decoder_mpg123",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "boca_decoder_opus::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-boca_decoder_opus-Debug-166d8a9addecd5b64abb.json",
+					"name" : "boca_decoder_opus",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "boca_decoder_sndfile::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-boca_decoder_sndfile-Debug-16971c252cc3288ce164.json",
+					"name" : "boca_decoder_sndfile",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "boca_decoder_speex::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-boca_decoder_speex-Debug-6cd76010243bf5fb6da5.json",
+					"name" : "boca_decoder_speex",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "boca_decoder_vorbis::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-boca_decoder_vorbis-Debug-cad3e1d4d66f86f0914b.json",
+					"name" : "boca_decoder_vorbis",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "boca_dsp_resample::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-boca_dsp_resample-Debug-6ea56e1630692ec914ba.json",
+					"name" : "boca_dsp_resample",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "boca_dsp_rnnoise::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-boca_dsp_rnnoise-Debug-8f2772ed068ef7a31ee0.json",
+					"name" : "boca_dsp_rnnoise",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "boca_dsp_rubberband::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-boca_dsp_rubberband-Debug-6c9708241b270e06ea4f.json",
+					"name" : "boca_dsp_rubberband",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "boca_encoder_bonk::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-boca_encoder_bonk-Debug-37cac9da684a63df61a4.json",
+					"name" : "boca_encoder_bonk",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "boca_encoder_faac::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-boca_encoder_faac-Debug-9dce5361c338affd27d3.json",
+					"name" : "boca_encoder_faac",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "boca_encoder_fdkaac::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-boca_encoder_fdkaac-Debug-94df78e8e3c9890bc08a.json",
+					"name" : "boca_encoder_fdkaac",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "boca_encoder_flac::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-boca_encoder_flac-Debug-32c3e8490d19add76219.json",
+					"name" : "boca_encoder_flac",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "boca_encoder_lame::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-boca_encoder_lame-Debug-00e450eac4f3b83f47d4.json",
+					"name" : "boca_encoder_lame",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "boca_encoder_mac::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-boca_encoder_mac-Debug-65b10f1397ffd3daf8f9.json",
+					"name" : "boca_encoder_mac",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "boca_encoder_meh::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-boca_encoder_meh-Debug-c78f134d592eb8a6f386.json",
+					"name" : "boca_encoder_meh",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "boca_encoder_opus::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-boca_encoder_opus-Debug-6b874ac0fe6fdeb5ba99.json",
+					"name" : "boca_encoder_opus",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "boca_encoder_sndfile::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-boca_encoder_sndfile-Debug-9b6f310ca6c578a5ab78.json",
+					"name" : "boca_encoder_sndfile",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "boca_encoder_sndfile_wave::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-boca_encoder_sndfile_wave-Debug-c8713e62fe60ecda5c0f.json",
+					"name" : "boca_encoder_sndfile_wave",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "boca_encoder_speex::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-boca_encoder_speex-Debug-44b083d3ca5c4a0dfc60.json",
+					"name" : "boca_encoder_speex",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "boca_encoder_voaacenc::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-boca_encoder_voaacenc-Debug-8966b6324e4bbeb5a9ee.json",
+					"name" : "boca_encoder_voaacenc",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "boca_encoder_vorbis::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-boca_encoder_vorbis-Debug-da82427a531843bf2576.json",
+					"name" : "boca_encoder_vorbis",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "boca_freesurround_codec::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-boca_freesurround_codec-Debug-d80b3150bd7043ad4776.json",
+					"name" : "boca_freesurround_codec",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "boca_hdcd_codec::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-boca_hdcd_codec-Debug-30078e9eb6e60797a6b5.json",
+					"name" : "boca_hdcd_codec",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "boca_headless_config::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-boca_headless_config-Debug-7e9d81349ec9a54e538d.json",
+					"name" : "boca_headless_config",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "boca_id3lib::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-boca_id3lib-Debug-13e14984db1d3f729e6c.json",
+					"name" : "boca_id3lib",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "boca_muxer_mp4::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-boca_muxer_mp4-Debug-fb48abfda28559ca29f3.json",
+					"name" : "boca_muxer_mp4",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "boca_muxer_ogg::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-boca_muxer_ogg-Debug-b6613c625feaa64d4bbe.json",
+					"name" : "boca_muxer_ogg",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "boca_tagger_flac::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-boca_tagger_flac-Debug-2fc9d7ec11e2399f694b.json",
+					"name" : "boca_tagger_flac",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "boca_tagger_mp4::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-boca_tagger_mp4-Debug-6c1f4da50fecbec29eab.json",
+					"name" : "boca_tagger_mp4",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "boca_tagger_vorbis::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-boca_tagger_vorbis-Debug-f56ce3b80dfec2ecf59b.json",
+					"name" : "boca_tagger_vorbis",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "boca_xspf_deps::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-boca_xspf_deps-Debug-f7b30e98a5a174c5a274.json",
+					"name" : "boca_xspf_deps",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "freac_components_builtin::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-freac_components_builtin-Debug-590b1de7355602a216cb.json",
+					"name" : "freac_components_builtin",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "freac_core::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-freac_core-Debug-f9893b45b8a25540e918.json",
+					"name" : "freac_core",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "freac_jni::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-freac_jni-Debug-6bf1926d336f511bf619.json",
+					"name" : "freac_jni",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "smooth_core::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-smooth_core-Debug-a13662ec5a4f0ce55bec.json",
+					"name" : "smooth_core",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "smooth_libbz2::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-smooth_libbz2-Debug-f312d0f26dff8e6339f9.json",
+					"name" : "smooth_libbz2",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "smooth_libiconv::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-smooth_libiconv-Debug-8ae71630693f1a41dcce.json",
+					"name" : "smooth_libiconv",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "smooth_libjpeg::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-smooth_libjpeg-Debug-c0f4d687960f90af6ba3.json",
+					"name" : "smooth_libjpeg",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "smooth_libpng::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-smooth_libpng-Debug-346f26b9edf4f583014a.json",
+					"name" : "smooth_libpng",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "smooth_libwebp::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-smooth_libwebp-Debug-4f47d7462c70412951a8.json",
+					"name" : "smooth_libwebp",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "smooth_libxml2::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-smooth_libxml2-Debug-7f9235b06fbb7d9887e7.json",
+					"name" : "smooth_libxml2",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "smooth_zlib::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-smooth_zlib-Debug-a8f920827fa77ab4fa2e.json",
+					"name" : "smooth_zlib",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "stage_codec_FLAC::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-stage_codec_FLAC-Debug-0d49a85d47b8eb316eed.json",
+					"name" : "stage_codec_FLAC",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "stage_codec_fdk-aac::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-stage_codec_fdk-aac-Debug-17ee739f4ce6e79177e4.json",
+					"name" : "stage_codec_fdk-aac",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "stage_codec_mp3lame::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-stage_codec_mp3lame-Debug-c4c59584e6fc32065dea.json",
+					"name" : "stage_codec_mp3lame",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "stage_codec_mp4v2::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-stage_codec_mp4v2-Debug-c67fbe7c29b3ab78691f.json",
+					"name" : "stage_codec_mp4v2",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "stage_codec_mpg123::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-stage_codec_mpg123-Debug-11d0ce78898251e60522.json",
+					"name" : "stage_codec_mpg123",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "stage_codec_ogg::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-stage_codec_ogg-Debug-baf33d4c1bf11b28cb69.json",
+					"name" : "stage_codec_ogg",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "stage_codec_opus::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-stage_codec_opus-Debug-016d8f3cc2fecccfe8ec.json",
+					"name" : "stage_codec_opus",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "stage_codec_rubberband::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-stage_codec_rubberband-Debug-2130275ddfbea1339a87.json",
+					"name" : "stage_codec_rubberband",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "stage_codec_samplerate::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-stage_codec_samplerate-Debug-a459fbf092b8d93c4359.json",
+					"name" : "stage_codec_samplerate",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "stage_codec_sndfile::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-stage_codec_sndfile-Debug-1e67500b8e2985069e09.json",
+					"name" : "stage_codec_sndfile",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "stage_codec_vorbis::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-stage_codec_vorbis-Debug-5474d9b1a76be58fb54b.json",
+					"name" : "stage_codec_vorbis",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "stage_codec_vorbisenc::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-stage_codec_vorbisenc-Debug-3079c74bc7a13a3a3767.json",
+					"name" : "stage_codec_vorbisenc",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "C:/Users/mocri/Downloads/Project/freac-android/android/app/.cxx/Debug/5636o6x6/arm64-v8a",
+		"source" : "C:/Users/mocri/Downloads/Project/freac-android"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 3
+	}
+}

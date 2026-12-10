@@ -1,0 +1,8 @@
+C:\Users\mocri\Downloads\Project\freac-android\android\cmake\BocaComponents.cmake
+C:\Users\mocri\Downloads\Project\freac-android\android\cmake\BocaCore.cmake
+C:\Users\mocri\Downloads\Project\freac-android\android\cmake\FreacCore.cmake
+C:\Users\mocri\Downloads\Project\freac-android\android\cmake\FreacJni.cmake
+C:\Users\mocri\Downloads\Project\freac-android\android\cmake\OptimizationFlags.cmake
+C:\Users\mocri\Downloads\Project\freac-android\android\cmake\SmoothCore.cmake
+C:\Users\mocri\Downloads\Project\freac-android\android\cmake\ThirdPartyCodecs.cmake
+C:\Users\mocri\Downloads\Project\freac-android\CMakeLists.txt
