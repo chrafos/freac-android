@@ -195,14 +195,14 @@ index adb18209..886d6fa8 100644
  	WIN32_FIND_DATA	 findData;
  	HANDLE		 handle = FindFirstFile(Directory::MakeExtendedPath(*this), &findData);
 diff --git a/classes/graphics/backends/bitmapbackend.cpp b/classes/graphics/backends/bitmapbackend.cpp
-index 3a59d94d..ec244a74 100755
+index 3a59d94d..357a7472 100755
 --- a/classes/graphics/backends/bitmapbackend.cpp
 +++ b/classes/graphics/backends/bitmapbackend.cpp
 @@ -14,6 +14,8 @@
  
  #if defined __WIN32__ && defined SMOOTH_STATIC
  	#include <smooth/graphics/backends/gdi/bitmapgdi.h>
-+#elif defined SMOOTH_HEADLESS && defined SMOOTH_STATIC
++#elif defined SMOOTH_HEADLESS && defined __ANDROID__
 +	#include <smooth/graphics/backends/headless/bitmapheadless.h>
  #endif
  
@@ -211,7 +211,7 @@ index 3a59d94d..ec244a74 100755
  	volatile Bool	 null = 0;
  
  	if (null) BitmapGDI();
-+#elif defined SMOOTH_HEADLESS && defined SMOOTH_STATIC
++#elif defined SMOOTH_HEADLESS && defined __ANDROID__
 +	volatile Bool	 null = 0;
 +
 +	if (null) BitmapHeadless();
@@ -342,14 +342,14 @@ index d8936a39..807d063b 100755
  
  S::String S::Net::Protocols::HTTP::GetParametersURLEncoded() const
 diff --git a/classes/system/backends/timerbackend.cpp b/classes/system/backends/timerbackend.cpp
-index 21ce7532..453c0318 100755
+index 21ce7532..96a3410b 100755
 --- a/classes/system/backends/timerbackend.cpp
 +++ b/classes/system/backends/timerbackend.cpp
 @@ -12,6 +12,8 @@
  
  #if defined __WIN32__ && defined SMOOTH_STATIC
  	#include <smooth/system/backends/win32/timerwin32.h>
-+#elif defined SMOOTH_STATIC && defined __ANDROID__
++#elif defined __ANDROID__
 +	#include <smooth/system/backends/threads/timerthreads.h>
  #endif
  
@@ -358,7 +358,7 @@ index 21ce7532..453c0318 100755
  	volatile Bool	 null = 0;
  
  	if (null) TimerWin32();
-+#elif defined SMOOTH_STATIC && defined __ANDROID__
++#elif defined __ANDROID__
 +	volatile Bool	 null = 0;
 +
 +	if (null) TimerThreads(NIL);
@@ -597,14 +597,14 @@ index 9596fe86..7aac490c 100644
 +	if (tempDirectory != NIL && !tempDirectory.EndsWith(Directory::GetDirectoryDelimiter())) tempDirectory.Append(Directory::GetDirectoryDelimiter());
 +}
 diff --git a/classes/threads/backends/mutexbackend.cpp b/classes/threads/backends/mutexbackend.cpp
-index ca7dbac4..69087d61 100755
+index ca7dbac4..3d448bd9 100755
 --- a/classes/threads/backends/mutexbackend.cpp
 +++ b/classes/threads/backends/mutexbackend.cpp
 @@ -12,6 +12,8 @@
  
  #if defined __WIN32__ && defined SMOOTH_STATIC
  	#include <smooth/threads/backends/win32/mutexwin32.h>
-+#elif defined SMOOTH_STATIC && defined __ANDROID__
++#elif defined __ANDROID__
 +	#include <smooth/threads/backends/posix/mutexposix.h>
  #endif
  
@@ -613,7 +613,7 @@ index ca7dbac4..69087d61 100755
  	volatile Bool	 null = 0;
  
  	if (null) MutexWin32();
-+#elif defined SMOOTH_STATIC && defined __ANDROID__
++#elif defined __ANDROID__
 +	volatile Bool	 null = 0;
 +
 +	if (null) MutexPOSIX();
@@ -661,14 +661,14 @@ index 2da25582..b2b572a7 100755
  
  	if (myThread) delete thread;
 diff --git a/classes/threads/backends/semaphorebackend.cpp b/classes/threads/backends/semaphorebackend.cpp
-index 06293c37..c680a5bf 100755
+index 06293c37..eff9cbd6 100755
 --- a/classes/threads/backends/semaphorebackend.cpp
 +++ b/classes/threads/backends/semaphorebackend.cpp
 @@ -12,6 +12,8 @@
  
  #if defined __WIN32__ && defined SMOOTH_STATIC
  	#include <smooth/threads/backends/win32/semaphorewin32.h>
-+#elif defined SMOOTH_STATIC && defined __ANDROID__
++#elif defined __ANDROID__
 +	#include <smooth/threads/backends/posix/semaphoreposix.h>
  #endif
  
@@ -677,7 +677,7 @@ index 06293c37..c680a5bf 100755
  	volatile Bool	 null = 0;
  
  	if (null) SemaphoreWin32(iValue, iSemaphore);
-+#elif defined SMOOTH_STATIC && defined __ANDROID__
++#elif defined __ANDROID__
 +	volatile Bool	 null = 0;
 +
 +	if (null) SemaphorePOSIX(iValue, iSemaphore);
@@ -685,14 +685,14 @@ index 06293c37..c680a5bf 100755
  
  	type = SEMAPHORE_NONE;
 diff --git a/classes/threads/backends/threadbackend.cpp b/classes/threads/backends/threadbackend.cpp
-index 05347b45..b1028c79 100755
+index 05347b45..46397ce3 100755
 --- a/classes/threads/backends/threadbackend.cpp
 +++ b/classes/threads/backends/threadbackend.cpp
 @@ -12,6 +12,8 @@
  
  #if defined __WIN32__ && defined SMOOTH_STATIC
  	#include <smooth/threads/backends/win32/threadwin32.h>
-+#elif defined SMOOTH_STATIC && defined __ANDROID__
++#elif defined __ANDROID__
 +	#include <smooth/threads/backends/posix/threadposix.h>
  #endif
  
@@ -701,7 +701,7 @@ index 05347b45..b1028c79 100755
  	volatile Bool	 null = 0;
  
  	if (null) ThreadWin32();
-+#elif defined SMOOTH_STATIC && defined __ANDROID__
++#elif defined __ANDROID__
 +	volatile Bool	 null = 0;
 +
 +	if (null) ThreadPOSIX();

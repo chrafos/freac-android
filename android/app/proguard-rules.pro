@@ -1,0 +1,2 @@
+-keep class org.freac.android.core.NativeBridge { *; }
+-keep class org.freac.android.core.NativeBridge$* { *; }

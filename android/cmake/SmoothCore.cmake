@@ -315,7 +315,11 @@ set(SMOOTH_CORE_SOURCES
     ${SMOOTH_ROOT}/misc/pciio.cpp
 )
 
-add_library(smooth_core STATIC ${SMOOTH_CORE_SOURCES})
+add_library(smooth_core SHARED ${SMOOTH_CORE_SOURCES})
+
+set_target_properties(smooth_core PROPERTIES
+    OUTPUT_NAME "smooth-0.9"
+)
 
 target_include_directories(smooth_core
     PUBLIC
@@ -328,8 +332,9 @@ target_include_directories(smooth_core
 )
 
 target_compile_definitions(smooth_core
+    PRIVATE
+        SMOOTH_DLL=1
     PUBLIC
-        SMOOTH_STATIC=1
         SMOOTH_HEADLESS=1
         _FILE_OFFSET_BITS=64
 )
@@ -347,7 +352,7 @@ set_source_files_properties(
 )
 
 target_link_libraries(smooth_core
-    PUBLIC
+    PRIVATE
         smooth_zlib
         smooth_libbz2
         smooth_libiconv
@@ -355,6 +360,7 @@ target_link_libraries(smooth_core
         smooth_libjpeg
         smooth_libpng
         smooth_libwebp
+    PUBLIC
         dl
         m
 )

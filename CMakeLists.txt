@@ -23,4 +23,6 @@ include(FreacCore)
 # Phase 3: Built-in BoCA components, AAudio output, codec wrappers & optional pack targets
 include(BocaComponents)
 
-# Phase 4+: JNI bridge, third-party codec builds, and Jetpack Compose app will be included below.
+# Phase 4: Third-party codecs & JNI bridge
+include(ThirdPartyCodecs)
+include(FreacJni)

@@ -16,12 +16,14 @@ freac::AndroidEngineContext::AndroidEngineContext(const String &appDir,
 						  const String &cacheDir,
 						  const String &resDir,
 						  const String &tempDir,
-						  const String &defaultOutputDir) : Application(freac::appName)
+						  const String &defaultOutputDir) : app(NIL)
 {
 	instance = this;
 
-	/* Configure Android sandbox paths before smooth/BoCA initialization queries them.
+	/* Initialize smooth backends (threads/timers/screen/i18n) before constructing GUI::Application or BoCA.
 	 */
+	S::Init();
+
 	if (appDir != NIL)
 	{
 		GUI::Application::SetApplicationDirectory(appDir);
@@ -34,6 +36,8 @@ freac::AndroidEngineContext::AndroidEngineContext(const String &appDir,
 	if (tempDir != NIL)  S::System::System::SetTempDirectory(tempDir);
 
 	if (defaultOutputDir != NIL) Config::SettingsEncoderOutputDirectoryDefault = defaultOutputDir;
+
+	app = new GUI::Application(freac::appName);
 
 	/* Initialize BoCA core runtime.
 	 */
@@ -89,6 +93,10 @@ freac::AndroidEngineContext::~AndroidEngineContext()
 
 	BoCA::Protocol::Free();
 	BoCA::Free();
+
+	if (app != NIL) delete app;
+
+	S::Free();
 
 	instance = NIL;
 }

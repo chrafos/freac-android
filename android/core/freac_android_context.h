@@ -16,10 +16,11 @@ namespace freac
 	/* Headless initialization & lifecycle manager for freac_core on Android.
 	 * Replaces freacGUI/freacCommandline as the BoCA + JobManager + AndroidJobList owner.
 	 */
-	class AndroidEngineContext : public GUI::Application
+	class AndroidEngineContext : public Object
 	{
 		private:
 			static AndroidEngineContext	*instance;
+			GUI::Application		*app;
 		public:
 							 AndroidEngineContext(const String &appDir,
 									      const String &dataDir,
