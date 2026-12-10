@@ -3,6 +3,7 @@ package org.freac.android.ui
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -68,6 +69,7 @@ fun JoblistScreen(
     player: PlayerState,
     selectedEncoderId: String,
     encoders: List<ComponentInfo>,
+    isCompact: Boolean = true,
     onPickFiles: () -> Unit,
     onSelectEncoder: (String) -> Unit
 ) {
@@ -117,10 +119,13 @@ fun JoblistScreen(
             }
         }
 
-        // Selection + encoder badge row
+        // Selection + encoder badge row (horizontally scrollable on narrow phones)
         Row(
-            modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .horizontalScroll(rememberScrollState())
+                .padding(vertical = if (isCompact) 4.dp else 6.dp),
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             TextButton(onClick = { NativeBridge.nativeSelectAll() }) { Text("All") }
@@ -130,7 +135,6 @@ fun JoblistScreen(
                 onClick = { NativeBridge.nativeRemoveAllTracks() },
                 enabled = tracks.isNotEmpty()
             ) { Text("Clear") }
-            Spacer(Modifier.weight(1f))
             val encName = encoders.firstOrNull { it.id == selectedEncoderId }?.name ?: selectedEncoderId
             OutlinedButton(onClick = {
                 val idx = encoders.indexOfFirst { it.id == selectedEncoderId }
